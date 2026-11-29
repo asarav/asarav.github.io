@@ -156,6 +156,22 @@ document.addEventListener('DOMContentLoaded', function () {
             "On n'habite pas un pays, on habite une langue. Une patrie, c'est cela et rien d'autre. — Emil Cioran",
             // Marcel Proust (Le Temps retrouvé)
             "Les vrais paradis sont les paradis qu'on a perdus. — Marcel Proust",
+            // Yun Dong-ju (서시, 1941)
+            "죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를 — 윤동주",
+            // Rabindranath Tagore (Gitanjali 35, 1910)
+            "চিত্ত যেথা ভয়শূন্য, উচ্চ যেথা শির — রবীন্দ্রনাথ ঠাকুর",
+            // The Wanderer, line 5b
+            "Wyrd bið ful aræd. — The Wanderer",
+            // Miguel de Cervantes (Don Quijote, II.58)
+            "La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos. — Miguel de Cervantes",
+            // Seneca (Epistulae Morales I.3)
+            "Omnia, Lucili, aliena sunt, tempus tantum nostrum est. — Seneca",
+            // Michel de Montaigne (Essais I.39, De la solitude)
+            "La plus grande chose du monde, c'est de savoir être à soi. — Michel de Montaigne",
+            // Ralph Waldo Emerson (Essays, Circles, 1841)
+            "Nothing great was ever achieved without enthusiasm. — Ralph Waldo Emerson",
+            // Simone Weil (letter to Joë Bousquet, 13 April 1942)
+            "L'attention est la forme la plus rare et la plus pure de la générosité. — Simone Weil",
         ];
 
         // Guarantee every quote is shown: rotate through them in order across
@@ -181,6 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
             [/[\uAC00-\uD7AF]/, 'ko'],
             [/[\u3400-\u4DBF\u4E00-\u9FFF]/, 'zh'],
             [/[\u0900-\u097F]/, 'sa'],
+            [/[\u0980-\u09FF]/, 'bn'],
             [/[\u0B80-\u0BFF]/, 'ta'],
             [/[\u0600-\u06FF\u0750-\u077F]/, 'ar']
         ];
