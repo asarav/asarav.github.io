@@ -40,6 +40,16 @@ const DOCUMENTED_ADDITIONS = [
     sheet: 'main.css',
     selectorIncludes: '.is-fractal-swapping',
     reason: 'footer-fractal.js holds the canvas dim while a variant swaps, so the handover is a dissolve; no baseline rule to go stale'
+  },
+  {
+    sheet: 'main.css',
+    selectorIncludes: '.i18n-pending',
+    reason: 'chrome localisation: the English strings stay in the markup, so a visitor whose browser asks for ja/es/nl has them held invisible until src/scripts/i18n.js has swapped them; the early inline script in Base.astro clears the class after two seconds, so the rule can never leave a page blank'
+  },
+  {
+    sheet: 'main.css',
+    selectorIncludes: ':lang(ja)',
+    reason: 'Japanese headings: the hollow 1.5px stroke, the negative tracking and the Latin cap-height leading are display devices for Latin caps and leave a dense kanji illegible, so the ja-scoped rules fill the span and reset tracking and leading; English is untouched because the document stays lang="en" and only the swapped strings carry lang="ja"'
   }
 ];
 

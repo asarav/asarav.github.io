@@ -2805,3 +2805,47 @@ body.is-boosted #site {
   border-radius: 0 !important;
   transition: color 0.6s ease, background-color 0.6s ease, font-family 0s, text-shadow 0.6s ease;
 }
+
+/* Chrome localisation. The markup is written in English and stays that way, so
+   a visitor whose browser asks for ja/es/nl would otherwise see the English nav
+   and headings for the moment before src/scripts/i18n.js swaps them. Only the
+   tagged strings are held back, and only until the swap (the early inline
+   script in Base.astro also clears the class after two seconds, so a failed
+   script reveals the English copy instead of nothing). */
+.i18n-pending [data-i18n] {
+  visibility: hidden;
+}
+
+/* Japanese headings.
+   The display treatment above is built for Latin caps: the <span> is drawn as
+   a 1.5px outline with a transparent fill and the tracking is negative. Both
+   read as a designed effect on a word like "Abstract" and both destroy a
+   dense kanji — 概 is thirteen strokes, and at hairline width with no fill
+   they merge into a wireframe. The line height needs a little air too: 0.92 is
+   tuned to the cap height of a Latin display face, while CJK ink overflows its
+   em box at both ends.
+
+   Scoped with :lang because src/scripts/i18n.js tags each swapped element with
+   its own language rather than the document, so the selector has to match the
+   heading itself. !important is deliberate: every page sheet sets its own
+   .heading and those sheets are linked after this one. */
+h1:lang(ja),
+.heading:lang(ja) {
+  letter-spacing: 0 !important;
+  line-height: 1.08 !important;
+
+  span {
+    color: inherit !important;
+    -webkit-text-stroke-width: 0 !important;
+  }
+}
+
+/* /consumption/ outlines the heading element itself rather than a span inside
+   it, so the span rule above never reaches it: 消費メディア一覧 stayed a
+   seven-glyph stencil. Fill the element and drop its stroke; the hover tints
+   that repaint it transparent lose to !important, which is the trade — a ja
+   heading keeps its resting colour instead of shading on hover. */
+h1:lang(ja) {
+  color: var(--frost) !important;
+  -webkit-text-stroke-width: 0 !important;
+}

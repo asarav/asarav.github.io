@@ -41,6 +41,7 @@ function routes(): string[] {
 function shellAssets(): string[] {
   const candidates = [
     '/assets/css/main.css',
+    '/assets/js/i18n.js',
     '/assets/js/site-motion.js',
     '/assets/js/media-fallback.js',
     '/projects.json',

@@ -32,6 +32,9 @@ const {
 
 const pathname = Astro.url.pathname;
 const calendarJson = JSON.stringify(calendarEntries());
+// 404.html is served at whatever URL was missing, so its title key has to come
+// from the build rather than from location.pathname.
+const i18nPath = canonicalPath ?? pathname;
 
 // The schema.org graph Jekyll's layout emitted on every page.
 const siteGraph = {
@@ -83,7 +86,7 @@ const siteGraph = {
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-path={i18nPath}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -133,6 +136,41 @@ const siteGraph = {
     <link rel="shortcut icon" href="/favicon.png">
     {projectsAlternate && <link rel="alternate" type="application/json" href="/projects.json" title="Machine-readable project index">}
     <script is:inline set:html={`window.__calendar = ${calendarJson};`} />
+    <script is:inline>
+      // Pick the chrome language from the browser before first paint. English
+      // is the default and the only language the markup actually contains, so
+      // a non-English visitor holds the tagged strings invisible until
+      // i18n.js has swapped them (the table ships in that script, not in the
+      // page); a two-second timer reveals the English copy if it never
+      // arrives. Same fallback idiom as the js and js-motion classes above.
+      //
+      // English is deliberately in the list even though it needs no swap: a
+      // browser that prefers English and then, say, Japanese must stop at
+      // English rather than falling through to the second preference.
+      (function () {
+        var root = document.documentElement;
+        var languages = navigator.languages || [navigator.language || 'en'];
+        var supported = ['en', 'ja', 'es', 'nl'];
+        var chosen = 'en';
+
+        for (var i = 0; i < languages.length; i++) {
+          var primary = String(languages[i] || '').toLowerCase().split('-')[0];
+          if (supported.indexOf(primary) !== -1) {
+            chosen = primary;
+            break;
+          }
+        }
+
+        root.setAttribute('data-locale', chosen);
+
+        if (chosen !== 'en') {
+          root.classList.add('i18n-pending');
+          window.setTimeout(function () {
+            root.classList.remove('i18n-pending');
+          }, 2000);
+        }
+      })();
+    </script>
     {homePage && <link rel="preload" as="image" href="/assets/images/homepage_tiles/projects.jpg" fetchpriority="high">}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,6 +196,7 @@ const siteGraph = {
     <Footer />
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" is:inline></script>
     {pageScript && <script defer type="text/javascript" src={pageScript} is:inline></script>}
+    <script defer type="text/javascript" src="/assets/js/i18n.js" is:inline></script>
     <script defer type="text/javascript" src="/assets/js/media-fallback.js" is:inline></script>
     <script defer type="text/javascript" src="/assets/js/hero-typed.js" is:inline></script>
     <script defer type="text/javascript" src="/assets/js/site-motion.js" is:inline></script>

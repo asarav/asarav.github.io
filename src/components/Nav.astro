@@ -6,13 +6,13 @@ interface Props {
 const { currentPath } = Astro.props;
 
 const links = [
-  { href: '/projects/', label: 'Projects', id: 'projects-nav' },
-  { href: '/music/', label: 'Music', id: 'music' },
-  { href: '/games/', label: 'Games', id: 'games-nav' },
-  { href: '/books/', label: 'Books', id: 'books-nav' },
-  { href: '/consumption/', label: 'Media Consumption List', id: 'consumption-nav' },
-  { href: '/about/', label: 'About Me', id: 'about-nav' },
-  { href: '/contact/', label: 'Contact Me', id: 'contact-nav' }
+  { href: '/projects/', label: 'Projects', key: 'nav.projects', id: 'projects-nav' },
+  { href: '/music/', label: 'Music', key: 'nav.music', id: 'music' },
+  { href: '/games/', label: 'Games', key: 'nav.games', id: 'games-nav' },
+  { href: '/books/', label: 'Books', key: 'nav.books', id: 'books-nav' },
+  { href: '/consumption/', label: 'Media Consumption List', key: 'nav.consumption', id: 'consumption-nav' },
+  { href: '/about/', label: 'About Me', key: 'nav.about', id: 'about-nav' },
+  { href: '/contact/', label: 'Contact Me', key: 'nav.contact', id: 'contact-nav' }
 ];
 
 const isHome = currentPath === '/';
@@ -35,7 +35,7 @@ const isHome = currentPath === '/';
               const active = currentPath === link.href;
               return (
             <li class="nav-item">
-                <a {...(active ? { class: 'nav-link active', 'aria-current': 'page' } : { class: 'nav-link' })} id={link.id} href={link.href}>{link.label}</a>
+                <a {...(active ? { class: 'nav-link active', 'aria-current': 'page' } : { class: 'nav-link' })} id={link.id} href={link.href} data-i18n={link.key}>{link.label}</a>
             </li>
               );
             })}

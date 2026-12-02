@@ -110,3 +110,34 @@ predictable (e.g. `/es/consumption/`).
   `src/data` is translated.
 - Recommended: start with UI chrome only (Phase 2) and English + Spanish, then
   decide on data translation.
+
+## Implemented: chrome only (`src/scripts/i18n.js`)
+
+Phase 2 of the plan above is in place for **English, Japanese, Spanish and
+Dutch**, and nothing else was translated. Two departures from the phased plan
+are deliberate:
+
+- **No locale routes.** `/es/consumption/` and friends do not exist. The chrome
+  is swapped at runtime by `src/scripts/i18n.js`, which carries its own
+  language table and is precached by the service worker like the other shared
+  scripts. The locale comes from `navigator.languages`, chosen by an early
+  inline script in `Base.astro` that runs before first paint. English stays the
+  built markup, the no-JS default and the only thing crawlers index, so the
+  service worker shell, the `trailingSlash` contract and every fixed asset URL
+  are untouched.
+- **No switcher.** The browser's preference decides. There is no persisted
+  choice and no redirect.
+
+Tagged for translation: the seven nav labels, `<title>` per route, the heading
+and note of each page-top, the seven home tiles and the footer. Bodies, essay
+prose and everything in `src/data` (the ledger, the log, track and game names)
+stay English, which is the Phase 3 decision this was meant to defer.
+
+Each swapped element gets its own `lang` attribute rather than the document,
+since the surrounding prose is still English. A key missing from a translation
+falls back to its English string.
+
+Work still open from the plan above is unchanged: Phase 1 (real locale routes),
+Phase 3 (content) and Phase 4 (persistence and a switcher). If the site ever
+grows a second audience that needs indexable translated pages, that is when the
+routing work above becomes worth its cost.
