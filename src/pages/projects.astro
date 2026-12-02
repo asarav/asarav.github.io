@@ -255,14 +255,23 @@ const collectionLd = `{
     </div>
     <div class="row">
         <div class="col-12">
-            <p>I've always wanted to create a personal website, so I decided to finally make one. This site will continuously be updated with new information.
-                It is currently a static website with sass and javascript to add bells and whistles. Dependencies are brought in through Jekyll.
-                This site has gone through a few major changes over the years.
-                The move to use Jekyll has allowed for pages to be quickly expanded with content without the need for major updating of html.
-                There has also been a move to a newer version of Bootstrap (v3 to v4) and a few artifacts of that migration may be left over.
-                I intend to eventually make the underlying infrastructure more sophisticated, update the UI/UX strategy, compress and reduce file sizes for better load times, switch gifs to video for better load times, improve responsiveness or create a mobile version, add SEO, and maybe expand the scope of the project.
-                This may take some time, however, because I don't intend to spend a single cent on the maintenance of this website.
+            <p>I've always wanted to create a personal website, so in 2018 I finally made one.
+                It started as hand-written html and Less, moved to Sass, then to Jekyll so that pages could grow out of data files instead of hand-edited markup, and in 2026 moved to Astro, which builds the same static pages out of components and retires the Ruby toolchain entirely.
+                Along the way it went from Bootstrap 3 to 4 to 5, dropped jQuery, and turned twenty animated gifs into mp4s.
+                Somewhere in there it also stopped being a portfolio, because a portfolio says what one has done and this says what one is while going far beyond what most standard websites would even attempt to offer in terms of a feature set.
             </p>
+            <p>The rest of it is the part that no one asked for.
+                Nothing runs on a server: the pages are static files, the interactivity is hand-written JavaScript over Bootstrap's bundle from a CDN, and there is no advertising, tracking, or analytics.
+                GitHub Actions builds it, GitHub Pages publishes it, and it costs nothing for as long as the repository stays public.
+                A service worker precaches the shell under a build-stamped name, so it works offline once you have read a page, and eight gates of my own stop the build over an unminified stylesheet, an unrebuilt script, a missing intrinsic size, a dead link, or a relative asset path.
+                The chrome translates itself from the browser's language into Japanese, Spanish, and Dutch, and behind it all there are fractals, a hero scene picked from the clock, a starfield that thins with the weather, calendar fireworks, a footer transmitting French and German quotes, a hidden page, and Floor 0.
+                Furthermore, this website has day and night cycles along with easter eggs spread throughout and details like quotes and animated complex fractals in the footer.
+            </p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <img src="/assets/images/projects/personal-website/personal-website-2026.jpg" srcset="/assets/images/projects/personal-website/personal-website-2026.mobile.jpg 900w, /assets/images/projects/personal-website/personal-website-2026.jpg 1400w" sizes="(max-width: 768px) 100vw, 1140px" loading="lazy" width="1400" height="875" alt="The front page as it currently stands: a night city street behind the name Avinash Saravanan, the chronology typed down the right, and the first two floor tiles below">
         </div>
     </div>
     <div class="row">
