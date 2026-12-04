@@ -13,3 +13,7 @@
 *.PDF	 diff=astextplain
 *.rtf	 diff=astextplain
 *.RTF	 diff=astextplain
+
+# The CSS snapshot is generated with LF and compared as text by
+# scripts/check-css.mjs, so keep the checkout from rewriting it to CRLF.
+scripts/baselines/css/** text eol=lf

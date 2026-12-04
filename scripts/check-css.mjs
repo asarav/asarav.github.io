@@ -43,6 +43,10 @@ const sheets = [
 // Flatten a stylesheet into `media|selector -> {property: value}`, keeping the
 // media query so a rule cannot silently move between breakpoints.
 function declarations(css) {
+  // The snapshot is a tracked text file, so git may check it out with CRLF
+  // (core.autocrlf) while Sass always emits LF. Normalise both sides so the
+  // gate compares declarations rather than the checkout's line endings.
+  css = css.replace(/\r\n?/g, '\n');
   const map = new Map();
   function add(selector, body, media) {
     const key = `${media}|${selector.trim()}`;
