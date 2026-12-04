@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { buildDateLabel } from '../lib/site';
+import SiteImage from '../components/SiteImage.astro';
 ---
 
 <Base
@@ -22,7 +22,7 @@ import { buildDateLabel } from '../lib/site';
     <div class="row">
         <div class="col-12 col-md-6"><a class="contact-card" href="mailto:&#97;&#115;&#97;&#114;&#97;&#118;&#64;&#117;&#109;&#105;&#99;&#104;&#46;&#101;&#100;&#117;">
             <div class="contact-icon">
-                <img src="/assets/images/contact/email.png" height="40" width="40" alt="Email" decoding="async">
+                <SiteImage src="/assets/images/contact/email.png" alt="Email" width={40} height={40} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">Email</div>
@@ -30,7 +30,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://github.com/asarav" target="_blank">
             <div class="contact-icon">
-                <img src="/assets/images/contact/github.png" height="32" width="32" alt="Github" decoding="async">
+                <SiteImage src="/assets/images/contact/github.png" alt="Github" width={32} height={32} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">Github</div>
@@ -38,7 +38,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://www.linkedin.com/in/avinash-saravanan-profile/" target="_blank">
             <div class="contact-icon">
-                <img src="/assets/images/contact/linkedin.png" height="21" width="30" alt="LinkedIn" decoding="async">
+                <SiteImage src="/assets/images/contact/linkedin.png" alt="LinkedIn" width={30} height={21} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">LinkedIn</div>
@@ -46,7 +46,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://www.hackerrank.com/asarav?hr_r=1" target="_blank">
             <div class="contact-icon">
-                <img src="/assets/images/contact/hackerrank.svg" height="33" width="33" alt="Hackerrank" decoding="async">
+                <SiteImage src="/assets/images/contact/hackerrank.svg" alt="Hackerrank" width={33} height={33} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">Hackerrank</div>
@@ -54,7 +54,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://www.khanacademy.org/profile/asarav/" target="_blank">
             <div class="contact-icon">
-                <img src="/assets/images/contact/khan-academy.svg" height="33" width="33" alt="Khan Academy" decoding="async">
+                <SiteImage src="/assets/images/contact/khan-academy.svg" alt="Khan Academy" width={33} height={33} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">Khan Academy</div>
@@ -62,7 +62,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://mcommunity.umich.edu/#profile:asarav" target="_blank">
             <div class="contact-icon">
-                <img src="/assets/images/contact/mcommunity.gif" height="45" width="130" alt="MCommunity" decoding="async">
+                <SiteImage src="/assets/images/contact/mcommunity.gif" alt="MCommunity" width={130} height={45} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">MCommunity</div>
@@ -70,7 +70,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://medium.com/@asarav" target="_blank">
             <div class="contact-icon">
-                <img src="/assets/images/contact/medium.png" height="30" width="30" alt="Medium" decoding="async">
+                <SiteImage src="/assets/images/contact/medium.png" alt="Medium" width={30} height={30} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">Medium</div>
@@ -78,7 +78,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://scholar.google.com/citations?hl=en&user=COg2LBoAAAAJ" target="_blank">
             <div class="contact-icon">
-                <img src="/assets/images/contact/google_scholar_logo.png" height="25" width="150" alt="Google Scholar" decoding="async">
+                <SiteImage src="/assets/images/contact/google_scholar_logo.png" alt="Google Scholar" width={150} height={25} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">Google Scholar</div>
@@ -86,7 +86,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://www.codingame.com/profile/3c33ce7d0ee44bed877649955cb7a8db9800844" target="_blank">
             <div class="contact-icon contact-icon--dark">
-                <img src="/assets/images/contact/codingame.svg" height="25" width="150" alt="CodinGame" decoding="async">
+                <SiteImage src="/assets/images/contact/codingame.svg" alt="CodinGame" width={150} height={25} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">CodinGame</div>
@@ -94,7 +94,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://leetcode.com/asarav/" target="_blank">
             <div class="contact-icon">
-                <img src="/assets/images/contact/leetcode.png" height="33" width="33" alt="LeetCode" decoding="async">
+                <SiteImage src="/assets/images/contact/leetcode.png" alt="LeetCode" width={33} height={33} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">LeetCode</div>
@@ -102,7 +102,7 @@ import { buildDateLabel } from '../lib/site';
         </a></div>
         <div class="col-12 col-md-6"><a class="contact-card" href="https://www.codewars.com/users/asarav" target="_blank">
             <div class="contact-icon">
-                <img src="/assets/images/contact/codewars.svg" height="30" width="30" alt="Codewars" decoding="async">
+                <SiteImage src="/assets/images/contact/codewars.svg" alt="Codewars" width={30} height={30} />
             </div>
             <div class="contact-info">
                 <div class="contact-name">Codewars</div>

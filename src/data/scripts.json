@@ -1,0 +1,24 @@
+{
+  "shared": [
+    "fractal-runtime.js",
+    "i18n.js",
+    "media-fallback.js",
+    "hero-typed.js",
+    "site-motion.js",
+    "fireworks.js",
+    "background-fractal.js",
+    "footer-fractal.js",
+    "ambient-sound.js",
+    "brand-mark.js",
+    "scroll-progress.js",
+    "calendar-anniversary.js",
+    "konami.js",
+    "page-transitions.js",
+    "hero-floor-parallax.js"
+  ],
+  "shell": [
+    "i18n.js",
+    "site-motion.js",
+    "media-fallback.js"
+  ]
+}

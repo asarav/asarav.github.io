@@ -2,9 +2,9 @@
   "ci": {
     "collect": {
       "url": [
-        "http://127.0.0.1:4000/",
-        "http://127.0.0.1:4000/projects/",
-        "http://127.0.0.1:4000/books/"
+        "http://127.0.0.1:4321/",
+        "http://127.0.0.1:4321/projects/",
+        "http://127.0.0.1:4321/books/"
       ],
       "numberOfRuns": 1,
       "settings": {

@@ -3,11 +3,12 @@
 
     const shell = document.querySelector('.consumption-body');
     const chronology = document.querySelector('[data-chronology]');
-    const fullList = document.querySelector('.consumption-list.full-res');
-    const mobileList = document.querySelector('.consumption-list.mobile-res');
+    // One list: the wide row and the stacked phone card are the same markup,
+    // laid out by CSS, so nothing is rendered (or observed) twice.
+    const list = document.querySelector('.consumption-list');
     const hero = document.querySelector('.page-top');
 
-    if (!shell || !chronology || !fullList || !mobileList) {
+    if (!shell || !chronology || !list) {
         return;
     }
 
@@ -23,9 +24,8 @@
     const dateEl = chronology.querySelector('[data-chronology-date]');
     const metaEl = chronology.querySelector('[data-chronology-meta]');
 
-    const fullItems = Array.from(fullList.querySelectorAll(':scope > .item.info'));
-    const mobileItems = Array.from(mobileList.querySelectorAll(':scope > .item.info'));
-    const totalItems = Math.max(fullItems.length, mobileItems.length);
+    const items = Array.from(list.querySelectorAll(':scope > .item.info'));
+    const totalItems = items.length;
     const loadSentinel = shell.querySelector('[data-consumption-sentinel]');
 
     const BATCH_SIZE = 100;
@@ -63,10 +63,10 @@
     }
 
     // The card already renders its date, title and type; read them back instead
-    // of repeating them in data attributes on all 3,192 cards (desktop + mobile),
-    // which cost ~52 KB of gzip on the 4.2 MB page.
+    // of repeating them in data attributes on all 1,596 cards, which cost
+    // ~26 KB of gzip on the page.
     const STRUCTURAL_CLASSES = [
-        'row', 'item', 'info', 'mobile',
+        'item', 'info',
         'hidden', 'visible', 'is-revealed', 'will-reveal', 'is-jump-target'
     ];
 
@@ -126,8 +126,6 @@
         }
     }
 
-    // Track only the cards crossing the middle of the viewport. This keeps
-    // the rail stable even when several cards are visible at once.
     const activeItems = new Set();
     const parallaxItems = new Set();
     let parallaxDisabled = false;
@@ -270,11 +268,7 @@
     }
 
     function updateActiveFallback() {
-        const list = window.matchMedia('(max-width: 768px)').matches
-            ? mobileItems
-            : fullItems;
-
-        const best = findClosestToCenter(list);
+        const best = findClosestToCenter(items);
 
         if (best) {
             setChronology(best);
@@ -354,8 +348,7 @@
         const end = Math.min(start + BATCH_SIZE, totalItems);
 
         for (let i = start; i < end; i++) {
-            revealItem(fullItems[i]);
-            revealItem(mobileItems[i]);
+            revealItem(items[i]);
         }
 
         batchCount++;
@@ -430,17 +423,11 @@
 
     // Keep the initial payload light, as before.
     for (let i = BATCH_SIZE; i < totalItems; i++) {
-        if (fullItems[i]) {
-            fullItems[i].classList.add('hidden');
-        }
-
-        if (mobileItems[i]) {
-            mobileItems[i].classList.add('hidden');
-        }
+        items[i].classList.add('hidden');
     }
 
-    if (fullItems[0]) {
-        setChronology(fullItems[0]);
+    if (items[0]) {
+        setChronology(items[0]);
     }
 
     renderNextBatch();
@@ -461,48 +448,41 @@
     updateProgress();
     updateChronologyVisibility();
 
-    // Year jump: populate selects and scroll to the first entry of a chosen year.
+    // Year jump: populate the rail's select and scroll to the first entry of
+    // the chosen year.
     (function setupYearJump() {
-        var yearSelects = Array.from(document.querySelectorAll('[data-year-jump]'));
+        const yearSelect = chronology.querySelector('[data-year-jump]');
 
-        if (!yearSelects.length || !fullItems.length) {
+        if (!yearSelect || !items.length) {
             return;
         }
 
-        var years = Array.from(new Set(fullItems.map(function (item) {
-            var d = itemDate(item);
-            var m = d.match(/(\d{4})/);
-            return m ? m[1] : null;
+        const years = Array.from(new Set(items.map(function (item) {
+            const date = itemDate(item);
+            const match = date.match(/(\d{4})/);
+            return match ? match[1] : null;
         }).filter(Boolean))).sort(function (a, b) {
             return b - a;
         });
 
-        function jumpToYear(y, activeSelect) {
+        function jumpToYear(year) {
             // Render every batch so the target is guaranteed to be in the DOM.
             while (!allBatchesRendered) {
                 renderNextBatch();
             }
 
-            // Pick the list that is actually visible. At narrow widths the
-            // full-res list is display: none and the mobile-res list shows
-            // instead, so scrolling to a full-res item's position would land
-            // near the top of the page.
-            var visibleList = fullList.offsetParent !== null ? fullList : mobileList;
-            var visibleItems = visibleList === fullList ? fullItems : mobileItems;
-
             // The list is newest-first, so pick the earliest-dated entry of
-            // the chosen year (the "first date" of that year), not just the
-            // first match in DOM order.
-            var matches = visibleItems.filter(function (item) {
-                var d = itemDate(item);
-                var m = d.match(/(\d{4})/);
-                return m && m[1] === y;
+            // the chosen year, not just the first match in DOM order.
+            const matches = items.filter(function (item) {
+                const match = itemDate(item).match(/(\d{4})/);
+                return match && match[1] === year;
             });
 
-            var target = null;
-            var targetTime = 0;
+            let target = null;
+            let targetTime = 0;
+
             matches.forEach(function (item) {
-                var itemTime = new Date(itemDate(item)).getTime();
+                const itemTime = new Date(itemDate(item)).getTime();
                 if (isNaN(itemTime)) {
                     return;
                 }
@@ -526,11 +506,11 @@
             // Position the target just below the sticky chronology rail. The
             // rail hangs from the navbar, so its sticky offset has to be part
             // of the calculation (it includes the iOS safe-area inset).
-            var railHeight = chronology.offsetHeight || 80;
-            var railTop = parseFloat(
+            const railHeight = chronology.offsetHeight || 80;
+            const railTop = parseFloat(
                 window.getComputedStyle(chronology).top
             ) || navHeight;
-            var top =
+            const top =
                 target.getBoundingClientRect().top +
                 window.scrollY -
                 railTop -
@@ -550,31 +530,21 @@
             setTimeout(function () {
                 target.classList.remove('is-jump-target');
             }, 1000);
-
-            // Keep the other select in sync.
-            yearSelects.forEach(function (s) {
-                if (s !== activeSelect) {
-                    s.value = y;
-                }
-            });
         }
 
-        yearSelects.forEach(function (select) {
-            years.forEach(function (y) {
-                var opt = document.createElement('option');
-                opt.value = y;
-                opt.textContent = y;
-                select.appendChild(opt);
-            });
-
-            select.onchange = function () {
-                var y = select.value;
-                if (!y) {
-                    return;
-                }
-                jumpToYear(y, select);
-            };
+        years.forEach(function (year) {
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            yearSelect.appendChild(option);
         });
+
+        yearSelect.onchange = function () {
+            if (!yearSelect.value) {
+                return;
+            }
+            jumpToYear(yearSelect.value);
+        };
     })();
 
     window.__renderAll = function () {

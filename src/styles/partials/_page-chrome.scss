@@ -1,0 +1,575 @@
+// ===========================================================================
+
+// CROSS-PAGE TRANSITIONS
+
+// ===========================================================================
+
+@view-transition {
+  navigation: auto;
+}
+
+.brand-mark {
+  view-transition-name: brand-mark;
+}
+
+.brand-word {
+  view-transition-name: brand-word;
+}
+
+::view-transition-group(brand-mark), ::view-transition-group(brand-word) {
+  animation-duration: 0.42s;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(root) {
+  animation: site-page-out 0.3s ease both;
+}
+
+::view-transition-new(root) {
+  animation: site-page-in 0.6s var(--ease-out) both;
+}
+
+@keyframes site-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes site-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #content > .page-top > :not(.hero-frame):not(.hero-plane):not(.hero-floor):not(.page-top__shine):not(.page-top__light):not(.weather-bg):not(.matrix-rain):not(.fireworks):not(.scene-timelapse):not(.background-fractal) {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .tile, .contact-card, .game, .item.info {
+    transform: none !important;
+  }
+
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #site #content > .page-top:not(.home-hero):not(.log-hero) {
+    animation: inner-hero-drift 26s var(--ease-out) infinite alternate;
+  }
+}
+
+@keyframes inner-hero-drift {
+  from {
+    background-position: 48% 52%;
+  }
+
+  to {
+    background-position: 52% 46%;
+  }
+}
+
+body.is-boosted #site {
+  filter: brightness(1.06) saturate(1.12);
+  transition: filter 0.4s var(--ease-out);
+}
+
+/* Active-state propagation: inner elements follow the container */
+
+
+
+.contact-card:active .contact-name {
+  color: var(--signal);
+}
+
+.contact-card:active .contact-icon {
+  filter: brightness(1.18) saturate(1.1);
+}
+
+.game:active h4,
+.game:active .game-title {
+  color: var(--signal);
+}
+
+.hero-floor {
+  position: absolute;
+  top: auto;
+  right: clamp(24px, 4vw, 48px);
+  bottom: clamp(10px, 1.2vw, 16px);
+  z-index: 2;
+  margin: 0;
+  color: rgba(183, 216, 230, 0.055);
+  font-family: var(--font-floor);
+  font-size: clamp(7rem, 18vw, 15rem);
+  font-weight: 700;
+  // Match the digits' visual bottom to the element box so the gap is
+  // predictable across hero heights and viewports.
+  line-height: 0.68;
+  letter-spacing: -0.06em;
+  pointer-events: none;
+  user-select: none;
+  -webkit-text-stroke: 1px rgba(139, 181, 204, 0.04);
+}
+
+// Orbitron has uniform lining figures for every digit, so the same placement
+// works on every page (including the home hero's "G" label).
+#site #content > .page-top:not(.home-hero) .hero-floor {
+  font-family: var(--font-floor);
+  font-size: clamp(4.9rem, 12.6vw, 10.5rem);
+}
+
+.footer-wordmark {
+  // The watermark is its own stroke, drawn in the field's own colour: a dark
+  // halo under it would only thicken a mark that is meant to be a ghost.
+  text-shadow: none;
+  position: absolute;
+  left: 50%;
+  bottom: -0.12em;
+  z-index: 0;
+  margin: 0;
+  // A whisper of fill under the stroke: the outline alone was almost lost
+  // against the field once the field got its own edges.
+  color: rgba(139, 181, 204, 0.035);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 12rem);
+  font-weight: 700;
+  line-height: 0.72;
+  letter-spacing: -0.06em;
+  // It starts below its resting place and fades in when the footer is revealed.
+  opacity: 0;
+  transform: translateX(-50%) translateY(24px);
+  transition: opacity 1s var(--ease-out) 0.2s, transform 1s var(--ease-out) 0.2s;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(139, 181, 204, 0.14);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hover-state propagation: inner elements follow the container */
+
+.tile:hover .tile-title,
+.tile:hover .tile-index,
+.tile:hover .tile-kicker {
+  color: var(--ice);
+}
+
+.tile:hover .tile-explanation p {
+  color: var(--frost);
+}
+
+.tile:active .tile-title,
+.tile:active .tile-index,
+.tile:active .tile-kicker {
+  color: var(--signal);
+  text-shadow: 0 0 14px rgba(209, 73, 73, 0.45);
+}
+
+.tile:active .tile-explanation p {
+  color: var(--signal);
+}
+
+#content > section:hover h1,
+#content > section:hover h2,
+#content > section:hover .heading {
+  color: var(--ice);
+}
+
+.contact-card:hover .contact-name {
+  color: var(--ice);
+}
+
+.contact-card:hover .contact-icon {
+  filter: brightness(1.15) saturate(1.1);
+}
+
+.game:hover h4,
+.log-card:hover h3,
+.log-card:hover h4,
+.song:hover h3,
+.song:hover h4,
+.about-shell section:hover h2 {
+  color: var(--ice);
+}
+
+.log-card:active h3, .log-card:active h4,
+.song:active h3, .song:active h4 {
+  color: var(--signal);
+}
+
+.js-motion #footer.is-revealed .footer-wordmark {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.js-motion #footer .footer-label::after {
+  transform: scaleX(0);
+}
+
+.js-motion #footer.is-revealed .footer-label::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .footer-label::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  #footer::after {
+    transition: none;
+  }
+
+  #footer .footer-fractal {
+    transition: none;
+  }
+}
+
+/* Footer as a whole reacts on hover/focus */
+
+#footer:hover::after,
+#footer:focus-within::after {
+  opacity: 1;
+}
+
+#footer:hover .footer-wordmark,
+#footer:focus-within .footer-wordmark {
+  opacity: 0.2;
+  transform: translateX(-50%) translateY(0) scale(1.02);
+}
+
+#footer:hover .footer-column,
+#footer:focus-within .footer-column {
+  transform: translateY(-2px);
+}
+
+.hero-weather {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 54px;
+  margin: clamp(20px, 3vw, 34px) 0 0;
+  padding: 9px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: rgba(7, 11, 16, 0.58);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  color: var(--frost);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--ice);
+    background: rgba(16, 26, 36, 0.9);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+
+    .hero-weather__location {
+      color: rgba(219, 241, 250, 0.82);
+    }
+
+    .hero-weather__condition {
+      color: #fff;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ice);
+    outline-offset: 3px;
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+    border-color: var(--signal);
+    background: rgba(209, 73, 73, 0.2);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+
+    .hero-weather__condition {
+      color: var(--signal);
+    }
+  }
+
+  &__icon {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--ice);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.4;
+  }
+
+  &__icon[data-weather-scene="day"],
+  &__icon[data-weather-scene="sunrise"],
+  &__icon[data-weather-scene="sunset"] {
+    stroke: var(--amber);
+  }
+
+  &__icon[data-weather-scene="snow"] {
+    stroke: var(--frost);
+  }
+
+  &__readout {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__location {
+    color: rgba(219, 241, 250, 0.62);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    transition: color var(--dur-fast) ease;
+  }
+
+  &__date {
+    color: rgba(219, 241, 250, 0.74);
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+    transition: color var(--dur-fast) ease;
+  }
+
+  &__period {
+    color: var(--amber);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    transition: color var(--dur-fast) ease;
+  }
+
+  &__condition {
+    overflow-wrap: anywhere;
+    color: rgba(219, 241, 250, 0.78);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    transition: color var(--dur-fast) ease;
+  }
+
+  &__refresh {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin-left: 5px;
+    color: var(--muted);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: color var(--dur-fast) ease, transform var(--dur-base) var(--ease-out);
+  }
+
+  &:hover &__refresh,
+  &:focus-visible &__refresh {
+    transform: rotate(90deg);
+    color: var(--ice);
+  }
+
+  &.is-refreshing &__refresh {
+    animation: weather-refresh-spin 1s linear infinite;
+  }
+}
+
+@keyframes weather-refresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-weather[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-weather,
+  .hero-weather__refresh {
+    transition: none;
+    animation: none !important;
+  }
+}
+
+/* Language pills in About Me */
+.language-list li {
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
+  border-radius: 2px;
+  padding: 2px 6px;
+}
+
+.language-list li:hover {
+  background-color: rgba(143, 208, 232, 0.08);
+  color: var(--frost);
+  transform: translateY(-1px);
+}
+
+/* Reduced motion and mobile coverage */
+@media (prefers-reduced-motion: reduce) {
+  .matrix-rain,
+  .weather-bg {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-data: reduce) {
+  .matrix-rain,
+  .weather-bg {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .matrix-rain {
+    display: none !important;
+  }
+  .weather-bg {
+    opacity: 0.6;
+  }
+}
+
+// Floor 0 directory
+.floor-directory { padding: clamp(48px, 6vw, 96px) var(--gutter); color: var(--frost); }
+.floor-directory .container { max-width: var(--content-max); margin: 0 auto; }
+.floor-directory__title { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+.floor-directory__list { list-style: none; padding: 0; margin: 0 0 48px; }
+.floor-directory__list li { border-top: 1px solid var(--line); padding: 12px 0; }
+.floor-directory__list li:last-child { border-bottom: 1px solid var(--line); }
+.floor-directory__list a { display: flex; align-items: center; gap: 16px; color: var(--frost); text-decoration: none; transition: color 0.2s ease; }
+.floor-directory__list a:hover { color: var(--ice); }
+.floor-directory__num { font-family: var(--font-floor); font-size: 1.4rem; font-weight: 700; color: var(--signal); min-width: 2.4rem; }
+.floor-directory__blueprint { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
+.floor-directory__blueprint dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.floor-directory__blueprint dd { margin: 0; color: var(--frost); }
+.floor-directory__blueprint dd a { color: var(--ice); }
+
+.footer-transmission { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--muted); margin: 8px 0 0; font-style: italic; }
+
+.footnote { position: relative; border-bottom: 1px dotted var(--muted); cursor: help; }
+.footnote::after { content: attr(data-note); position: absolute; left: 0; bottom: 1.4em; min-width: 200px; max-width: 280px; padding: 8px 10px; background: rgba(16,26,36,0.96); color: var(--frost); border: 1px solid var(--line); border-radius: 2px; font-size: 0.78rem; line-height: 1.4; opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity 0.2s ease, transform 0.2s ease; z-index: 20; }
+.footnote:hover::after, .footnote:focus::after { opacity: 1; transform: translateY(0); }
+
+@keyframes hero-breathe {
+  0% { opacity: 0.96; }
+  100% { opacity: 1; }
+}
+.hero-floor, .hero-floor--label { animation: hero-breathe 8s ease-in-out infinite alternate; }
+
+// The block cursor is the saturated end of the same green, the way a
+// terminal's cell reads brighter than the text around it.
+.hero-note__cursor {
+  display: inline-block;
+  margin-left: 1px;
+  color: #00ff41;
+  font-weight: 400;
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.6);
+  animation: hero-note-blink 1.05s steps(2, start) infinite;
+}
+
+@keyframes hero-note-blink {
+  to { visibility: hidden; }
+}
+
+/* While a line is being typed it reads as terminal-green (#90ee90, the pale
+   green the effect was first drawn with); once it is finished it settles back
+   into its real color.
+
+   The face is the point: White Rabbit, a monospaced terminal face from 1999 —
+   flat, rounded, drawn from low-res console glyphs. Its only glyphs are the
+   96 of basic ASCII, so the fallback is Courier New, which is close in feature
+   and in advance (0.6em against White Rabbit's 0.571em): anything the face
+   lacks, like an em dash, lands within half a pixel of its cell. Text sits on
+   a fixed cell grid: no ligatures, no kerning, nothing the font does on its
+   own. */
+.is-typing {
+  color: #90ee90 !important;
+  background-color: rgba(0, 0, 0, 0.45) !important;
+  font-family: 'White Rabbit', 'Courier New', 'DejaVu Sans Mono', monospace !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  font-variant-ligatures: none !important;
+  font-feature-settings: 'liga' 0, 'calt' 0 !important;
+  font-kerning: none !important;
+  text-shadow: none !important;
+  border-radius: 0 !important;
+  transition: color 0.6s ease, background-color 0.6s ease, font-family 0s, text-shadow 0.6s ease;
+}
+
+/* Chrome localisation. The markup is written in English and stays that way, so
+   a visitor whose browser asks for ja/es/nl would otherwise see the English nav
+   and headings for the moment before src/scripts/i18n.js swaps them. Only the
+   tagged strings are held back, and only until the swap (the early inline
+   script in Base.astro also clears the class after two seconds, so a failed
+   script reveals the English copy instead of nothing). */
+.i18n-pending [data-i18n] {
+  visibility: hidden;
+}
+
+/* Japanese headings.
+   The display treatment above is built for Latin caps: the <span> is drawn as
+   a 1.5px outline with a transparent fill and the tracking is negative. Both
+   read as a designed effect on a word like "Abstract" and both destroy a
+   dense kanji — 概 is thirteen strokes, and at hairline width with no fill
+   they merge into a wireframe. The line height needs a little air too: 0.92 is
+   tuned to the cap height of a Latin display face, while CJK ink overflows its
+   em box at both ends.
+
+   Scoped with :lang because src/scripts/i18n.js tags each swapped element with
+   its own language rather than the document, so the selector has to match the
+   heading itself. !important is deliberate: every page sheet sets its own
+   .heading and those sheets are linked after this one. */
+h1:lang(ja),
+.heading:lang(ja) {
+  letter-spacing: 0 !important;
+  line-height: 1.08 !important;
+
+  span {
+    color: inherit !important;
+    -webkit-text-stroke-width: 0 !important;
+  }
+}
+
+/* /consumption/ outlines the heading element itself rather than a span inside
+   it, so the span rule above never reaches it: 消費メディア一覧 stayed a
+   seven-glyph stencil. Fill the element and drop its stroke; the hover tints
+   that repaint it transparent lose to !important, which is the trade — a ja
+   heading keeps its resting colour instead of shading on hover. */
+h1:lang(ja) {
+  color: var(--frost) !important;
+  -webkit-text-stroke-width: 0 !important;
+}

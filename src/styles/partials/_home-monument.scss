@@ -1,0 +1,351 @@
+// ===========================================================================
+
+// HOME - THE MONUMENT
+
+// ===========================================================================
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  grid-template-rows: auto 1fr auto auto;
+  gap: 0 clamp(96px, 10vw, 160px);
+  min-height: 480px;
+  padding-top: clamp(72px, 9vh, 112px);
+  padding-bottom: clamp(24px, 3vh, 36px);
+  background-position: 50% var(--hero-bg-pos, 50%);
+  background-repeat: no-repeat;
+  // The two veils stack, so the old pair composited to about 0.86 over the
+  // skyline in the middle of the hero. Thinner here as well: the display type
+  // carries itself, and the photograph is the point of the hero.
+  background-image: linear-gradient(90deg, rgba(7, 11, 16, 0.6) 0%, rgba(7, 11, 16, 0.3) 48%, rgba(7, 11, 16, 0.55) 100%), linear-gradient(180deg, rgba(7, 11, 16, 0.2) 0%, rgba(7, 11, 16, 0.5) 100%), var(--weather-home-image, url("/assets/images/city-rain.jpg")), linear-gradient(135deg, #1a2530, #0d1520);
+
+  .hero-floor--label {
+    top: auto;
+    right: clamp(24px, 4vw, 48px);
+    bottom: clamp(24px, 4vw, 48px);
+    line-height: 0.8;
+    font-family: var(--font-floor);
+    font-size: clamp(7rem, 18vw, 15rem);
+    font-weight: 700;
+  }
+
+  &::before {
+    background-image: linear-gradient(90deg, rgba(183, 216, 230, 0.09) 1px, transparent 1px), linear-gradient(180deg, rgba(183, 216, 230, 0.055) 1px, transparent 1px);
+    background-size: 12.5% 100%, 100% 110px;
+    opacity: 0.65;
+  }
+
+  &::after {
+    background: radial-gradient(ellipse at 72% 24%, rgba(113, 154, 181, 0.16), transparent 46%), radial-gradient(ellipse at 50% 42%, transparent 18%, rgba(4, 8, 12, 0.7) 100%);
+  }
+
+  .hero-frame {
+    position: absolute;
+    inset: 18px;
+    z-index: 2;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: rgba(237, 244, 247, 0.44);
+      border-style: solid;
+    }
+
+    span:nth-child(1) {
+      top: 0;
+      left: 0;
+      border-width: 1px 0 0 1px;
+    }
+
+    span:nth-child(2) {
+      top: 0;
+      right: 0;
+      border-width: 1px 1px 0 0;
+    }
+
+    span:nth-child(3) {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 1px 1px;
+    }
+
+    span:nth-child(4) {
+      right: 0;
+      bottom: 0;
+      border-width: 0 1px 1px 0;
+    }
+  }
+
+  .hero-plane {
+    position: absolute;
+    left: -18%;
+    right: -18%;
+    bottom: -6%;
+    height: 62%;
+    z-index: 1;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(183, 216, 230, 0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(183, 216, 230, 0.12) 1px, transparent 1px);
+    background-size: 72px 72px;
+    transform: perspective(740px) rotateX(74deg);
+    transform-origin: 50% 100%;
+    mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.5) 12%, rgba(0, 0, 0, 0.5) 60%, transparent 88%);
+    opacity: 0.3;
+    animation: hero-plane-drift 18s var(--ease-out) infinite alternate;
+  }
+
+  @keyframes hero-plane-drift {
+    from {
+      background-position: 0 0;
+    }
+
+    to {
+      background-position: 36px 0;
+    }
+  }
+
+  .hero-kicker {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 14px;
+    margin-bottom: clamp(54px, 9vh, 112px);
+    color: rgba(237, 244, 247, 0.58);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-main {
+    grid-column: 1;
+    align-self: start;
+    min-width: 0;
+    animation: hero-rise var(--dur-slow) var(--ease-out) 0.08s backwards;
+
+    .hero-index {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 18px;
+      color: var(--signal);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 38px;
+        height: 1px;
+        background: var(--signal);
+      }
+    }
+
+    h1 {
+      max-width: 100%;
+      margin: 0;
+      color: var(--frost);
+      font-size: clamp(3.8rem, 9.4vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: -0.065em;
+      text-transform: uppercase;
+      overflow-wrap: normal;
+      cursor: pointer;
+      transition: color 0.3s ease;
+
+      span {
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(237, 244, 247, 0.72);
+        transition: -webkit-text-stroke-color 0.3s ease, color 0.3s ease;
+      }
+    }
+
+    @supports not (-webkit-text-stroke: 1px #fff) {
+      h1 span {
+        color: var(--frost);
+      }
+    }
+  }
+
+  .hero-floorplan {
+    grid-column: 2;
+    align-self: start;
+    justify-self: end;
+    min-width: 0;
+    width: 100%;
+    max-width: 320px;
+    margin-left: clamp(32px, 4vw, 64px);
+    animation: hero-rise var(--dur-slow) var(--ease-out) 0.18s backwards;
+
+    .floor-label {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .floor {
+      display: grid;
+      grid-template-columns: 4.4rem minmax(0, 1fr);
+      gap: 14px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+      transition: background-color 0.25s ease, padding-left 0.25s ease;
+
+      &:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      &:hover {
+        padding-left: 8px;
+        background: rgba(143, 208, 232, 0.06);
+
+        .floor-year {
+          color: var(--amber);
+        }
+
+        .floor-role {
+          color: var(--frost);
+        }
+      }
+
+      &:active {
+        background: rgba(209, 73, 73, 0.08);
+
+        .floor-year {
+          color: var(--ice);
+        }
+      }
+    }
+
+    .floor-year {
+      color: var(--signal);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.55;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 1px rgba(0, 0, 0, 0.95);
+      transition: color 0.25s ease;
+    }
+
+    .floor-role {
+      color: rgba(237, 244, 247, 0.88);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      overflow-wrap: break-word;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 1px rgba(0, 0, 0, 0.95);
+      transition: color 0.25s ease;
+    }
+  }
+
+  .hero-note {
+    grid-column: 1 / -1;
+    max-width: 680px;
+    margin: clamp(24px, 4vh, 40px) 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 1px rgba(0, 0, 0, 0.95);
+    font-size: 1.04rem;
+    line-height: 1.6;
+    border-left: 1px solid var(--signal);
+    animation: hero-rise var(--dur-slow) var(--ease-out) 0.28s backwards;
+  }
+
+  .chevron-down {
+    grid-column: 1 / -1;
+    align-self: end;
+    justify-self: center;
+    margin-top: 24px;
+    animation: hero-rise var(--dur-slow) var(--ease-out) 0.36s backwards;
+  }
+
+  &:hover .hero-main h1 {
+    color: var(--signal);
+  }
+
+  &:hover .hero-main h1 span {
+    -webkit-text-stroke-color: var(--ice);
+  }
+
+  &:active .hero-main h1 {
+    color: var(--ice);
+  }
+
+  &:active .hero-main h1 span {
+    -webkit-text-stroke-color: var(--signal);
+  }
+
+  @media only screen and (max-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 0.72fr);
+
+    .hero-main h1 {
+      font-size: clamp(3.4rem, 8.4vw, 7rem);
+    }
+  }
+
+  @media only screen and (max-width: 900px) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    gap: 0;
+    min-height: 0;
+    padding-top: 104px;
+    padding-bottom: 48px;
+
+    .hero-kicker {
+      margin-bottom: 56px;
+    }
+
+    .hero-main {
+      grid-column: 1;
+    }
+
+    .hero-floorplan {
+      grid-column: 1;
+      justify-self: stretch;
+      max-width: none;
+      margin-top: 52px;
+    }
+
+    .hero-note {
+      margin-top: 44px;
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+    padding-top: 88px;
+
+    .hero-frame {
+      inset: 10px;
+    }
+
+    .hero-kicker {
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 44px;
+    }
+
+    .hero-main h1 {
+      font-size: clamp(2.5rem, 12.4vw, 4rem);
+      letter-spacing: -0.07em;
+    }
+
+    .hero-floorplan {
+      margin-top: 40px;
+
+      .floor {
+        grid-template-columns: 3.8rem minmax(0, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .hero-note {
+      font-size: 0.98rem;
+    }
+  }
+}
+

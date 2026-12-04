@@ -1,51 +1,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pages } from '../lib/pages';
+import shellManifest from '../generated/shell-assets.json';
 
 export const prerender = true;
 
-const PAGES_DIR = path.join(process.cwd(), 'src/pages');
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 
-/** Routes that actually exist as pages, never a hardcoded wish list. */
+/** Routes that exist as pages, never a hardcoded wish list. */
 function routes(): string[] {
-  const found: string[] = [];
-
-  const walk = (dir: string, base = '') => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const rel = base ? `${base}/${entry.name}` : entry.name;
-      if (entry.isDirectory()) {
-        walk(path.join(dir, rel), rel);
-        continue;
-      }
-      if (!rel.endsWith('.astro')) continue;
-      if (rel === '404.astro') continue;
-      // A page can opt out of the install-time shell when it is too large to
-      // be worth fetching on every first visit; the fetch handler still caches
-      // it the first time someone opens it.
-      if (/export const precache = false;/.test(fs.readFileSync(path.join(dir, rel), 'utf8'))) continue;
-      const route =
-        rel === 'index.astro'
-          ? '/'
-          : rel.endsWith('/index.astro')
-            ? `/${rel.slice(0, -'/index.astro'.length)}/`
-            : `/${rel.replace(/\.astro$/, '')}/`;
-      if (!found.includes(route)) found.push(route);
-    }
-  };
-
-  walk(PAGES_DIR);
-  return found.sort();
+  return pages()
+    .filter((page) => page.precache)
+    .map((page) => page.route)
+    .sort();
 }
 
-/** Fixed-name shell assets, included only when the build really produced them. */
+/**
+ * Fixed-name shell assets. The list comes from scripts/build-assets.mjs, which
+ * fails the build when a file listed in src/data/scripts.json was not emitted,
+ * so this can never precache a path the build does not contain.
+ */
 function shellAssets(): string[] {
   const candidates = [
-    '/assets/css/main.css',
-    '/assets/js/i18n.js',
-    '/assets/js/site-motion.js',
-    '/assets/js/media-fallback.js',
-    '/projects.json',
-    '/llms.txt'
+    ...shellManifest.styles,
+    ...shellManifest.scripts,
+    ...shellManifest.files
   ];
   return candidates.filter((url) => fs.existsSync(path.join(PUBLIC_DIR, url)));
 }

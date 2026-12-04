@@ -537,7 +537,7 @@
     // --- shared painting helpers -------------------------------------------
 
     function clamp01(value) {
-        return value < 0 ? 0 : (value > 1 ? 1 : value);
+        return window.FractalRuntime.clamp01(value);
     }
 
     function rampIndex(t) {

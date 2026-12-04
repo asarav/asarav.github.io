@@ -1,0 +1,69 @@
+// ===========================================================================
+
+// INNER PAGE HEROES
+
+// ===========================================================================
+
+#site #content > .page-top:not(.home-hero):not(.log-hero) {
+  height: auto !important;
+  min-height: 320px !important;
+  padding: 72px var(--gutter) 56px !important;
+  overflow: visible;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  text-align: left;
+  border-bottom: 0.5px solid var(--top-border);
+  background-repeat: no-repeat;
+
+  > :not(.hero-frame):not(.hero-plane):not(.hero-floor):not(.page-top__shine):not(.page-top__light):not(.weather-bg):not(.matrix-rain):not(.fireworks):not(.scene-timelapse):not(.background-fractal) {
+    width: 100%;
+    max-width: var(--content-max);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    color: var(--frost);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    text-align: left;
+    text-transform: uppercase;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+    animation: hero-rise var(--dur-slow) var(--ease-out) 0.08s backwards;
+    transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  .projects-explanation, .games-explanation, .contact-explanation, .consumption-explanation, .books-explanation, .music-explanation {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+
+    p {
+      color: rgba(237, 244, 247, 0.82);
+      font-size: 1.04rem;
+      line-height: 1.6;
+      margin-bottom: 6px;
+      text-align: center;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+    }
+  }
+
+  @media only screen and (max-width: 768px) {
+    min-height: 320px;
+    padding: 96px 20px 56px;
+
+    h1 {
+      font-size: clamp(2.3rem, 10vw, 4rem);
+    }
+
+    .projects-explanation p, .games-explanation p, .contact-explanation p, .consumption-explanation p, .books-explanation p, .music-explanation p {
+      font-size: 0.98rem;
+    }
+  }
+}
+

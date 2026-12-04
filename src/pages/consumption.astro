@@ -1,16 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ConsumptionItem from '../components/ConsumptionItem.astro';
-import { consumptionEntries } from '../lib/site';
+import { consumptionEntries } from '../lib/data';
 
-// The ledger is noindex-adjacent by design: it has always been left out of
-// /sitemap.xml, and the endpoint reads this flag instead of a second list.
-export const sitemap = false;
-
-// 4.2 MB of markup: too heavy to fetch in the service worker's install step on
-// every first visit. The network-first fetch handler still caches it on open.
-export const precache = false;
-
+// The page's listing flags (no sitemap, no install-time precache) are declared
+// once in src/lib/pages.ts, next to every other page route.
 const entries = consumptionEntries();
 ---
 
@@ -46,21 +40,11 @@ const entries = consumptionEntries();
         </span>
     </div>
 
-    <div class="consumption-list full-res">
+    <div class="consumption-list">
         <div class="row item title">
             <span class="col-12">Chronology · {entries.length} entries</span>
-            <div class="col-12 consumption-year-jump-wrap">
-                <label for="consumption-year-jump" class="consumption-year-jump-label">Jump to year</label>
-                <select id="consumption-year-jump" class="consumption-year-jump" data-year-jump>
-                    <option value="">—</option>
-                </select>
-            </div>
         </div>
-        {entries.map((item) => <ConsumptionItem item={item} view="desktop" />)}
-    </div>
-
-    <div class="consumption-list mobile-res">
-        {entries.map((item) => <ConsumptionItem item={item} view="mobile" />)}
+        {entries.map((item) => <ConsumptionItem item={item} />)}
     </div>
     <div class="consumption-sentinel" data-consumption-sentinel aria-hidden="true"></div>
 </div>

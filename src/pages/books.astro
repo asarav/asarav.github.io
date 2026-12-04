@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { absolute, canonical, imageAttrs, mediumArticles, shortMonthYear } from '../lib/site';
+import SiteImage from '../components/SiteImage.astro';
+import { absolute, canonical } from '../lib/url';
+import { shortMonthYear } from '../lib/format';
+import { mediumArticles } from '../lib/data';
 
 const articles = mediumArticles();
 const rank = (i: number) => String(i + 1).padStart(2, '0');
@@ -75,7 +78,7 @@ const graph = {
     <div class="book-layout">
         <div class="book-cover-column">
             <a class="book-cover-link" target="_blank" href="https://www.amazon.com/dp/B0BT4ZYKTF">
-                <img class="cover" src="/assets/images/books/Dreaming%20of%20a%20Hopeful%20Death/Front%20Cover.jpg" width="1604" height="2560" alt="Dreaming of a Hopeful Death cover" fetchpriority="high" decoding="async">
+                <SiteImage src="/assets/images/books/Dreaming%20of%20a%20Hopeful%20Death/Front%20Cover.jpg" alt="Dreaming of a Hopeful Death cover" class="cover" fetchpriority="high" />
             </a>
             <div class="book-meta">
                 <p><a target="_blank" href="https://www.amazon.com/author/a.s.mori">A. S. Mori</a>: Jan 30, 2023</p>
@@ -129,7 +132,7 @@ const graph = {
             <a class="writing-link" href={article.url} target="_blank" rel="noopener">
                 <span class="writing-rank" aria-hidden="true">{rank(i)}</span>
                 <span class="writing-thumb">
-                    <img src={`/${article.image}`} {...imageAttrs(`/${article.image}`)} alt="" loading="lazy" decoding="async">
+                    <SiteImage src={article.image} alt="" />
                 </span>
                 <span class="writing-body">
                     <span class="writing-title">{article.title}</span>

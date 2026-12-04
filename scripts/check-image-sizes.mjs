@@ -8,19 +8,13 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { walkFilesWith } from './lib/build-tree.mjs';
 
 const buildDir = process.argv[2] || 'dist';
 const root = process.cwd();
 const sizes = JSON.parse(fs.readFileSync(path.join(root, 'src/generated/image-sizes.json'), 'utf8'));
 
-const pages = [];
-(function walk(dir) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(full);
-    else if (entry.name.endsWith('.html')) pages.push(full);
-  }
-})(path.join(root, buildDir));
+const pages = walkFilesWith(path.join(root, buildDir), ['html']).map((rel) => path.join(root, buildDir, rel));
 
 // Two pages deliberately keep their <img> tags without dimensions. Declaring
 // the box makes Chrome rasterise those photographs at the reserved size, which

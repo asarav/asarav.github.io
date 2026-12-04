@@ -1,0 +1,647 @@
+// ===========================================================================
+
+// HOME - THE DIRECTORY
+
+// ===========================================================================
+
+.tile-list {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 20px);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: clamp(22px, 3.4vw, 42px) var(--gutter) clamp(84px, 10vw, 140px);
+
+  .tile {
+    position: relative;
+    display: block;
+    min-height: 420px;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--frost);
+    text-decoration: none;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    box-shadow: var(--elev-1);
+    transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+    animation: tile-rise 0.8s var(--ease-out) backwards;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transition: transform 0.9s var(--ease-out), filter 0.4s ease;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(7, 11, 16, 0.9) 0%, rgba(7, 11, 16, 0.56) 46%, rgba(7, 11, 16, 0.12) 100%), linear-gradient(180deg, rgba(7, 11, 16, 0.18) 0%, rgba(7, 11, 16, 0.48) 48%, rgba(7, 11, 16, 0.94) 100%);
+      border: 1px solid rgba(237, 244, 247, 0.16);
+      transition: inset 0.45s ease, border-color 0.45s ease, opacity 0.4s ease;
+    }
+
+    &:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--elev-2);
+      background-color: rgba(143, 208, 232, 0.04);
+
+      &::before {
+        transform: scale(1.04);
+      }
+
+      &::after {
+        inset: 8px;
+        border-color: rgba(237, 244, 247, 0.34);
+        opacity: 0.82;
+      }
+
+      .tile-enter {
+        color: var(--signal);
+        transform: translateX(6px);
+      }
+    }
+
+    &:active {
+      border-color: var(--signal);
+      box-shadow: var(--elev-1);
+      background-color: rgba(209, 73, 73, 0.06);
+    }
+
+    &:nth-child(1) {
+      animation-delay: 0.04s;
+    }
+
+    &:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+
+    &:nth-child(4) {
+      animation-delay: 0.22s;
+    }
+
+    &:nth-child(5) {
+      animation-delay: 0.28s;
+    }
+
+    &:nth-child(6) {
+      animation-delay: 0.34s;
+    }
+
+    &:nth-child(7) {
+      animation-delay: 0.4s;
+    }
+
+    .tile-index {
+      position: absolute;
+      top: 26px;
+      left: 28px;
+      z-index: 3;
+      color: rgba(237, 244, 247, 0.42);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      transition: color 0.3s ease;
+    }
+
+    .tile:hover .tile-index {
+      color: var(--signal);
+    }
+
+    .tile-content {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(24px, 3vw, 38px);
+      padding-top: clamp(68px, 7vw, 92px);
+    }
+
+    .tile-kicker {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .tile-title {
+      max-width: 14ch;
+      margin: 0;
+      color: var(--frost);
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .tile-explanation {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+
+      p {
+        max-width: 42ch;
+        margin: 0;
+        color: rgba(237, 244, 247, 0.78);
+        font-size: 0.98rem;
+        line-height: 1.5;
+      }
+    }
+
+    .tile-enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      color: var(--frost);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s ease, transform 0.3s ease;
+
+      span {
+        font-size: 0.95rem;
+      }
+    }
+
+    &.tile--projects {
+      grid-column: span 7;
+      min-height: 560px;
+
+      &::before {
+        background-image: url("/assets/images/homepage_tiles/projects.jpg"), linear-gradient(135deg, #57aae9, #368ed7);
+      }
+    }
+
+    &.tile--music {
+      grid-column: span 5;
+      min-height: 560px;
+
+      &::before {
+        background-image: url("/assets/images/homepage_tiles/music.png"), linear-gradient(135deg, #111111, #585530);
+      }
+    }
+
+    &.tile--games {
+      grid-column: span 5;
+      min-height: 420px;
+
+      &::before {
+        background-image: url("/assets/images/homepage_tiles/games.jpg"), linear-gradient(135deg, #026698, #03345c);
+      }
+    }
+
+    &.tile--books {
+      grid-column: span 7;
+      min-height: 420px;
+
+      &::before {
+        background-image: url("/assets/images/homepage_tiles/books.jpg"), linear-gradient(135deg, #05080b, #6cadda);
+      }
+    }
+
+    &.tile--consumption {
+      grid-column: span 8;
+      min-height: 390px;
+
+      &::before {
+        background-image: url("/assets/images/homepage_tiles/consumption.jpg"), linear-gradient(135deg, #dcd9d0, #a9a29b);
+      }
+    }
+
+    &.tile--about {
+      grid-column: span 4;
+      min-height: 390px;
+
+      &::before {
+        background-image: url("/assets/images/homepage_tiles/about-me.jpg"), linear-gradient(135deg, #161616, #1c1c1c);
+      }
+    }
+
+    &.tile--contact {
+      grid-column: 1 / -1;
+      min-height: 300px;
+
+      &::before {
+        background-image: url("/assets/images/homepage_tiles/contact.jpg"), linear-gradient(135deg, #3c3e47, #504e51);
+      }
+
+      .tile-content {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .tile-heading {
+        flex: 0 0 auto;
+      }
+
+      .tile-explanation {
+        width: auto;
+        max-width: 460px;
+        justify-content: flex-end;
+        text-align: right;
+      }
+    }
+  }
+
+  @media only screen and (max-width: 1000px) {
+    .tile {
+      &.tile--projects, &.tile--music, &.tile--games, &.tile--books, &.tile--consumption, &.tile--about {
+        grid-column: span 6;
+        min-height: 380px;
+      }
+
+      &.tile--projects, &.tile--music {
+        min-height: 480px;
+      }
+    }
+  }
+
+  @media only screen and (max-width: 700px) {
+    .tile {
+      grid-column: 1 / -1 !important;
+      min-height: 330px;
+
+      &.tile--projects, &.tile--music, &.tile--games, &.tile--books, &.tile--consumption, &.tile--about, &.tile--contact {
+        grid-column: 1 / -1;
+        min-height: 330px;
+      }
+
+      &.tile--contact {
+        min-height: 290px;
+
+        .tile-content {
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: space-between;
+        }
+
+        .tile-explanation {
+          width: 100%;
+          max-width: none;
+          justify-content: space-between;
+          text-align: left;
+        }
+      }
+
+      .tile-title {
+        max-width: 12ch;
+        font-size: clamp(1.8rem, 8vw, 2.6rem);
+      }
+
+      .tile-explanation {
+        align-items: flex-end;
+      }
+
+      .tile-explanation p {
+        max-width: 34ch;
+        font-size: 0.94rem;
+      }
+    }
+  }
+}
+
+#footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(40px, 6vw, 72px) max(var(--gutter), env(safe-area-inset-right, 0px)) calc(clamp(40px, 6vw, 72px) + var(--safe-bottom)) max(var(--gutter), env(safe-area-inset-left, 0px));
+  color: var(--frost);
+  background: radial-gradient(ellipse at 50% 0%, rgba(71, 111, 142, 0.18), transparent 58%), linear-gradient(180deg, #0a121a 0%, #070b10 100%);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  opacity: 1;
+  transition: border-color 0.9s ease, filter 0.9s ease;
+
+  // Every glyph in the footer carries a dark outline, so the links keep an edge
+  // whatever colour the field behind them has reached. Under no circumstances
+  // is the type resized, reweighted or tracked out to compensate, and that is
+  // deliberate: shadows draw only outside the letterforms, where a stroke
+  // (or a smaller, bolder cut) would eat into them. All the outlined text sits
+  // inside this element, so the shadow is set once and inherited.
+  // The thinnest edge the renderer can draw: half-pixel offsets, which is a
+  // hairline on a 2x screen and rounds to a single pixel otherwise. Anything
+  // finer is rounded out of existence, so this is the floor rather than a
+  // preference. One soft pass at 1.5px remains so the edge does not simply
+  // vanish on a 1x display.
+  text-shadow:
+    -0.5px 0 0 var(--footer-halo),
+    0.5px 0 0 var(--footer-halo),
+    0 -0.5px 0 var(--footer-halo),
+    0 0.5px 0 var(--footer-halo),
+    -0.5px -0.5px 0 var(--footer-halo),
+    0.5px -0.5px 0 var(--footer-halo),
+    -0.5px 0.5px 0 var(--footer-halo),
+    0.5px 0.5px 0 var(--footer-halo),
+    0 0 1.5px var(--footer-halo-soft);
+
+  // A faint Julia field behind the footer, painted by footer-fractal.js. The
+  // intensity lives in the canvas alpha, so this only decides how present the
+  // layer is overall; it stays under the links at every width.
+  // Above the hover scrim (`&::after`, z-index 0) and below the content: the
+  // scrim is a background wash, and it used to paint over this layer exactly
+  // while the pointer was on the footer, which is when the field should drift.
+  .footer-fractal {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.6s ease;
+  }
+
+  &.is-fractal-ready .footer-fractal {
+    opacity: 0.62;
+
+    // The stacked phone footer is taller and narrower, which stretches the
+    // field across the link rows; hold it back further there.
+    @media (max-width: 700px) {
+      opacity: 0.34;
+    }
+  }
+
+  // While the schedule hands over to another variant, footer-fractal.js holds
+  // the canvas dim behind the rebuild so the swap is a dissolve instead of one
+  // figure replaced by another. A class rather than an inline style, so the
+  // narrow-footer opacity above still applies once the fade back in ends; the
+  // reduced-motion block below turns the transition off.
+  &.is-fractal-swapping .footer-fractal {
+    opacity: 0;
+    transition-duration: 0.45s;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, rgba(80, 125, 155, 0.26), transparent 58%), linear-gradient(180deg, #0c1620 0%, #070b10 100%);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+
+  &:hover {
+    border-top-color: var(--line-strong);
+    filter: brightness(1.04);
+  }
+
+  .footer-inner {
+    position: relative;
+    z-index: 2;
+    max-width: var(--content-max);
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+    margin: 0;
+    padding: 0 0 clamp(28px, 4vw, 40px);
+  }
+
+  .footer-label {
+    position: relative;
+    margin: 0 0 14px;
+    color: var(--steel);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 1px;
+      margin-top: 10px;
+      background: linear-gradient(90deg, var(--signal), var(--ice));
+      transform: scaleX(1);
+      transform-origin: left center;
+      transition: transform 0.8s var(--ease-out);
+    }
+  }
+
+  .footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.92rem;
+    transition: transform 0.3s var(--ease-out);
+
+    &:nth-child(2) .footer-label::after {
+      transition-delay: 0.1s;
+    }
+
+    &:nth-child(3) .footer-label::after {
+      transition-delay: 0.2s;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+
+      &:hover {
+        color: var(--frost);
+        border-bottom-color: var(--line-strong);
+      }
+
+      &:active {
+        color: var(--signal);
+        border-bottom-color: var(--signal);
+      }
+
+      .footer-link-icon {
+        width: 12px;
+        height: 12px;
+        color: var(--steel);
+        stroke-width: 1.8;
+        opacity: 0.5;
+        transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s var(--ease-out);
+      }
+
+      &:hover .footer-link-icon {
+        color: var(--ice);
+        opacity: 1;
+        transform: translateX(3px);
+      }
+
+      &:active .footer-link-icon {
+        color: var(--signal);
+        opacity: 1;
+      }
+
+      &[target="_blank"]:hover .footer-link-icon {
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    // Tops, not centres: a quote that wraps to a second line then grows
+    // downward instead of re-centring the whole row and nudging the link.
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding: 20px 0 26px;
+    border-top: 1px solid var(--line);
+    color: var(--steel);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    p {
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    // The quote is typed in one character at a time, so its width keeps growing
+    // while the row is on screen. It gets the spare room of the row and clips
+    // inside a column of its own: without that, a long quote widened past the
+    // row and pushed "Back to top" onto the next line or past the right edge.
+    .footer-transmission {
+      flex: 1 1 0;
+      min-width: 0;
+      margin: 0;
+      text-align: center;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      gap: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: var(--frost);
+      }
+
+      &:active {
+        color: var(--signal);
+      }
+
+      .footer-link-icon {
+        width: 12px;
+        height: 12px;
+        color: var(--steel);
+        stroke-width: 1.8;
+        opacity: 0.6;
+        transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s var(--ease-out);
+      }
+
+      &:hover .footer-link-icon {
+        color: var(--ice);
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+
+      &:active .footer-link-icon {
+        color: var(--signal);
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  #footer {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-column:nth-child(3) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+
+      .footer-label {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 560px) {
+  #footer {
+    .footer-grid {
+      column-gap: 20px;
+      row-gap: 24px;
+    }
+
+    .footer-column:nth-child(3) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-base {
+      padding-top: 18px;
+      gap: 10px;
+      font-size: 0.56rem;
+      letter-spacing: 0.05em;
+
+      // Three columns leave the quote a sliver on a phone, so it takes a row
+      // of its own under the copyright and the link.
+      .footer-transmission {
+        order: 3;
+        flex: 1 0 100%;
+        text-align: left;
+        -webkit-line-clamp: 3;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 360px) {
+  #footer {
+    .footer-base {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+}
+

@@ -1,0 +1,59 @@
+---
+import { asset, imageAttrs } from '../lib/url';
+
+interface Props {
+  /** Asset path as the data spells it; spaces become %20 here. */
+  src: string;
+  alt: string;
+  /** For the responsive pages: adds the .mobile variant beside the full file. */
+  mobile?: boolean;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  /** Page stylesheet class the image had before it lived here. */
+  class?: string;
+  /** Pages that must not reserve a box (about, log) pass this. */
+  noDimensions?: boolean;
+  /** Explicit display box, for logos and icons rather than photographs. */
+  width?: number;
+  height?: number;
+}
+
+const {
+  src,
+  alt,
+  mobile = false,
+  sizes,
+  loading = 'lazy',
+  fetchpriority,
+  class: className,
+  noDimensions = false,
+  width,
+  height
+} = Astro.props;
+
+// Page data spells these paths root-relative or not, with spaces raw or
+// already encoded; the browser needs a root-absolute, encoded URL, and the
+// size map indexes both spellings.
+const url = asset(src).split(' ').join('%20');
+const intrinsic = imageAttrs(url);
+const mobileUrl = mobile ? url.replace(/(\.[a-z0-9]+)$/i, '.mobile$1') : undefined;
+const mobileSize = mobileUrl ? imageAttrs(mobileUrl) : {};
+
+// The mobile copy is the 1200w candidate every hand-written srcset used; the
+// full file's own width comes from the generated map, never typed by hand.
+const srcset =
+  mobileUrl && mobileSize.width && intrinsic.width
+    ? `${mobileUrl} 1200w, ${url} ${intrinsic.width}w`
+    : undefined;
+
+const box = noDimensions
+  ? height
+    ? { height }
+    : {}
+  : width && height
+    ? { width, height }
+    : intrinsic;
+---
+
+<img class={className} src={url} srcset={srcset} sizes={sizes} alt={alt} loading={loading} decoding="async" {...box} {...(fetchpriority ? { fetchpriority } : {})} />

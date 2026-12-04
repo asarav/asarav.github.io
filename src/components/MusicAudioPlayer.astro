@@ -9,7 +9,7 @@ const { title, src } = Astro.props;
 
 <div class="audio-player" data-audio-player data-title={title}>
     <audio controls preload="metadata">
-        <source src={src} type="audio/mp3">
+        <source src={src} type="audio/mpeg">
         Your browser does not support the audio element.
     </audio>
     <div class="player-controls" aria-label={`Playback controls for ${title}`}>

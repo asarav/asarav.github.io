@@ -268,12 +268,7 @@
     }
 
     function smoothstep(edge0, edge1, value) {
-        const t = Math.min(
-            1,
-            Math.max(0, (value - edge0) / (edge1 - edge0))
-        );
-
-        return t * t * (3 - 2 * t);
+        return window.FractalRuntime.smoothstep(edge0, edge1, value);
     }
 
     function computeIllumination(date) {
@@ -2620,7 +2615,7 @@
     // Hero scroll animation
     // -----------------------------------------------------------------------
     function clamp01(value) {
-        return Math.min(1, Math.max(0, value));
+        return window.FractalRuntime.clamp01(value);
     }
 
     function resetHero() {
@@ -3000,173 +2995,4 @@
 
     refreshContentElements();
     paint();
-    // -----------------------------------------------------------------------
-    // Easter egg: Konami code triggers a brief rain surge
-    // -----------------------------------------------------------------------
-    const konami = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
-    let konamiIndex = 0;
-
-    window.addEventListener('keydown', function (event) {
-        if (event.keyCode === konami[konamiIndex]) {
-            konamiIndex += 1;
-
-            if (konamiIndex === konami.length) {
-                konamiIndex = 0;
-
-                if (typeof window.__boostRain === 'function') {
-                    window.__boostRain(4500);
-                }
-
-                document.body.classList.add('is-boosted');
-
-                window.setTimeout(function () {
-                    document.body.classList.remove('is-boosted');
-                }, 4500);
-            }
-        } else {
-            konamiIndex = 0;
-        }
-    });
-
-    // -----------------------------------------------------------------------
-    // Scroll progress bar
-    // -----------------------------------------------------------------------
-    const progressBar = document.querySelector('.scroll-progress');
-
-    if (progressBar && !reducedMotion.matches) {
-        let progressFrame = 0;
-
-        function updateProgress() {
-            progressFrame = 0;
-
-            const doc = document.documentElement;
-            const scrollable = doc.scrollHeight - window.innerHeight;
-
-            if (scrollable <= 0) {
-                progressBar.style.transform = 'scaleX(0)';
-                return;
-            }
-
-            const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
-            progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
-        }
-
-        function requestProgress() {
-            if (progressFrame) {
-                return;
-            }
-
-            progressFrame = window.requestAnimationFrame(updateProgress);
-        }
-
-        window.addEventListener('scroll', requestProgress, { passive: true });
-        window.addEventListener('resize', requestProgress, { passive: true });
-
-        updateProgress();
-    }
-
-    // -----------------------------------------------------------------------
-    // Calendar: real anniversaries of real events
-    // -----------------------------------------------------------------------
-    (function checkCalendar() {
-        const calendar = window.__calendar;
-        if (!Array.isArray(calendar) || calendar.length === 0) {
-            return;
-        }
-
-        const now = new Date();
-        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-            'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        const todayMonth = monthNames[now.getMonth()];
-        const todayDay = String(now.getDate());
-
-        const matches = calendar.filter(function (entry) {
-            return entry.month === todayMonth && String(entry.day) === todayDay;
-        });
-
-        if (matches.length === 0) {
-            return;
-        }
-
-        document.body.classList.add('is-anniversary');
-        document.body.dataset.anniversaryPage = matches[0].page || '';
-    })();
-
-    // -----------------------------------------------------------------------
-    // Firefox fallback for page transitions (View Transitions API not supported)
-    // -----------------------------------------------------------------------
-    if (!('startViewTransition' in document)) {
-        document.body.classList.add('page-transition-fade');
-
-        document.addEventListener('click', function (event) {
-            const link = event.target.closest('a[href]');
-            if (!link) {
-                return;
-            }
-            const href = link.getAttribute('href');
-            if (!href || href.charAt(0) === '#' ||
-                href.indexOf('mailto:') === 0) {
-                return;
-            }
-            // Only handle same-origin navigations.
-            try {
-                const url = new URL(href, window.location.href);
-                if (url.origin !== window.location.origin) {
-                    return;
-                }
-                if (url.pathname === window.location.pathname &&
-                    url.search === window.location.search) {
-                    return;
-                }
-            } catch (e) {
-                return;
-            }
-            event.preventDefault();
-            document.body.style.transition = 'opacity 0.2s ease';
-            document.body.style.opacity = '0';
-            window.setTimeout(function () {
-                window.location.href = link.href;
-            }, 200);
-        });
-    }
-
-})();
-// -----------------------------------------------------------------------
-// Cheap parallax depth on the hero floor number
-// -----------------------------------------------------------------------
-(function () {
-    try {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        if ('ontouchstart' in window || navigator.maxTouchPoints > 0) return;
-
-        var hero = document.querySelector('.page-top');
-        var floor = document.querySelector('.hero-floor, .hero-floor--label');
-        if (!hero || !floor) return;
-
-        var targetX = 0, targetY = 0;
-        var curX = 0, curY = 0;
-        var raf = 0;
-
-        function onMove(e) {
-            var r = hero.getBoundingClientRect();
-            targetX = (e.clientX - (r.left + r.width / 2)) / r.width;
-            targetY = (e.clientY - (r.top + r.height / 2)) / r.height;
-        }
-
-        function tick() {
-            curX += (targetX - curX) * 0.06;
-            curY += (targetY - curY) * 0.06;
-            var x = (curX * 10).toFixed(2);
-            var y = (curY * 6).toFixed(2);
-            floor.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
-            raf = requestAnimationFrame(tick);
-        }
-
-        window.addEventListener('mousemove', onMove, { passive: true });
-        raf = requestAnimationFrame(tick);
-
-        window.addEventListener('pagehide', function () {
-            if (raf) cancelAnimationFrame(raf);
-        });
-    } catch (e) {}
 })();

@@ -1,0 +1,113 @@
+// ===========================================================================
+
+// MOTION
+
+// ============================================================================
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tile-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise-from-10 {
+  from {
+    transform: translateY(10px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise-from-14 {
+  from {
+    transform: translateY(14px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+// Scroll-triggered reveals: rise animations wait at their opening frame until
+
+// the element is actually on screen. Opacity is left to the parallax system.
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion .tile,
+  .js-motion .book-section,
+  .js-motion #content > section,
+  .js-motion .contact-card,
+  .js-motion .games-list .game,
+  .js-motion .log-card,
+  .js-motion .song,
+  .js-motion .about-shell section {
+    animation-play-state: paused !important;
+  }
+
+  .js-motion .tile.is-revealed,
+  .js-motion .book-section.is-revealed,
+  .js-motion #content > section.is-revealed,
+  .js-motion .contact-card.is-revealed,
+  .js-motion .games-list .game.is-revealed,
+  .js-motion .log-card.is-revealed,
+  .js-motion .song.is-revealed,
+  .js-motion .about-shell section.is-revealed {
+    animation-play-state: running !important;
+  }
+}
+
+a, button, input, select, textarea {
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease, opacity var(--dur-fast) ease;
+}
+
+img {
+  transition: transform var(--dur-base) ease, filter var(--dur-base) ease, opacity var(--dur-base) ease;
+}
+
+.log-figure:hover img, .contact-card:hover img, .screenshots img:hover {
+  transform: scale(1.025);
+  filter: brightness(1.06);
+}
+
+.tile.is-tilting, .contact-card.is-tilting, .game.is-tilting, .item.info.is-tilting, #content > section.is-tilting, .about-shell section.is-tilting, .log-card.is-tilting, .song.is-tilting {
+  will-change: transform;
+  transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+#content > section, .about-shell section {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+#content > section:hover, .about-shell section:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--elev-2);
+}
+
+#content > section:active, .about-shell section:active {
+  border-color: var(--signal);
+  box-shadow: var(--elev-1);
+  background-color: rgba(209, 73, 73, 0.04);
+}
+
+/* subtle press for all hoverable cards removed in favor of color changes */
+

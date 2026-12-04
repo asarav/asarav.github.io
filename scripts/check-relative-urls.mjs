@@ -4,23 +4,16 @@
 // every image on the page. This gate keeps that from coming back.
 import fs from 'node:fs';
 import path from 'node:path';
+import { walkFilesWith } from './lib/build-tree.mjs';
 
 const root = process.argv[2] || 'dist';
 const OK = /^(#|\/|https?:|mailto:|tel:|data:|blob:|javascript:|\?)/i;
 const ATTRS = /\b(src|href|srcset|poster|action|formaction|data-src|data-srcset)="([^"]*)"/g;
 const IGNORE_DIRS = [path.join(root, 'assets')];
 
-function collectHtml(dir, out = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (IGNORE_DIRS.some((ignore) => full.startsWith(ignore))) continue;
-    if (entry.isDirectory()) collectHtml(full, out);
-    else if (full.endsWith('.html')) out.push(full);
-  }
-  return out;
-}
-
-const files = collectHtml(root);
+const files = walkFilesWith(root, ['html'])
+  .map((rel) => path.join(root, rel))
+  .filter((full) => !IGNORE_DIRS.some((ignore) => full.startsWith(ignore)));
 const problems = [];
 
 for (const file of files) {

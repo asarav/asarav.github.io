@@ -3,7 +3,13 @@ import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import Seo from '../components/Seo.astro';
 import UiIcons from '../components/UiIcons.astro';
-import { calendarEntries, pageTitle } from '../lib/site';
+import { AUTHOR, SITE, SITE_NAME, pageTitle } from '../lib/url';
+import { calendarEntries } from '../lib/data';
+import scriptList from '../data/scripts.json';
+
+// Every shared classic script, in load order, from src/data/scripts.json. The
+// service worker's shell list and the build-time check read the same file, so
+// adding a script is one edit rather than three.
 
 interface Props {
   title: string;
@@ -36,16 +42,20 @@ const calendarJson = JSON.stringify(calendarEntries());
 // from the build rather than from location.pathname.
 const i18nPath = canonicalPath ?? pathname;
 
-// The schema.org graph Jekyll's layout emitted on every page.
+// The schema.org graph Jekyll's layout emitted on every page. Every node is
+// addressed from SITE, so the host never has to be typed twice.
+const person = `${SITE}/#person`;
+const website = `${SITE}/#website`;
+const profile = `${SITE}/#profile`;
 const siteGraph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Person',
-      '@id': 'https://asarav.github.io/#person',
-      name: 'Avinash Saravanan',
+      '@id': person,
+      name: AUTHOR,
       alternateName: 'asarav',
-      url: 'https://asarav.github.io',
+      url: SITE,
       jobTitle: ['Software Engineer', 'Computer Scientist', 'Writer'],
       knowsAbout: [
         'Software Engineering',
@@ -66,20 +76,20 @@ const siteGraph = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://asarav.github.io/#website',
-      url: 'https://asarav.github.io',
-      name: 'Avinash Saravanan, asarav',
+      '@id': website,
+      url: SITE,
+      name: SITE_NAME,
       inLanguage: 'en',
-      publisher: { '@id': 'https://asarav.github.io/#person' }
+      publisher: { '@id': person }
     },
     {
       '@type': 'ProfilePage',
-      '@id': 'https://asarav.github.io/#profile',
-      url: 'https://asarav.github.io',
-      name: 'Avinash Saravanan',
-      isPartOf: { '@id': 'https://asarav.github.io/#website' },
-      mainEntity: { '@id': 'https://asarav.github.io/#person' },
-      about: { '@id': 'https://asarav.github.io/#person' }
+      '@id': profile,
+      url: SITE,
+      name: AUTHOR,
+      isPartOf: { '@id': website },
+      mainEntity: { '@id': person },
+      about: { '@id': person }
     }
   ]
 };
@@ -100,55 +110,51 @@ const siteGraph = {
     <link rel="dns-prefetch" href="https://images.gr-assets.com">
     {image && <link rel="preload" as="image" href={image} fetchpriority="high">}
     <title>{pageTitle(title, pathname)}</title>
-    <meta name="author" content="Avinash Saravanan">
+    <meta name="author" content={AUTHOR}>
     <meta name="keywords" content="Avinash,Saravanan,Software,Engineer,Scientist,Novelist,Guitar,Games,Music,Dance,AI,Badass,asarav,Developer,Programmer">
     <meta name="google-site-verification" content="pgJJ8njw6GLljKN4caY8Xtz5zoMPTyBsdpK6CMRhNBM" />
     <script is:inline>
-      document.documentElement.classList.add('js');
-      // Fallback: if the typing enhancement never loads (slow or
-      // failed connection), reveal the text so the page is usable.
-      window.setTimeout(function () {
-        if (!window.__heroTypedReady) {
-          document.documentElement.classList.remove('js');
-        }
-      }, 5000);
-      // Opt into scroll-triggered motion only when the browser can
-      // support it. The timeout restores normal animations if the
-      // motion bundle fails to load for any reason.
       (function () {
         var root = document.documentElement;
 
-        if (!('IntersectionObserver' in window)) {
-          return;
+        // Each enhancement below reveals its markup if the script that
+        // completes it never arrives, so a slow or failed connection can
+        // never leave the page unusable or blank.
+        function fallbackAfter(ms, className, isReady) {
+          window.setTimeout(function () {
+            if (!isReady()) {
+              root.classList.remove(className);
+            }
+          }, ms);
         }
 
-        root.classList.add('js-motion');
+        // Fallback: if the typing enhancement never loads (slow or failed
+        // connection), reveal the text so the page is usable.
+        root.classList.add('js');
+        fallbackAfter(5000, 'js', function () {
+          return window.__heroTypedReady;
+        });
 
-        window.setTimeout(function () {
-          if (!root.classList.contains('motion-ready')) {
-            root.classList.remove('js-motion');
-          }
-        }, 1500);
-      })();
-    </script>
-    <meta name="theme-color" content="#070b10">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="shortcut icon" href="/favicon.png">
-    {projectsAlternate && <link rel="alternate" type="application/json" href="/projects.json" title="Machine-readable project index">}
-    <script is:inline set:html={`window.__calendar = ${calendarJson};`} />
-    <script is:inline>
-      // Pick the chrome language from the browser before first paint. English
-      // is the default and the only language the markup actually contains, so
-      // a non-English visitor holds the tagged strings invisible until
-      // i18n.js has swapped them (the table ships in that script, not in the
-      // page); a two-second timer reveals the English copy if it never
-      // arrives. Same fallback idiom as the js and js-motion classes above.
-      //
-      // English is deliberately in the list even though it needs no swap: a
-      // browser that prefers English and then, say, Japanese must stop at
-      // English rather than falling through to the second preference.
-      (function () {
-        var root = document.documentElement;
+        // Opt into scroll-triggered motion only when the browser can support
+        // it. The timeout restores normal animations if the motion bundle
+        // fails to load for any reason.
+        if ('IntersectionObserver' in window) {
+          root.classList.add('js-motion');
+          fallbackAfter(1500, 'js-motion', function () {
+            return root.classList.contains('motion-ready');
+          });
+        }
+
+        // Pick the chrome language from the browser before first paint.
+        // English is the default and the only language the markup actually
+        // contains, so a non-English visitor holds the tagged strings
+        // invisible until i18n.js has swapped them (the table ships in that
+        // script, not in the page); the fallback reveals the English copy if
+        // it never arrives. Same idiom as the js and js-motion classes above.
+        //
+        // English is deliberately in the list even though it needs no swap: a
+        // browser that prefers English and then, say, Japanese must stop at
+        // English rather than falling through to the second preference.
         var languages = navigator.languages || [navigator.language || 'en'];
         var supported = ['en', 'ja', 'es', 'nl'];
         var chosen = 'en';
@@ -165,12 +171,17 @@ const siteGraph = {
 
         if (chosen !== 'en') {
           root.classList.add('i18n-pending');
-          window.setTimeout(function () {
-            root.classList.remove('i18n-pending');
-          }, 2000);
+          fallbackAfter(2000, 'i18n-pending', function () {
+            return false;
+          });
         }
       })();
     </script>
+    <meta name="theme-color" content="#070b10">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.png">
+    {projectsAlternate && <link rel="alternate" type="application/json" href="/projects.json" title="Machine-readable project index">}
+    <script is:inline set:html={`window.__calendar = ${calendarJson};`} />
     {homePage && <link rel="preload" as="image" href="/assets/images/homepage_tiles/projects.jpg" fetchpriority="high">}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,15 +207,11 @@ const siteGraph = {
     <Footer />
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" is:inline></script>
     {pageScript && <script defer type="text/javascript" src={pageScript} is:inline></script>}
-    <script defer type="text/javascript" src="/assets/js/i18n.js" is:inline></script>
-    <script defer type="text/javascript" src="/assets/js/media-fallback.js" is:inline></script>
-    <script defer type="text/javascript" src="/assets/js/hero-typed.js" is:inline></script>
-    <script defer type="text/javascript" src="/assets/js/site-motion.js" is:inline></script>
-    <script defer type="text/javascript" src="/assets/js/fireworks.js" is:inline></script>
-    {backgroundFractal && <script defer type="text/javascript" src="/assets/js/background-fractal.js" is:inline></script>}
-    <script defer type="text/javascript" src="/assets/js/footer-fractal.js" is:inline></script>
-    <script defer type="text/javascript" src="/assets/js/ambient-sound.js" is:inline></script>
-    <script defer type="text/javascript" src="/assets/js/brand-mark.js" is:inline></script>
+    {scriptList.shared.map((name) =>
+      name === 'background-fractal.js' && !backgroundFractal
+        ? null
+        : <script defer type="text/javascript" src={`/assets/js/${name}`} is:inline></script>
+    )}
     <script is:inline>
       if ('serviceWorker' in navigator) {
         var swHadController = !!navigator.serviceWorker.controller;

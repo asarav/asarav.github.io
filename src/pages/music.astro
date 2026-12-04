@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import MusicAudioPlayer from '../components/MusicAudioPlayer.astro';
-import { markdownify, songs } from '../lib/site';
+import { asset } from '../lib/url';
+import { markdownify } from '../lib/format';
+import { songs } from '../lib/data';
 
 const entries = songs();
 ---
@@ -34,7 +36,7 @@ const entries = songs();
                         {song.title}
                     </div>
                     <div class="col-6">
-                        <MusicAudioPlayer title={song.title} src={`/${song.src}`} />
+                        <MusicAudioPlayer title={song.title} src={asset(song.src)} />
                     </div>
                 </div>
                 <div class="row song-explanation">
@@ -50,7 +52,7 @@ const entries = songs();
                 </div>
                 <div class="row">
                     <div class="col-12">
-                        <MusicAudioPlayer title={song.title} src={`/${song.src}`} />
+                        <MusicAudioPlayer title={song.title} src={asset(song.src)} />
                     </div>
                 </div>
                 <div class="row song-explanation">

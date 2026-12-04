@@ -1,0 +1,313 @@
+@keyframes project-rise {
+  from {
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+#site {
+  background-color: rgb(30, 30, 31);
+}
+#site #content {
+  color: var(--frost);
+  margin-bottom: 30px;
+  counter-reset: project;
+}
+#site #content .page-top {
+  background-image: var(--hero-grade), url("/assets/images/projects/projects-top.jpg"), linear-gradient(135deg, #248aba, #21699a);
+  background-position: center;
+  background-size: cover;
+  border-bottom: 1px solid rgba(112, 158, 189, 0.28);
+}
+@media (max-width: 768px) {
+  #site #content .page-top {
+    background-image: var(--hero-grade), url("/assets/images/projects/projects-top.mobile.jpg"), linear-gradient(135deg, #248aba, #21699a);
+  }
+}
+#site #content .page-top + section {
+  margin-top: 24px;
+}
+#site #content section {
+  position: relative;
+  margin: 0 15px 30px;
+  padding: 30px 32px;
+  background: linear-gradient(160deg, rgb(27, 38, 50) 0%, rgb(23, 31, 41) 70%);
+  border: 1px solid rgba(112, 158, 189, 0.28);
+  border-radius: 2px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  counter-increment: project;
+  animation: project-rise 0.6s var(--ease-out) backwards;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, opacity 0.2s ease, transform 0.3s var(--ease-out);
+}
+#site #content section::after {
+  content: counter(project, decimal-leading-zero);
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  z-index: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(112, 158, 189, 0.28);
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 7vw, 6.4rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+}
+#site #content section > * {
+  position: relative;
+  z-index: 1;
+}
+#site #content section:hover {
+  border-color: rgba(126, 191, 255, 0.55);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.42);
+  transform: translateY(-2px);
+}
+#site #content section:hover::after {
+  -webkit-text-stroke-color: rgba(143, 208, 232, 0.5);
+}
+#site #content section:hover h1,
+#site #content section:hover h2,
+#site #content section:hover h4 {
+  color: var(--ice);
+}
+#site #content section:hover p {
+  color: var(--frost);
+}
+#site #content section:hover a {
+  color: #fff;
+  text-decoration-color: var(--signal);
+}
+#site #content section:hover img,
+#site #content section:hover video {
+  border-color: var(--line-strong);
+  filter: brightness(1.04);
+}
+#site #content section:active {
+  border-color: var(--signal);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+#site #content section:active::after {
+  -webkit-text-stroke-color: rgba(209, 73, 73, 0.45);
+}
+#site #content section:active h1,
+#site #content section:active h2,
+#site #content section:active h4 {
+  color: var(--signal);
+}
+#site #content section:active p {
+  color: var(--signal);
+}
+#site #content section:active a {
+  color: var(--ice);
+  text-decoration-color: var(--ice);
+}
+#site #content section:active img,
+#site #content section:active video {
+  border-color: var(--signal);
+}
+#site #content section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--signal), rgb(0, 123, 255) 55%, rgba(0, 123, 255, 0));
+}
+#site #content section .row + .row {
+  margin-top: 14px;
+}
+#site #content section h1,
+#site #content section h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: rgb(255, 255, 255);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(112, 158, 189, 0.28);
+  text-shadow: none;
+  transition: color 0.25s ease;
+}
+#site #content section h1::before,
+#site #content section h2::before {
+  content: "Project";
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: 8px;
+}
+#site #content section h4 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgb(184, 204, 222);
+  margin: 24px 0 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--signal);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+#site #content section p {
+  color: var(--frost);
+  font-size: 17px;
+  line-height: 1.75;
+  margin-bottom: 14px;
+  max-width: 105ch;
+  transition: color 0.25s ease;
+}
+#site #content section p:last-child {
+  margin-bottom: 0;
+}
+#site #content section a {
+  color: rgb(126, 191, 255);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(126, 191, 255, 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+#site #content section a:hover {
+  color: rgb(255, 255, 255);
+  text-decoration-color: var(--signal);
+}
+#site #content section img,
+#site #content section video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px;
+  border: 1px solid rgba(112, 158, 189, 0.22);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.3s ease, filter 0.3s ease, transform 0.3s var(--ease-out);
+}
+#site #content section video {
+  display: block;
+  background: #000;
+}
+#site #content section .gif-video {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  /* An inline-block strut is ~2px per wrapper; the media itself
+     is block-level, so keep the box exactly its height. */
+  line-height: 0;
+}
+#site #content section .gif-video > img {
+  display: block;
+}
+#site #content section .gif-video > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  box-shadow: none;
+  /* Images carry a global tone filter (main.scss `img`); the
+     video needs the same one so the swap does not show. */
+  filter: saturate(0.86) contrast(1.06) brightness(0.94);
+}
+#site #content section iframe {
+  max-width: 100%;
+  border: 1px solid rgba(112, 158, 189, 0.28);
+  border-radius: 2px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  background: #000;
+}
+#site #content section .minimized-image-height {
+  max-height: 250px;
+  width: auto;
+  margin: 0 auto 8px;
+  display: block;
+}
+#site #content section .medium-image-height {
+  max-height: 350px;
+  width: auto;
+  margin: 0 auto 8px;
+  display: block;
+}
+#site #content section table {
+  width: 100%;
+  margin: 12px 0 4px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(112, 158, 189, 0.28);
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.18);
+}
+#site #content section table th {
+  padding: 12px 14px;
+  background: rgba(112, 158, 189, 0.14);
+  border-bottom: 1px solid rgba(112, 158, 189, 0.28);
+  color: rgb(255, 255, 255);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+}
+#site #content section table td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(112, 158, 189, 0.12);
+  text-align: center;
+}
+#site #content section table td img {
+  border: none;
+  border-radius: 2px;
+  box-shadow: none;
+}
+#site #content section table tr:last-child td {
+  border-bottom: none;
+}
+@media only screen and (max-width: 768px) {
+  #site #content section {
+    margin: 0 10px 24px;
+    padding: 22px 18px;
+  }
+  #site #content section h1,
+  #site #content section h2 {
+    font-size: 1.3rem;
+  }
+  #site #content section p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+#site #content section.js-project-hidden {
+  display: none;
+}
+#site #content .projects-loading-hint {
+  text-align: center;
+  color: rgb(168, 186, 203);
+  font-size: 16px;
+  margin: 10px 0 30px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion #site #content section img {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1s var(--ease-out);
+  }
+  .js-motion #site #content section.is-revealed img {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #site #content section {
+    animation: none;
+  }
+}

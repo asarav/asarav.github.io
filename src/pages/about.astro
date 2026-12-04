@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { buildDateLabel } from '../lib/site';
+import SiteImage from '../components/SiteImage.astro';
 ---
 
 <Base
@@ -33,10 +33,10 @@ import { buildDateLabel } from '../lib/site';
         </div>
     </div>
     <div class="row images">
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/university/Big%20House%2020120901_205016.jpg" srcset="/assets/images/about/university/Big%20House%2020120901_205016.mobile.jpg 1200w, /assets/images/about/university/Big%20House%2020120901_205016.jpg 1920w" sizes="(max-width: 768px) 100vw, 45vw" alt="The University of Michigan Big House" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/university/Hill%20Auditorium%2020120901.jpg" srcset="/assets/images/about/university/Hill%20Auditorium%2020120901.mobile.jpg 1200w, /assets/images/about/university/Hill%20Auditorium%2020120901.jpg 1920w" sizes="(max-width: 768px) 100vw, 45vw" alt="Hill Auditorium at the University of Michigan" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/university/North%20Campus%2020130312_155952.jpg" srcset="/assets/images/about/university/North%20Campus%2020130312_155952.mobile.jpg 1200w, /assets/images/about/university/North%20Campus%2020130312_155952.jpg 1920w" sizes="(max-width: 768px) 100vw, 45vw" alt="University of Michigan North Campus" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/university/UMMA%2020121115_155130.jpg" srcset="/assets/images/about/university/UMMA%2020121115_155130.mobile.jpg 1200w, /assets/images/about/university/UMMA%2020121115_155130.jpg 1920w" sizes="(max-width: 768px) 100vw, 45vw" alt="University of Michigan Museum of Art" loading="lazy" decoding="async"></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/university/Big%20House%2020120901_205016.jpg" alt="The University of Michigan Big House" sizes="(max-width: 768px) 100vw, 45vw" mobile noDimensions /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/university/Hill%20Auditorium%2020120901.jpg" alt="Hill Auditorium at the University of Michigan" sizes="(max-width: 768px) 100vw, 45vw" mobile noDimensions /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/university/North%20Campus%2020130312_155952.jpg" alt="University of Michigan North Campus" sizes="(max-width: 768px) 100vw, 45vw" mobile noDimensions /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/university/UMMA%2020121115_155130.jpg" alt="University of Michigan Museum of Art" sizes="(max-width: 768px) 100vw, 45vw" mobile noDimensions /></div>
     </div>
 </section>
 <section id="perficient">
@@ -49,7 +49,7 @@ import { buildDateLabel } from '../lib/site';
         </div>
     </div>
     <div class="row images">
-        <div class="col-12 col-sm-3"><img src="/assets/images/about/perficient/perficient.png" alt="Perficient office" loading="lazy" decoding="async"></div>
+        <div class="col-12 col-sm-3"><SiteImage src="/assets/images/about/perficient/perficient.png" alt="Perficient office" noDimensions /></div>
     </div>
 </section>
 <section id="nihonsoft">
@@ -65,10 +65,10 @@ import { buildDateLabel } from '../lib/site';
         </div>
     </div>
     <div class="row images">
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/japan%202014/Kyoto%20105-44074229636172__252x189-RGB_565-989631725.jpg" height="189" alt="Kyoto, Japan" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/japan%202014/Kyoto%20107-44073575150939__252x189-RGB_565-976831239.jpg" height="189" alt="Kyoto, Japan" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/japan%202014/Shibuya%2092-44073437663149__252x189-RGB_565-840077137.jpg" height="189" alt="Shibuya, Tokyo" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/japan%202014/Shibuya%2093-44074918333255__252x189-RGB_5651133945244.jpg" height="189" alt="Shibuya, Tokyo" loading="lazy" decoding="async"></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/japan%202014/Kyoto%20105-44074229636172__252x189-RGB_565-989631725.jpg" alt="Kyoto, Japan" noDimensions height={189} /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/japan%202014/Kyoto%20107-44073575150939__252x189-RGB_565-976831239.jpg" alt="Kyoto, Japan" noDimensions height={189} /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/japan%202014/Shibuya%2092-44073437663149__252x189-RGB_565-840077137.jpg" alt="Shibuya, Tokyo" noDimensions height={189} /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/japan%202014/Shibuya%2093-44074918333255__252x189-RGB_5651133945244.jpg" alt="Shibuya, Tokyo" noDimensions height={189} /></div>
     </div>
 </section>
 <section id="sony">
@@ -84,12 +84,12 @@ import { buildDateLabel } from '../lib/site';
         </div>
     </div>
     <div class="row images">
-        <div class="col-12"><img src="/assets/images/about/japan%202015/Hakone%20PANO_20150801_135144.jpg" srcset="/assets/images/about/japan%202015/Hakone%20PANO_20150801_135144.mobile.jpg 1200w, /assets/images/about/japan%202015/Hakone%20PANO_20150801_135144.jpg 2000w" sizes="(max-width: 768px) 100vw, 45vw" alt="Panorama of Hakone, Japan" loading="lazy" decoding="async"></div>
+        <div class="col-12"><SiteImage src="/assets/images/about/japan%202015/Hakone%20PANO_20150801_135144.jpg" alt="Panorama of Hakone, Japan" sizes="(max-width: 768px) 100vw, 45vw" mobile noDimensions /></div>
     </div>
     <div class="row images">
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/japan%202015/Hakone%20Torii%202874-44590798902649__720x405-ARGB_8888-820301202jpg.0.jpg" alt="Torii gate in Hakone, Japan" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/japan%202015/Yoro%2044538702114967__720x405-ARGB_8888379641068jpg.0.jpg" alt="Yoro, Japan" loading="lazy" decoding="async"></div>
-        <div class="col-12 col-sm-6"><img src="/assets/images/about/japan%202015/Atsugi%20PANO_20150720_122036.jpg" srcset="/assets/images/about/japan%202015/Atsugi%20PANO_20150720_122036.mobile.jpg 1200w, /assets/images/about/japan%202015/Atsugi%20PANO_20150720_122036.jpg 2000w" sizes="(max-width: 768px) 100vw, 45vw" alt="Panorama of Atsugi, Japan" loading="lazy" decoding="async"></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/japan%202015/Hakone%20Torii%202874-44590798902649__720x405-ARGB_8888-820301202jpg.0.jpg" alt="Torii gate in Hakone, Japan" noDimensions /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/japan%202015/Yoro%2044538702114967__720x405-ARGB_8888379641068jpg.0.jpg" alt="Yoro, Japan" noDimensions /></div>
+        <div class="col-12 col-sm-6"><SiteImage src="/assets/images/about/japan%202015/Atsugi%20PANO_20150720_122036.jpg" alt="Panorama of Atsugi, Japan" sizes="(max-width: 768px) 100vw, 45vw" mobile noDimensions /></div>
     </div>
 </section>
 <section id="thomson-reuters">
@@ -106,8 +106,8 @@ import { buildDateLabel } from '../lib/site';
         </div>
     </div>
     <div class="row images">
-        <div class="col-6 col-sm-4"><img src="/assets/images/about/Thomson%20Reuters/Ann%20Arbor%20Office.jpg" alt="Thomson Reuters Ann Arbor office" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-4"><img src="/assets/images/about/Thomson%20Reuters/3%20Years.jpg" alt="Three years at Thomson Reuters" loading="lazy" decoding="async"></div>
+        <div class="col-6 col-sm-4"><SiteImage src="/assets/images/about/Thomson%20Reuters/Ann%20Arbor%20Office.jpg" alt="Thomson Reuters Ann Arbor office" noDimensions /></div>
+        <div class="col-6 col-sm-4"><SiteImage src="/assets/images/about/Thomson%20Reuters/3%20Years.jpg" alt="Three years at Thomson Reuters" noDimensions /></div>
     </div>
 </section>
 <section id="masters">
@@ -123,10 +123,10 @@ import { buildDateLabel } from '../lib/site';
         </div>
     </div>
     <div class="row images">
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/masters%20university/Tu%20Delft.jpg" alt="TU Delft campus" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/masters%20university/Delft%20Heart.jpg" alt="Delft, Netherlands" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/masters%20university/Tu%20Delft%20EEMCS.jpg" alt="TU Delft EEMCS building" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-3"><img src="/assets/images/about/masters%20university/Den%20Haag.jpg" alt="The Hague, Netherlands" loading="lazy" decoding="async"></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/masters%20university/Tu%20Delft.jpg" alt="TU Delft campus" noDimensions /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/masters%20university/Delft%20Heart.jpg" alt="Delft, Netherlands" noDimensions /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/masters%20university/Tu%20Delft%20EEMCS.jpg" alt="TU Delft EEMCS building" noDimensions /></div>
+        <div class="col-6 col-sm-3"><SiteImage src="/assets/images/about/masters%20university/Den%20Haag.jpg" alt="The Hague, Netherlands" noDimensions /></div>
     </div>
 </section>
 <section id="Helios">
@@ -145,7 +145,7 @@ import { buildDateLabel } from '../lib/site';
         </div>
     </div>
     <div class="row images">
-        <div class="col-6 col-sm-4"><img src="/assets/images/about/helio/HelioTech.jpg" srcset="/assets/images/about/helio/HelioTech.mobile.jpg 1200w, /assets/images/about/helio/HelioTech.jpg 1650w" sizes="(max-width: 768px) 100vw, 45vw" alt="HelioTech product interface" loading="lazy" decoding="async"></div>
+        <div class="col-6 col-sm-4"><SiteImage src="/assets/images/about/helio/HelioTech.jpg" alt="HelioTech product interface" sizes="(max-width: 768px) 100vw, 45vw" mobile noDimensions /></div>
         <div class="col-6">
             <video autoplay loop muted playsinline width="65%">
                 <source src="/assets/videos/projects/heliotech/product.mp4" type="video/mp4">
@@ -167,9 +167,9 @@ import { buildDateLabel } from '../lib/site';
         </div>
     </div>
     <div class="row images">
-        <div class="col-6 col-sm-4"><img src="/assets/images/about/repairify/vegas.jpg" srcset="/assets/images/about/repairify/vegas.mobile.jpg 1200w, /assets/images/about/repairify/vegas.jpg 2560w" sizes="(max-width: 768px) 100vw, 45vw" alt="Las Vegas" loading="lazy" decoding="async"></div>
-        <div class="col-6 col-sm-4"><img src="/assets/images/about/repairify/repairify%20office.jpg" alt="Repairify office" loading="lazy" decoding="async"></div>
-        <div class="col-4 col-sm-3"><img src="/assets/images/about/repairify/Astech%20repairify%20logo.svg" alt="Astech logo" loading="lazy" decoding="async"></div>
+        <div class="col-6 col-sm-4"><SiteImage src="/assets/images/about/repairify/vegas.jpg" alt="Las Vegas" sizes="(max-width: 768px) 100vw, 45vw" mobile noDimensions /></div>
+        <div class="col-6 col-sm-4"><SiteImage src="/assets/images/about/repairify/repairify%20office.jpg" alt="Repairify office" noDimensions /></div>
+        <div class="col-4 col-sm-3"><SiteImage src="/assets/images/about/repairify/Astech%20repairify%20logo.svg" alt="Astech logo" noDimensions /></div>
     </div>
 </section>
 <section id="Coupa">
@@ -183,7 +183,7 @@ import { buildDateLabel } from '../lib/site';
         </div>
     </div>
     <div class="row images">
-        <div class="col-6 col-sm-4"><img src="/assets/images/about/coupa/coupa.svg" alt="Coupa logo" loading="lazy" decoding="async"></div>
+        <div class="col-6 col-sm-4"><SiteImage src="/assets/images/about/coupa/coupa.svg" alt="Coupa logo" noDimensions /></div>
     </div>
 </section>
 <hr>
@@ -388,7 +388,7 @@ import { buildDateLabel } from '../lib/site';
             </div>
         </div>
         <div class="row images">
-            <div class="col-12 col-sm-4"><img src="/assets/images/about/guitar/guitars.JPG" srcset="/assets/images/about/guitar/guitars.mobile.jpg 1200w, /assets/images/about/guitar/guitars.JPG 3135w" sizes="(max-width: 768px) 100vw, 45vw" alt="Collection of electric guitars" loading="lazy" decoding="async"></div>
+            <div class="col-12 col-sm-4"><SiteImage src="/assets/images/about/guitar/guitars.JPG" alt="Collection of electric guitars" sizes="(max-width: 768px) 100vw, 45vw" mobile noDimensions /></div>
         </div>
     </div>
     <div id="dance">

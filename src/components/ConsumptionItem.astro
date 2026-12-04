@@ -1,55 +1,24 @@
 ---
-import type { ConsumptionEntry } from '../lib/site';
+import type { ConsumptionEntry } from '../lib/data';
 
 interface Props {
-  view?: 'mobile' | 'desktop';
   item: ConsumptionEntry;
 }
 
-const { view = 'desktop', item } = Astro.props;
+const { item } = Astro.props;
 ---
 
-{view === 'mobile' ? (
-<div class:list={['mobile', 'item', 'info', item.type]}>
-    <div class="row">
-        <div class="col-12 date text-center">{item.completionDate}</div>
-    </div>
-    <hr>
-    <div class="row">
-        <div class="col-12 header text-center">
-            <a href={item.source} target="_blank">{item.title}</a>
-        </div>
-        <div class="col-12 text-center">
+<article class:list={['item', 'info', item.type]}>
+    <div class="date">{item.completionDate}</div>
+    <div class="content">
+        <div class="header">
+            <a href={item.source} target="_blank" rel="noopener">{item.title}</a>
             <sub>{item.sourceDateAndInfo}</sub>
         </div>
-    </div>
-    <hr>
-    <div class="row">
-        <div class="col-12 image text-center">
-            <img src={item.image} alt={item.title} loading="lazy" decoding="async">
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-12 explanation" set:html={item.explanation} />
-    </div>
-</div>
-) : (
-<div class:list={['row', 'item', 'info', item.type]}>
-    <div class="col-12 col-md-2 date text-center">{item.completionDate}</div>
-    <div class="content col-12 col-md-8">
-        <div class="row">
-            <div class="col-12 header">
-                <a href={item.source} target="_blank">{item.title}</a>
-                <sub>{item.sourceDateAndInfo}</sub>
-            </div>
-        </div>
         <hr>
-        <div class="row explanation">
-            <div class="col-12" set:html={item.explanation} />
-        </div>
+        <div class="explanation" set:html={item.explanation} />
     </div>
-    <div class="col-12 col-md-2 image">
+    <div class="image">
         <img src={item.image} alt={item.title} loading="lazy" decoding="async">
     </div>
-</div>
-)}
+</article>

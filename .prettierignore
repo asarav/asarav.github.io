@@ -1,0 +1,11 @@
+dist/
+node_modules/
+.astro/
+.lighthouseci/
+.cmp/
+.shots/
+public/assets/
+src/data/
+src/generated/
+pnpm-lock.yaml
+CHANGELOG.md

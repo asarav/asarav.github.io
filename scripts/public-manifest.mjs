@@ -12,21 +12,12 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { walkFiles } from './lib/build-tree.mjs';
 
 const args = process.argv.slice(2);
 const checkMode = args[0] === '--check';
 const srcDir = path.resolve('public');
 const buildDir = checkMode ? path.resolve(args[1] || 'dist') : null;
-
-function walk(dir, base = '') {
-  const out = [];
-  for (const entry of fs.readdirSync(path.join(dir, base), { withFileTypes: true })) {
-    const rel = base ? `${base}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) out.push(...walk(dir, rel));
-    else out.push(rel);
-  }
-  return out.sort();
-}
 
 const hash = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
@@ -35,7 +26,7 @@ if (!fs.existsSync(srcDir)) {
   process.exit(2);
 }
 
-const files = walk(srcDir);
+const files = walkFiles(srcDir);
 const manifest = new Map(files.map((rel) => [rel, hash(fs.readFileSync(path.join(srcDir, rel)))]));
 
 if (!checkMode) {
@@ -44,7 +35,7 @@ if (!checkMode) {
   process.exit(0);
 }
 
-const buildFiles = new Set(fs.existsSync(buildDir) ? walk(buildDir) : []);
+const buildFiles = new Set(fs.existsSync(buildDir) ? walkFiles(buildDir) : []);
 const missing = [];
 const changed = [];
 

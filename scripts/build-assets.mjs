@@ -30,6 +30,7 @@ const scriptDir = path.join(root, 'src/scripts');
 const cssOut = path.join(root, 'public/assets/css');
 const jsOut = path.join(root, 'public/assets/js');
 const sizeFile = path.join(root, 'src/generated/image-sizes.json');
+const shellFile = path.join(root, 'src/generated/shell-assets.json');
 const loadPaths = [path.join(styleDir, 'partials')];
 
 /* ------------------------------------------------------------------ styles */
@@ -87,6 +88,34 @@ for (const name of scripts) {
   console.log(`public/assets/js/${name}  ${source.length} -> ${Buffer.byteLength(result.code)} bytes`);
 }
 console.log(`${scripts.length} scripts, ${jsTotal} bytes total`);
+
+/* ------------------------------------------------------------- shell list */
+
+// src/data/scripts.json is the one list of classic scripts. Base.astro loads
+// the shared ones on every page, and the service worker precaches the shell
+// subset; this writes that subset out with its real URLs, failing the build when
+// a listed script was not emitted instead of letting sw.js precache a 404.
+const scriptList = JSON.parse(fs.readFileSync(path.join(root, 'src/data/scripts.json'), 'utf8'));
+const toUrl = (name) => `/assets/js/${name}`;
+const missing = [...scriptList.shared, ...scriptList.shell].filter(
+  (name) => !fs.existsSync(path.join(jsOut, name))
+);
+if (missing.length) {
+  throw new Error(`src/data/scripts.json lists scripts that were not emitted: ${missing.join(', ')}`);
+}
+const shellManifest = {
+  styles: ['/assets/css/main.css'],
+  scripts: scriptList.shell.map(toUrl),
+  files: ['/projects.json', '/llms.txt']
+};
+for (const url of shellManifest.files) {
+  if (!fs.existsSync(path.join(root, 'public', url))) {
+    throw new Error(`shell manifest lists a file missing from public/: ${url}`);
+  }
+}
+fs.mkdirSync(path.dirname(shellFile), { recursive: true });
+fs.writeFileSync(shellFile, `${JSON.stringify(shellManifest, null, 2)}\n`);
+console.log(`src/generated/shell-assets.json  ${shellManifest.scripts.length} scripts, ${shellManifest.files.length} files`);
 
 /* ---------------------------------------------------------- image sizes */
 

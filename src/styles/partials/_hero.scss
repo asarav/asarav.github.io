@@ -1,0 +1,213 @@
+// ===========================================================================
+
+// SHARED HERO
+
+.hero-main, .hero-floorplan, .hero-note, .hero-floor--label, .hero-weather, #down { position: relative; z-index: 1; }
+
+/* Hide jumbotron sub text until the typing enhancement reveals it (avoids a
+   flash of the full text before the animation starts). no-JS keeps it visible. */
+html.js .hero-note,
+html.js .log-explanation,
+html.js .page-top > [class$="-explanation"] > p,
+html.js .tile-explanation > p,
+html.js .hero-floorplan .floor-role,
+html.js .footer-transmission {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+.page-top {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  min-height: 420px;
+  height: auto;
+  margin: 0;
+  padding: clamp(92px, 11vw, 148px) var(--gutter) clamp(64px, 8vw, 96px);
+  overflow: hidden;
+  color: var(--frost);
+  text-align: left;
+  background-color: var(--ink);
+  background-size: cover;
+  background-position: center;
+  opacity: 1;
+  border-radius: 0;
+  transition: opacity 0.4s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 -1px -1px;
+    z-index: 1;
+    pointer-events: none;
+    background-image: linear-gradient(90deg, rgba(183, 216, 230, 0.08) 1px, transparent 1px), linear-gradient(180deg, rgba(183, 216, 230, 0.05) 1px, transparent 1px);
+    background-size: 25% 100%, 100% 120px;
+    opacity: 0.5;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 -1px -1px;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 35%, transparent 20%, rgba(4, 8, 12, 0.58) 100%);
+  }
+
+  > :not(.hero-frame):not(.hero-plane):not(.hero-floor):not(.page-top__shine):not(.page-top__light):not(.weather-bg):not(.matrix-rain):not(.fireworks):not(.scene-timelapse):not(.background-fractal) {
+    position: relative;
+    z-index: 2;
+    transform: translate3d(0, var(--hero-shift, 0px), 0);
+    opacity: var(--hero-opacity, 1);
+  }
+
+  .page-top__shine {
+    position: absolute;
+    inset: 0 -1px -1px;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse at var(--shine-x, 50%) var(--shine-y, 40%), rgba(255, 255, 255, 0.1), transparent 70%);
+    mix-blend-mode: screen;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+  }
+
+  .page-top__light {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--light-x, 74%) var(--light-y, 14%),
+      var(--light-color, rgba(255, 206, 150, 0.18)) 0%,
+      rgba(0, 0, 0, 0) 55%
+    );
+    mix-blend-mode: screen;
+
+    @media (prefers-reduced-motion: reduce) {
+      background: radial-gradient(
+        circle at 72% 12%,
+        rgba(214, 226, 255, 0.10) 0%,
+        rgba(0, 0, 0, 0) 55%
+      );
+    }
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--frost);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.62);
+  }
+
+  h1 span, .heading span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(237, 244, 247, 0.72);
+    transition: -webkit-text-stroke-color 0.3s ease, color 0.3s ease;
+  }
+
+  @supports not (-webkit-text-stroke: 1px #fff) {
+    h1 span, .heading span {
+      color: var(--frost);
+    }
+  }
+
+  .heading {
+    animation: hero-rise var(--dur-slow) var(--ease-out) 0.08s backwards;
+    transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  &:hover h1 {
+    color: var(--signal);
+    text-shadow: 0 6px 30px rgba(209, 73, 73, 0.35);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+
+    span {
+      -webkit-text-stroke-color: var(--ice);
+    }
+  }
+
+  &:hover .heading {
+    color: var(--signal);
+    text-shadow: 0 6px 30px rgba(209, 73, 73, 0.35);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+
+    span {
+      -webkit-text-stroke-color: var(--ice);
+    }
+  }
+
+  &:active h1 {
+    color: var(--ice);
+    text-shadow: 0 4px 24px rgba(143, 208, 232, 0.35);
+
+    span {
+      -webkit-text-stroke-color: var(--signal);
+    }
+  }
+
+  &:active .heading {
+    color: var(--ice);
+    text-shadow: 0 4px 24px rgba(143, 208, 232, 0.35);
+
+    span {
+      -webkit-text-stroke-color: var(--signal);
+    }
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  .chevron-down {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-top: 26px;
+    color: #fff;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid var(--signal);
+    background: var(--signal);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.8;
+    }
+
+    &:hover {
+      color: #fff;
+      background: rgb(180, 45, 45);
+      border-color: rgb(180, 45, 45);
+      transform: translateY(2px);
+    }
+
+    &:hover .icon {
+      transform: translateY(2px);
+    }
+
+    &:active .icon {
+      transform: translateY(4px);
+    }
+  }
+
+  @media only screen and (max-width: 900px) {
+    min-height: 360px;
+    padding-top: 92px;
+    padding-bottom: 64px;
+  }
+}
+

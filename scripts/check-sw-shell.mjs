@@ -1,21 +1,30 @@
 #!/usr/bin/env node
-// Fail loudly when the generated service worker precaches a path the build
-// does not contain. The whole point of the repair is that a stale entry must
-// never degrade the offline shell silently.
+// Fail loudly when the generated service worker precaches a path the build does
+// not contain. The whole point of the repair is that a stale entry must never
+// degrade the offline shell silently.
 //
 //   node scripts/check-sw-shell.mjs [buildDir]
 //
-// Mirrors the Jekyll-era CI step, but derives nothing from a fixed list: it
-// parses dist/sw.js and checks every entry against dist/.
+// The asset list comes from src/generated/shell-assets.json, written by
+// scripts/build-assets.mjs from src/data/scripts.json, so this never has to
+// re-parse the generated worker. It checks that every listed path exists in the
+// build and that the worker actually precaches it.
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { routeFile } from './lib/build-tree.mjs';
 
 const buildDir = path.resolve(process.argv[2] || 'dist');
 const swPath = path.join(buildDir, 'sw.js');
+const manifestPath = path.resolve('src/generated/shell-assets.json');
 
 if (!fs.existsSync(swPath)) {
   console.error(`FAIL: ${path.relative(process.cwd(), swPath)} not found — the service worker was not generated.`);
+  process.exit(1);
+}
+
+if (!fs.existsSync(manifestPath)) {
+  console.error('FAIL: src/generated/shell-assets.json not found — run the build first.');
   process.exit(1);
 }
 
@@ -26,22 +35,11 @@ if (source.includes('{{')) {
   process.exit(1);
 }
 
-const listMatch = source.match(/const SHELL_ASSETS = (\[[\s\S]*?\]);/);
-if (!listMatch) {
-  console.error('FAIL: could not find SHELL_ASSETS in sw.js.');
-  process.exit(1);
-}
+const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+const shell = [...manifest.styles, ...manifest.scripts, ...manifest.files];
 
-let shell;
-try {
-  shell = JSON.parse(listMatch[1]);
-} catch (error) {
-  console.error(`FAIL: SHELL_ASSETS is not valid JSON: ${error.message}`);
-  process.exit(1);
-}
-
-if (!Array.isArray(shell) || shell.length === 0) {
-  console.error('FAIL: SHELL_ASSETS is empty.');
+if (shell.length === 0) {
+  console.error('FAIL: the shell manifest lists no assets.');
   process.exit(1);
 }
 
@@ -68,22 +66,19 @@ for (const [pattern, mustBeAbsent, message] of contract) {
   }
 }
 
-const missing = shell.filter((url) => {
-  const file = url === '/' ? 'index.html' : url.endsWith('/') ? `${url.slice(1)}index.html` : url.slice(1);
-  return !fs.existsSync(path.join(buildDir, file));
-});
-
-const bytes = shell.reduce((total, url) => {
-  const file = url === '/' ? 'index.html' : url.endsWith('/') ? `${url.slice(1)}index.html` : url.slice(1);
-  const full = path.join(buildDir, file);
-  return total + (fs.existsSync(full) ? fs.statSync(full).size : 0);
-}, 0);
-
+const missing = shell.filter((url) => !fs.existsSync(path.join(buildDir, routeFile(url))));
 if (missing.length) {
   console.error(`FAIL: ${missing.length} precached path(s) missing from the build:`);
   for (const url of missing) console.error(`  ${url}`);
   process.exit(1);
 }
 
-console.log(`PASS: ${shell.length} precached paths all exist (${cacheMatch[1]}), ${(bytes / 1024).toFixed(0)} KiB installed.`);
+const uncached = shell.filter((url) => !source.includes(`"${url}"`));
+if (uncached.length) {
+  console.error(`FAIL: ${uncached.length} manifest path(s) are not precached by dist/sw.js:`);
+  for (const url of uncached) console.error(`  ${url}`);
+  process.exit(1);
+}
+
+console.log(`PASS: ${shell.length} precached paths all exist (${cacheMatch[1]}) and are listed in dist/sw.js.`);
 for (const url of shell) console.log(`  ${url}`);

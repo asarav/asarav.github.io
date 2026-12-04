@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { logEntries, slugify } from '../lib/site';
+import { logEntries } from '../lib/data';
+import { logYear, slugify } from '../lib/format';
 
 const entries = logEntries();
 
-// Jekyll grouped entries by the year at the end of the date string and printed
-// the year heading the first time it changed.
+// Entries are grouped by the year each date ends with, and the year heading is
+// printed the first time it changes (newest first, as the data is ordered).
 const grouped: { year: string; items: typeof entries }[] = [];
 for (const item of entries) {
-  const year = item.date.split(' ').pop() as string;
+  const year = logYear(item.date);
   const last = grouped[grouped.length - 1];
   if (last && last.year === year) last.items.push(item);
   else grouped.push({ year, items: [item] });

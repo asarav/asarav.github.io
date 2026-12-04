@@ -1,4 +1,3 @@
-
 // ============================================================================
 // CONSUMPTION.SCSS - Media Consumption Page Styles
 // ============================================================================
@@ -20,6 +19,26 @@ $types: (
     show: (rgb(195, 137, 245), "Show"),
     video: (rgb(58, 168, 170), "Video")
 );
+
+// The rail's select is one control; it is declared here so the mobile block
+// below can override the size and spacing without repeating the rest.
+.consumption-chronology__year {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-left: auto;
+    padding: 4px 28px 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: rgba(16,26,36,0.9);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238fd0e8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 10px 6px;
+    color: var(--frost);
+    color-scheme: dark;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
 
 #site {
     background-color: rgb(30, 30, 31);
@@ -263,8 +282,14 @@ $types: (
                 }
             }
 
+            // One card, two layouts: a wide row on desktop and a stacked
+            // card on phones. The markup is written once, so the page is half
+            // the markup it used to be.
             .item.info {
                 position: relative;
+                display: grid;
+                grid-template-columns: 16.6667% minmax(0, 1fr) 16.6667%;
+                align-items: stretch;
                 margin: 0 0 22px;
                 padding: 20px;
                 overflow: hidden;
@@ -354,11 +379,10 @@ $types: (
                     line-height: 1.4;
                     text-align: center;
                     transition: color 0.25s ease;
-
-
                 }
 
                 .content {
+                    min-width: 0;
                     padding: 0 18px;
 
                     .header {
@@ -392,7 +416,7 @@ $types: (
                         border: 0;
                         background: linear-gradient(90deg, var(--type-color, #{$link}), rgba(112, 158, 189, 0.2) 60%, transparent);
                         opacity: 0.65;
-                transition: opacity 0.25s ease, background 0.25s ease;
+                        transition: opacity 0.25s ease, background 0.25s ease;
                     }
 
                     .explanation {
@@ -435,6 +459,14 @@ $types: (
                         filter: brightness(1.05);
                     }
                 }
+
+                &.hidden {
+                    display: none;
+                }
+
+                &.visible {
+                    display: grid;
+                }
             }
 
             .item.info.will-reveal {
@@ -454,86 +486,88 @@ $types: (
                 }
             }
 
-            &.full-res {
-                @media only screen and (max-width: 768px) {
-                    display: none;
-                }
+            // Phones stack the same card: date, title, rule, cover, note.
+            // `.content` is display: contents so its children take part in
+            // the card's ordering instead of forming a nested column.
+            @media only screen and (max-width: 768px) {
+                padding: 20px 10px 4px;
 
                 .item.info {
                     display: flex;
-                    align-items: stretch;
-                    --bs-gutter-x: 0.75rem;
-                }
-
-                .item.info.hidden {
-                    display: none;
-                }
-
-                .item.info.visible {
-                    display: flex;
-                }
-            }
-
-            &.mobile-res {
-                display: none;
-
-                @media only screen and (max-width: 768px) {
-                    display: block;
-                    padding: 20px 10px 4px;
-                }
-
-                .item.info {
-                    display: block;
+                    flex-direction: column;
                     padding: 18px 16px;
 
                     .date {
+                        order: 1;
                         margin: 0 0 10px;
                         color: var(--type-color, #{$link});
                         font-family: var(--font-mono);
                         font-size: 16px;
                         font-weight: 400;
                         text-align: center;
-                    }
 
-                    hr {
-                        height: 1px;
-                        margin: 10px 0;
-                        border: 0;
-                        background: linear-gradient(90deg, var(--type-color, #{$link}), rgba(112, 158, 189, 0.2) 60%, transparent);
-                        opacity: 0.65;
-                transition: opacity 0.25s ease, background 0.25s ease;
-                    }
-
-                    .header {
-                        a {
-                            color: var(--type-color, #{$link});
-                            font-family: var(--font-display);
-                            font-size: 21px;
-                            font-weight: 700;
-                            line-height: 1.35;
-                            text-decoration: none;
-                            transition: color 0.2s ease;
-
-                            &:hover {
-                                color: $link;
-                            }
+                        // The stacked card used to draw its own rule under
+                        // the date; the single marker keeps that line.
+                        &::after {
+                            content: "";
+                            display: block;
+                            height: 1px;
+                            margin: 10px 0 0;
+                            background: linear-gradient(90deg, var(--type-color, #{$link}), rgba(112, 158, 189, 0.2) 60%, transparent);
+                            opacity: 0.65;
                         }
                     }
 
-                    sub {
-                        display: block;
-                        margin-top: 6px;
-                        color: $muted;
-                        font-size: 12px;
-                        line-height: 1.4;
-                        transition: color 0.25s ease;
+                    .content {
+                        display: contents;
+
+                        .header {
+                            order: 2;
+                            text-align: center;
+
+                            a {
+                                color: var(--type-color, #{$link});
+                                font-family: var(--font-display);
+                                font-size: 21px;
+                                font-weight: 700;
+                                line-height: 1.35;
+                                text-decoration: none;
+
+                                &:hover {
+                                    color: $link;
+                                }
+                            }
+                        }
+
+                        sub {
+                            display: block;
+                            margin-top: 6px;
+                            color: $muted;
+                            font-size: 12px;
+                            line-height: 1.4;
+                            text-align: center;
+                        }
+
+                        hr {
+                            order: 3;
+                            margin: 10px 0;
+                        }
+
+                        .explanation {
+                            order: 5;
+                            padding: 0;
+                            font-size: 15px;
+                            line-height: 1.7;
+                            text-align: left;
+                        }
                     }
 
                     .image {
+                        order: 4;
                         margin: 14px 0;
 
                         // Stacked cards have no column to align against, so
-                        // mobile keeps each image at its natural shape.
+                        // the cover keeps its natural shape.
                         img {
                             width: auto;
                             max-width: 100%;
@@ -543,20 +577,13 @@ $types: (
                         }
                     }
 
-                    .explanation {
-                        padding: 0;
-                        font-size: 15px;
-                        line-height: 1.7;
-                        text-align: left;
+                    &.hidden {
+                        display: none;
                     }
-                }
 
-                .item.info.hidden {
-                    display: none;
-                }
-
-                .item.info.visible {
-                    display: block;
+                    &.visible {
+                        display: flex;
+                    }
                 }
             }
         }
@@ -580,26 +607,6 @@ html.fast-scroll #site #content .consumption-list .item.info {
         transform: none;
     }
 }
-
-.consumption-year-jump-wrap { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; }
-.consumption-year-jump-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.consumption-year-jump, .consumption-chronology__year {
-    -webkit-appearance: none;
-    appearance: none;
-    background: rgba(16,26,36,0.9);
-    color: var(--frost);
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    padding: 4px 28px 4px 8px;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238fd0e8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 8px center;
-    background-size: 10px 6px;
-    color-scheme: dark;
-}
-.consumption-chronology__year { margin-left: auto; }
 
 .item.info.is-jump-target {
     outline: 2px solid var(--signal);

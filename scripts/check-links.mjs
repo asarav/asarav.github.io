@@ -9,16 +9,12 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { walkFiles } from './lib/build-tree.mjs';
 
 const buildDir = path.resolve(process.argv[2] || 'dist');
-const pages = [];
-(function walk(dir) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(full);
-    else if (/\.(html|css|js|xml)$/.test(entry.name)) pages.push(full);
-  }
-})(buildDir);
+const pages = walkFiles(buildDir)
+  .filter((rel) => /\.(html|css|js|xml)$/.test(rel))
+  .map((rel) => path.join(buildDir, rel));
 
 function exists(routePath) {
   const clean = decodeURIComponent(routePath.split('#')[0].split('?')[0]);

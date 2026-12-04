@@ -1377,9 +1377,7 @@
 
     // The same knee the shader applies, so the fallback still matches it.
     function smoothstep(edge0, edge1, x) {
-        const k = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-
-        return k * k * (3 - 2 * k);
+        return window.FractalRuntime.smoothstep(edge0, edge1, x);
     }
 
     // Colours are kept as 0..255 for the ImageData path and scaled here for

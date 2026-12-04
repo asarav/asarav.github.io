@@ -352,7 +352,7 @@
     node.setAttribute('lang', locale);
   }
 
-  // The title rule mirrors pageTitle() in src/lib/site.ts: the home page stands
+  // The title rule mirrors pageTitle() in src/lib/url.ts: the home page stands
   // alone, every other page is suffixed with the wordmark. The path comes from
   // the build rather than location, because 404.html is served at whatever URL
   // was missing.

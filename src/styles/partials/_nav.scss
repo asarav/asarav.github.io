@@ -1,0 +1,319 @@
+// ===========================================================================
+
+// NAVIGATION
+
+// ===========================================================================
+
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: var(--nav-total);
+  padding-top: var(--safe-top);
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  padding-bottom: 0;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  background-color: var(--nav-tint);
+  background-image: linear-gradient(105deg, rgba(47, 79, 106, 0.98), rgba(31, 61, 85, 0.98));
+  border: 0;
+  border-bottom: 1px solid rgba(176, 214, 234, 0.24);
+  border-radius: 0;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+  // Gradients are images and do not interpolate, so swapping background-image
+  // snaps between states. The scrolled gradient rides its own layer and
+  // cross-fades, which is what makes the change read as a transition.
+  isolation: isolate;
+  transition: box-shadow 0.45s ease, border-color 0.55s ease, filter 0.35s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(105deg, rgba(24, 49, 68, 0.99), rgba(12, 29, 43, 0.99));
+    opacity: 0;
+    transition: opacity 0.55s ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-bottom-color: rgba(176, 214, 234, 0.46);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.05);
+  }
+
+  &.is-scrolled {
+    // The bar gets darker, so the hairline has to recede with it; brightening
+    // it instead lights up the edge as soon as any content scrolls under.
+    border-bottom-color: rgba(139, 181, 204, 0.14);
+    box-shadow: var(--elev-2);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &.is-scrolled:hover {
+    border-bottom-color: rgba(139, 181, 204, 0.26);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    color: var(--frost);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: none;
+    text-decoration: none;
+    perspective: 180px;
+    transition: color 0.25s ease, transform 0.25s ease;
+
+    &[data-brand-hover="true"] {
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    &[data-brand-pressed="true"] {
+      transform: translateY(0);
+    }
+
+    .brand-mark {
+      // Scale the fixed-size mark instead of resizing its box, so the
+      // scrolled state cannot change the navbar height. A changing height
+      // caused scroll-anchoring to oscillate around the is-scrolled threshold.
+      --brand-scale: 1;
+      display: block;
+      width: 58px;
+      height: 58px;
+      margin: 0;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      transform: scale(var(--brand-scale));
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    &[data-brand-hover="true"] .brand-mark {
+      transform: scale(var(--brand-scale));
+      filter: drop-shadow(0 0 18px rgba(64, 128, 203, 0.42));
+    }
+
+    &[data-brand-hover="true"][data-brand-activated="false"] .brand-mark {
+      filter: drop-shadow(0 0 18px rgba(203, 79, 79, 0.36));
+    }
+
+    &[data-brand-pressed="true"] .brand-mark {
+      transform: translateY(0) rotateX(0deg) rotateY(0deg) scale(calc(var(--brand-scale) * 0.97));
+      filter: drop-shadow(0 0 18px rgba(209, 73, 73, 0.45));
+    }
+
+    &[data-brand-pressed="true"][data-brand-activated="true"] .brand-mark {
+      filter: drop-shadow(0 0 18px rgba(64, 128, 203, 0.55));
+    }
+
+    .brand-word {
+      position: relative;
+      padding-top: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.03em;
+      text-transform: none;
+      line-height: 1;
+      transition: color 0.25s ease, font-size 0.35s ease;
+    }
+
+    &[data-brand-hover="true"] .brand-word {
+      color: var(--ice);
+    }
+
+    &[data-brand-pressed="true"] .brand-word {
+      color: var(--signal);
+    }
+  }
+
+  &.is-scrolled .navbar-brand .brand-mark {
+    --brand-scale: 0.793;
+  }
+
+  &.is-scrolled .navbar-brand .brand-word {
+    font-size: 1.35rem;
+  }
+
+  .navbar-brand:active .brand-mark {
+    transform: scale(calc(var(--brand-scale) * 0.96));
+  }
+
+  .navbar-brand:active .brand-word {
+    color: var(--signal);
+  }
+
+  // Home page: the brand is the current page. The word goes hollow here —
+  // cool outlined type, the same device as the outlined SARAVANAN in the hero —
+  // so it marks the page by drawing the letterform rather than colouring it.
+  // Guarded, because without a stroke a transparent fill would be invisible.
+  // Home page: the word sits a pixel larger than elsewhere and nothing else —
+  // no ring, no tint, no outline. The mark is the drawing; the word is just the
+  // word. Its own rule, so the scroll shrink below still applies to it.
+  .navbar-brand[aria-current="page"] .brand-word {
+    font-size: calc(1.55rem + 1px);
+  }
+
+  &.is-scrolled .navbar-brand[aria-current="page"] .brand-word {
+    font-size: calc(1.35rem + 1px);
+  }
+
+  @media only screen and (min-width: 992px) {
+    &.is-scrolled .nav-link {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+  }
+
+  .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.45);
+    padding: 0.35rem 0.55rem;
+    color: rgba(240, 248, 252, 0.82);
+    background: transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.72);
+    }
+  }
+
+  .navbar-toggler-icon {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    filter: none;
+
+    .toggler-line {
+      transform-origin: 12px 12px;
+      transition: transform 0.3s var(--ease-out), opacity 0.2s ease;
+    }
+  }
+
+  .navbar-toggler[aria-expanded="true"] .toggler-line--top {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  .navbar-toggler[aria-expanded="true"] .toggler-line--mid {
+    opacity: 0;
+  }
+
+  .navbar-toggler[aria-expanded="true"] .toggler-line--bot {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  .navbar-nav {
+    align-items: center;
+    gap: 2px;
+  }
+
+  .nav-link {
+    position: relative;
+    margin: 0 2px;
+    padding: 0.65rem 0.58rem;
+    color: rgba(240, 248, 252, 0.78);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0.58rem;
+      bottom: 0.35rem;
+      left: 0.58rem;
+      height: 1px;
+      background: var(--frost);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover, &.active {
+      color: #fff;
+    }
+
+    &:hover::after, &.active::after {
+      transform: scaleX(1);
+    }
+
+    &:hover {
+      background: rgba(7, 11, 16, 0.18);
+      border-radius: 0;
+    }
+
+    &:active {
+      color: var(--signal);
+      background: rgba(209, 73, 73, 0.14);
+    }
+  }
+
+  @media only screen and (max-width: 1199px) {
+    .nav-link {
+      font-size: 0.6rem;
+      padding-right: 0.4rem;
+      padding-left: 0.4rem;
+
+      &::after {
+        right: 0.4rem;
+        left: 0.4rem;
+      }
+    }
+  }
+
+  @media only screen and (max-width: 991px) {
+    #navbarSupportedContent {
+      padding: 0.6rem 0 0.4rem;
+    }
+
+    .navbar-nav {
+      align-items: stretch;
+      gap: 0;
+      padding: 0.45rem;
+      background: rgba(7, 11, 16, 0.42);
+      border: 1px solid rgba(176, 214, 234, 0.16);
+    }
+
+    .nav-link {
+      padding: 0.75rem 0.85rem;
+      font-size: 0.68rem;
+
+      &::after {
+        display: none;
+      }
+
+      &.active {
+        background: rgba(7, 11, 16, 0.35);
+      }
+    }
+  }
+}
+
+body.home-page #navbar {
+  position: relative;
+}
+
+
+

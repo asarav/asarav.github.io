@@ -1,0 +1,148 @@
+#site {
+  background-color: rgb(30, 30, 31);
+}
+#site #content {
+  color: var(--frost);
+  margin-bottom: 30px;
+}
+#site #content .page-top {
+  background-image: var(--hero-grade), url("/assets/images/contact/contact-top.jpg"), linear-gradient(135deg, #202227, #5f5e63);
+  background-position: center;
+  background-size: cover;
+  border-bottom: 1px solid rgba(112, 158, 189, 0.28);
+}
+@media (max-width: 768px) {
+  #site #content .page-top {
+    background-image: var(--hero-grade), url("/assets/images/contact/contact-top.mobile.jpg"), linear-gradient(135deg, #202227, #5f5e63);
+  }
+}
+#site #content .contact-list {
+  max-width: 1180px;
+  margin: 24px auto 0;
+  padding: 0 var(--gutter) clamp(80px, 10vw, 140px);
+}
+#site #content .contact-list .contact-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  overflow: hidden;
+  color: var(--frost);
+  text-decoration: none;
+  background: linear-gradient(160deg, rgb(27, 38, 50) 0%, rgb(23, 31, 41) 75%);
+  border: 1px solid rgba(112, 158, 189, 0.28);
+  border-radius: 2px;
+  box-shadow: var(--elev-1, 0 12px 30px rgba(0, 0, 0, 0.28));
+  transition: transform 0.22s ease-out, border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+  animation: rise-from-10 0.5s ease backwards;
+}
+#site #content .contact-list .contact-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--signal), rgb(0, 123, 255) 55%, rgba(0, 123, 255, 0));
+}
+#site #content .contact-list .contact-card:hover, #site #content .contact-list .contact-card:focus-visible {
+  color: var(--frost);
+  border-color: rgba(126, 191, 255, 0.55);
+  box-shadow: var(--elev-2, 0 20px 44px rgba(0, 0, 0, 0.45));
+  background-color: rgba(126, 191, 255, 0.04);
+}
+#site #content .contact-list .contact-card:hover .contact-name, #site #content .contact-list .contact-card:focus-visible .contact-name {
+  color: var(--ice);
+}
+#site #content .contact-list .contact-card:hover .contact-icon, #site #content .contact-list .contact-card:focus-visible .contact-icon {
+  border-color: rgba(143, 208, 232, 0.72);
+}
+#site #content .contact-list .contact-card:hover .contact-icon img, #site #content .contact-list .contact-card:focus-visible .contact-icon img {
+  transform: scale(1.05);
+  filter: brightness(1.05);
+}
+#site #content .contact-list .contact-card:active {
+  border-color: var(--signal);
+  background-color: rgba(209, 73, 73, 0.06);
+}
+#site #content .contact-list .contact-card:active .contact-name {
+  color: var(--signal);
+}
+#site #content .contact-list .contact-card:active .contact-icon {
+  border-color: var(--signal);
+}
+#site #content .contact-list .contact-card:active .contact-icon img {
+  transform: scale(0.98);
+}
+#site #content .contact-list .contact-card .contact-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 62px;
+  padding: 8px 10px;
+  margin-right: 18px;
+  background: rgb(206, 222, 237);
+  border: 1px solid rgba(112, 158, 189, 0.55);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: border-color 0.28s ease;
+}
+#site #content .contact-list .contact-card .contact-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#site #content .contact-list .contact-card .contact-icon--dark {
+  background: rgb(15, 20, 27);
+  border-color: rgba(112, 158, 189, 0.4);
+}
+#site #content .contact-list .contact-card .contact-info {
+  min-width: 0;
+}
+#site #content .contact-list .contact-card .contact-name {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: color 0.28s ease;
+}
+@media only screen and (max-width: 575px) {
+  #site #content .contact-list .contact-card {
+    padding: 14px 16px;
+  }
+  #site #content .contact-list .contact-card .contact-icon {
+    width: 72px;
+    height: 54px;
+    padding: 6px 8px;
+    margin-right: 14px;
+  }
+  #site #content .contact-list .contact-card .contact-name {
+    font-size: 18px;
+  }
+}
+#site #content .contact-list .contact-note {
+  position: relative;
+  margin: 16px 0 30px;
+  padding: 20px 22px;
+  background: linear-gradient(160deg, rgba(27, 38, 50, 0.92), rgba(23, 31, 41, 0.92));
+  border: 1px solid rgba(112, 158, 189, 0.28);
+  border-left: 3px solid var(--signal);
+  border-radius: 2px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+#site #content .contact-list .contact-note p {
+  margin: 0;
+  color: var(--frost);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site #content .contact-card {
+    animation: none;
+  }
+}

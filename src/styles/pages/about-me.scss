@@ -673,11 +673,8 @@ $link: rgb(126, 191, 255);
         }
 
         hr {
-            margin-left: 34px;
-        }
-
-        hr {
             width: calc(100% - 34px);
+            margin-left: 34px;
         }
     }
 }

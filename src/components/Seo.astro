@@ -1,5 +1,5 @@
 ---
-import { AUTHOR, SITE_NAME, absolute, canonical } from '../lib/site';
+import { AUTHOR, SITE_NAME, absolute, canonical } from '../lib/url';
 
 interface Props {
   title: string;
@@ -18,27 +18,24 @@ const url = canonical(canonicalPath ?? pathname);
 const isWebSite = !image && !url.endsWith('.html');
 const imageUrl = image ? absolute(image) : undefined;
 
-// Reproduces what jekyll-seo-tag emitted for these pages, in the same order,
-// including its escaped JSON-LD block. Values are HTML-escaped exactly as the
-// plugin escaped them, so a head diff shows only real changes.
-const esc = (value: string) =>
-  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
+// This is JSON, so the values stay exactly as written: escaping them with HTML
+// entities would make every parser read "&amp;" instead of "&". The only thing
+// that has to be neutralised is "<", so a title can never close the script tag,
+// and as a JSON escape the consumers still read the original character.
 const seoJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': isWebSite ? 'WebSite' : 'WebPage',
   author: { '@type': 'Person', name: AUTHOR },
-  description: esc(description),
-  headline: esc(title),
+  description,
+  headline: title,
   ...(imageUrl ? { image: imageUrl } : {}),
   ...(isWebSite ? { name: SITE_NAME } : {}),
   url
-});
+}).replace(/</g, '\\u003c');
 ---
 
-<meta name="generator" content="Astro v7.4.13" />
+<meta name="generator" content={Astro.generator} />
 <meta property="og:title" content={title} />
-<meta name="author" content={AUTHOR} />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content={description} />
 <meta property="og:description" content={description} />
@@ -49,5 +46,5 @@ const seoJsonLd = JSON.stringify({
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
 {image && <meta property="twitter:image" content={imageUrl} />}
-<meta property="twitter:title" content={title} />
+<meta name="twitter:title" content={title} />
 <script type="application/ld+json" is:inline set:html={seoJsonLd} />

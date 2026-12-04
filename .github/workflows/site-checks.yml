@@ -37,9 +37,14 @@ jobs:
         if: failure()
         run: |
           if [ -f build.log ]; then
-            msg=$(tail -n 40 build.log | awk '{ gsub(/%/, "%25"); printf "%s%%0A", $0 }' | cut -c1-1800)
+            msg=$(tail -n 40 build.log | awk '{ gsub(/%/, "%25"); printf "%s%0A", $0 }' | cut -c1-1800)
             echo "::error title=Astro build failed::${msg}"
           fi
+
+      # Strict types are enforced here rather than only in editors, so a type
+      # error fails the build instead of going unnoticed.
+      - name: Type check
+        run: pnpm typecheck
 
       # The service worker precaches a fixed list. If a rename or a dropped
       # asset makes one entry stale, install() silently caches less than it
@@ -57,8 +62,7 @@ jobs:
         run: pnpm check:urls
 
       # Stylesheets and scripts are minified at build time, so compare the
-      # shipped bytes against the minified source (and, locally, the Jekyll
-      # baseline).
+      # shipped bytes against the minified source and the checked-in snapshot.
       - name: Check CSS
         run: pnpm check:css
 
@@ -70,6 +74,27 @@ jobs:
 
       - name: Check internal links
         run: pnpm check:links
+
+      # Every page the build emitted must be listed in the sitemap and the
+      # offline shell, and every listed route must resolve.
+      - name: Check routes
+        run: pnpm check:routes
+
+      # The project index, the page anchors and the counts quoted in llms.txt
+      # are one list, so they must still agree.
+      - name: Check project list
+        run: pnpm check:projects
+
+      # Formatting and lint advice is not a merge gate yet; the codebase has
+      # no lint config, so these start as advisories and are tightened once
+      # the tree is clean.
+      - name: Formatting advice
+        continue-on-error: true
+        run: pnpm format:check
+
+      - name: Stylesheet advice
+        continue-on-error: true
+        run: pnpm lint:css
 
       - name: Upload build
         if: always()
@@ -84,6 +109,7 @@ jobs:
     name: Lighthouse
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    needs: checks
     steps:
       - uses: actions/checkout@v4
 
@@ -97,18 +123,13 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: |
-          set -o pipefail
-          pnpm build 2>&1 | tee build.log
-
-      - name: Report build failure
-        if: failure()
-        run: |
-          if [ -f build.log ]; then
-            msg=$(tail -n 40 build.log | awk '{ gsub(/%/, "%25"); printf "%s%%0A", $0 }' | cut -c1-1800)
-            echo "::error title=Astro build failed::${msg}"
-          fi
+      # The build is the artifact the checks job produced, so the site is only
+      # built once per push.
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: site-build
+          path: dist
 
       - name: Run Lighthouse CI
         env:
@@ -120,9 +141,11 @@ jobs:
           # --host 127.0.0.1 is required: without it the preview only answers on
           # the IPv6 loopback, so wait-on's 127.0.0.1 probe times out and the
           # step dies before Lighthouse runs.
-          pnpm preview --host 127.0.0.1 --port 4000 > /tmp/serve.log 2>&1 &
+          # The port matches lighthouserc.json, which is the one place the URL
+          # of the local site is written down.
+          pnpm preview --host 127.0.0.1 --port 4321 > /tmp/serve.log 2>&1 &
           SERVER_PID=$!
-          npx --yes wait-on@7 http://127.0.0.1:4000/ --timeout 60000
+          npx --yes wait-on@7 http://127.0.0.1:4321/ --timeout 60000
           npx --yes @lhci/cli@0.14.x autorun 2>&1 | tee lhci.log
           kill $SERVER_PID
 
@@ -130,7 +153,7 @@ jobs:
         if: failure()
         run: |
           if [ -f lhci.log ]; then
-            msg=$(grep -E "✕|failed|error|assertion" lhci.log | tail -25 | awk '{ gsub(/%/, "%25"); printf "%s%%0A", $0 }' | cut -c1-1800)
+            msg=$(grep -E "✕|failed|error|assertion" lhci.log | tail -25 | awk '{ gsub(/%/, "%25"); printf "%s%0A", $0 }' | cut -c1-1800)
             echo "::error title=Lighthouse CI failed::${msg}"
           fi
 

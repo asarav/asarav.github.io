@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { buildDateLabel } from '../lib/site';
+import { buildDateLabel } from '../lib/format';
 const buildDate = buildDateLabel();
 ---
 
@@ -35,7 +35,7 @@ const buildDate = buildDateLabel();
         <h2 class="floor-directory__title">Blueprint</h2>
         <dl class="floor-directory__blueprint">
             <dt>Stack</dt>
-            <dd>Jekyll, SCSS, vanilla JavaScript, Bootstrap 5</dd>
+            <dd>Astro, SCSS, vanilla JavaScript, Bootstrap 5</dd>
             <dt>Typography</dt>
             <dd>Cormorant Garamond, IBM Plex Mono, Instrument Sans, Syne, Orbitron</dd>
             <dt>Last revised</dt>

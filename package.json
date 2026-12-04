@@ -9,6 +9,10 @@
   "scripts": {
     "assets": "node scripts/build-assets.mjs",
     "dev": "node scripts/build-assets.mjs && astro dev",
+    "typecheck": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:css": "stylelint \"src/styles/**/*.scss\"",
     "build": "node scripts/build-assets.mjs && astro build",
     "preview": "astro preview",
     "public:manifest": "node scripts/public-manifest.mjs",
@@ -19,6 +23,8 @@
     "check:js": "node scripts/check-js.mjs dist",
     "check:images": "node scripts/check-image-sizes.mjs dist",
     "check:links": "node scripts/check-links.mjs dist",
+    "check:routes": "node scripts/check-routes.mjs dist",
+    "check:projects": "node scripts/check-projects.mjs",
     "check:live": "node scripts/check-live-parity.mjs dist"
   },
   "dependencies": {
@@ -27,7 +33,13 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "lightningcss": "1.33.0",
-    "terser": "5.51.4"
+    "postcss-scss": "^4.0.9",
+    "prettier": "^3.10.2",
+    "stylelint": "^18.2.0",
+    "terser": "5.51.4",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
   }
 }
