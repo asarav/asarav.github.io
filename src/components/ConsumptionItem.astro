@@ -1,11 +1,13 @@
 ---
 import type { ConsumptionEntry } from '../lib/data';
+import { imageAttrs } from '../lib/url';
 
 interface Props {
   item: ConsumptionEntry;
 }
 
 const { item } = Astro.props;
+const sizeAttrs = imageAttrs(item.image);
 ---
 
 <article class:list={['item', 'info', item.type]}>
@@ -19,6 +21,6 @@ const { item } = Astro.props;
         <div class="explanation" set:html={item.explanation} />
     </div>
     <div class="image">
-        <img src={item.image} alt={item.title} loading="lazy" decoding="async">
+        <img src={item.image} alt={item.title} loading="lazy" decoding="async" {...sizeAttrs}>
     </div>
 </article>
