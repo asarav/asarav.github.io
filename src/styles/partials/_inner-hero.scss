@@ -16,6 +16,14 @@
   border-bottom: 0.5px solid var(--top-border);
   background-repeat: no-repeat;
 
+  // The shared hero layers bleed 1px past each edge. Inner heroes are wider
+  // than the viewport on phones, so keep those layers inside the box.
+  &::before,
+  &::after,
+  .page-top__shine {
+    inset: 0;
+  }
+
   > :not(.hero-frame):not(.hero-plane):not(.hero-floor):not(.page-top__shine):not(.page-top__light):not(.weather-bg):not(.matrix-rain):not(.fireworks):not(.scene-timelapse):not(.background-fractal) {
     width: 100%;
     max-width: var(--content-max);
@@ -54,15 +62,24 @@
   }
 
   @media only screen and (max-width: 768px) {
-    min-height: 320px;
-    padding: 96px 20px 56px;
+    min-height: 250px !important;
+    padding: 48px var(--gutter) 36px !important;
 
     h1 {
-      font-size: clamp(2.3rem, 10vw, 4rem);
+      font-size: clamp(2.05rem, 10vw, 3.2rem);
     }
 
     .projects-explanation p, .games-explanation p, .contact-explanation p, .consumption-explanation p, .books-explanation p, .music-explanation p {
-      font-size: 0.98rem;
+      font-size: 0.94rem;
+    }
+  }
+
+  @media only screen and (max-width: 340px) {
+    min-height: 220px !important;
+    padding: 36px var(--gutter) 30px !important;
+
+    h1 {
+      font-size: 1.95rem;
     }
   }
 }

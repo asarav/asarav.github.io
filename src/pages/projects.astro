@@ -161,6 +161,7 @@ const collectionLd = JSON.stringify({
         The next operation is reproduction. I create the individuals who will form the next generation by taking half the traits from a high performing individual and taking half of the traits from another highly fit individual from the previous generation.
         This process continues for a certain number of generations (iterations). Eventually, the generated image will fall into a local maximum and stagnate at that maximum. <u>Note: Gifs may disappear after completion on Chrome browser. If you wish to replay a gif, just reload your page.</u></p>
     </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Genetic algorithm image comparison">
     <table>
         <tr>
             <th>Ground Truth</th>
@@ -183,6 +184,7 @@ const collectionLd = JSON.stringify({
             <td><img src="/assets/images/projects/genetic_algorithm_project/hal9000-last.png" loading="lazy" width="100" height="100" alt="Final polygon approximation of the HAL 9000 image"></td>
         </tr>
     </table>
+    </div>
 </section>
 <section id="user-styles">
     <div class="row">
@@ -310,40 +312,30 @@ const collectionLd = JSON.stringify({
             </p>
         </div>
     </div>
-    <div class="row">
+    <div class="row project-media-grid">
         <div class="col-3">
-            Digital Inputs- Using switches
-        </div>
-        <div class="col-3">
-            Servo
-        </div>
-        <div class="col-3">
-            Passive Buzzer Playing Seven Nation Army
-        </div>
-        <div class="col-3">
-            Four Digital Seven Segment Display
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-3">
+            <p class="media-label">Digital Inputs- Using switches</p>
             <video width="100%" height="100%" controls preload="none" poster="/assets/images/projects/learning-arduino/Digital_Inputs.poster.jpg">
                 <source src="/assets/videos/projects/learning-arduino/Digital_Inputs.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
         <div class="col-3">
+            <p class="media-label">Servo</p>
             <video width="100%" height="100%" controls preload="none" poster="/assets/images/projects/learning-arduino/Servo.poster.jpg">
                 <source src="/assets/videos/projects/learning-arduino/Servo.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
         <div class="col-3">
+            <p class="media-label">Passive Buzzer Playing Seven Nation Army</p>
             <video width="100%" height="100%" controls preload="none" poster="/assets/images/projects/learning-arduino/Passive_Buzzer_Custom.poster.jpg">
                 <source src="/assets/videos/projects/learning-arduino/Passive_Buzzer_Custom.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
         <div class="col-3">
+            <p class="media-label">Four Digital Seven Segment Display</p>
             <video width="100%" height="100%" controls preload="none" poster="/assets/images/projects/learning-arduino/Four_Digital.poster.jpg">
                 <source src="/assets/videos/projects/learning-arduino/Four_Digital.mp4" type="video/mp4">
                 Your browser does not support the video tag.
@@ -996,7 +988,7 @@ const collectionLd = JSON.stringify({
             </p>
         </div>
     </div>
-    <div class="row">
+    <div class="row project-media-grid">
         <div class="col-3">
             <video width="100%" height="100%" loop muted playsinline data-lazy-video preload="none" poster="/assets/images/projects/ai-video-generation/Desert%20Spaceship.poster.jpg">
                 <source data-src="/assets/videos/projects/ai-video-generation/Desert%20Spaceship.mp4" type="video/mp4">
@@ -1049,6 +1041,7 @@ const collectionLd = JSON.stringify({
         <div class="col-12">
             <h4>Accuracy and approach</h4>
             <p>No model is trained or fine-tuned. The pipeline uses pretrained emotion2vec, faster-whisper, distilroberta, AST/CLAP, Silero VAD, and speakrs; only the fusion weights, label mappings, and thresholds were tuned, and they were tuned on the same three labeled calls that are then scored, so these numbers are descriptive rather than an estimate on unseen calls.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Call audio classifier accuracy and approach">
             <table>
                 <tr>
                     <th>Field</th>
@@ -1087,6 +1080,7 @@ const collectionLd = JSON.stringify({
                     <td>Real-time factor 0.92, about 55 s per audio minute, 782 MB peak memory, roughly $0.0006 per audio minute at $0.04/hour</td>
                 </tr>
             </table>
+            </div>
             <p>Two things stand out. The acoustic model on its own answers "neutral" for all three calls at every text-fusion weight tried, so what earns the correct tone is routing to the transcript when an escalation or appreciation phrase appears; even then the third call passes narrowly, with "satisfied" at 0.403 against a 0.40 cutoff. Overlap and silence detection also rest on tuned thresholds (0.25 s and 8 s), so both need re-checking against new annotated calls.</p>
         </div>
     </div>

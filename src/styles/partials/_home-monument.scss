@@ -202,16 +202,18 @@
         border-bottom: 1px solid var(--line);
       }
 
-      &:hover {
-        padding-left: 8px;
-        background: rgba(143, 208, 232, 0.06);
+      @media (hover: hover) {
+        &:hover {
+          padding-left: 8px;
+          background: rgba(143, 208, 232, 0.06);
 
-        .floor-year {
-          color: var(--amber);
-        }
+          .floor-year {
+            color: var(--amber);
+          }
 
-        .floor-role {
-          color: var(--frost);
+          .floor-role {
+            color: var(--frost);
+          }
         }
       }
 
@@ -264,12 +266,14 @@
     animation: hero-rise var(--dur-slow) var(--ease-out) 0.36s backwards;
   }
 
-  &:hover .hero-main h1 {
-    color: var(--signal);
-  }
+  @media (hover: hover) {
+    &:hover .hero-main h1 {
+      color: var(--signal);
+    }
 
-  &:hover .hero-main h1 span {
-    -webkit-text-stroke-color: var(--ice);
+    &:hover .hero-main h1 span {
+      -webkit-text-stroke-color: var(--ice);
+    }
   }
 
   &:active .hero-main h1 {
@@ -309,6 +313,7 @@
       justify-self: stretch;
       max-width: none;
       margin-top: 52px;
+      margin-left: 0;
     }
 
     .hero-note {
@@ -317,7 +322,8 @@
   }
 
   @media only screen and (max-width: 600px) {
-    padding-top: 88px;
+    padding-top: 52px;
+    padding-bottom: 32px;
 
     .hero-frame {
       inset: 10px;
@@ -326,25 +332,65 @@
     .hero-kicker {
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 44px;
+      margin-bottom: 28px;
     }
 
     .hero-main h1 {
-      font-size: clamp(2.5rem, 12.4vw, 4rem);
+      font-size: clamp(2.2rem, 12vw, 3.6rem);
       letter-spacing: -0.07em;
     }
 
     .hero-floorplan {
-      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 18px;
+      margin-top: 26px;
 
       .floor {
-        grid-template-columns: 3.8rem minmax(0, 1fr);
-        gap: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 7px 0;
+
+        &:nth-last-child(2) {
+          border-bottom: 1px solid var(--line);
+        }
+      }
+
+      .floor-year {
+        font-size: 0.64rem;
+        line-height: 1.4;
+      }
+
+      .floor-role {
+        font-size: 0.84rem;
+        line-height: 1.35;
       }
     }
 
     .hero-note {
-      font-size: 0.98rem;
+      margin-top: 26px;
+      font-size: 0.94rem;
+    }
+
+    .chevron-down {
+      margin-top: 18px;
+    }
+  }
+
+  @media only screen and (max-width: 340px) {
+    padding-top: 42px;
+
+    .hero-main h1 {
+      font-size: 2.2rem;
+    }
+
+    .hero-floorplan {
+      column-gap: 14px;
+
+      .floor-role {
+        font-size: 0.8rem;
+      }
     }
   }
 }

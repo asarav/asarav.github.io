@@ -84,9 +84,11 @@ img {
   transition: transform var(--dur-base) ease, filter var(--dur-base) ease, opacity var(--dur-base) ease;
 }
 
-.log-figure:hover img, .contact-card:hover img, .screenshots img:hover {
-  transform: scale(1.025);
-  filter: brightness(1.06);
+@media (hover: hover) {
+  .log-figure:hover img, .contact-card:hover img, .screenshots img:hover {
+    transform: scale(1.025);
+    filter: brightness(1.06);
+  }
 }
 
 .tile.is-tilting, .contact-card.is-tilting, .game.is-tilting, .item.info.is-tilting, #content > section.is-tilting, .about-shell section.is-tilting, .log-card.is-tilting, .song.is-tilting {
@@ -98,9 +100,11 @@ img {
   transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
-#content > section:hover, .about-shell section:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--elev-2);
+@media (hover: hover) {
+  #content > section:hover, .about-shell section:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--elev-2);
+  }
 }
 
 #content > section:active, .about-shell section:active {

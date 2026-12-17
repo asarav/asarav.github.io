@@ -126,23 +126,25 @@ html.js .footer-transmission {
     transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
   }
 
-  &:hover h1 {
-    color: var(--signal);
-    text-shadow: 0 6px 30px rgba(209, 73, 73, 0.35);
-    transition: color 0.3s ease, text-shadow 0.3s ease;
+  @media (hover: hover) {
+    &:hover h1 {
+      color: var(--signal);
+      text-shadow: 0 6px 30px rgba(209, 73, 73, 0.35);
+      transition: color 0.3s ease, text-shadow 0.3s ease;
 
-    span {
-      -webkit-text-stroke-color: var(--ice);
+      span {
+        -webkit-text-stroke-color: var(--ice);
+      }
     }
-  }
 
-  &:hover .heading {
-    color: var(--signal);
-    text-shadow: 0 6px 30px rgba(209, 73, 73, 0.35);
-    transition: color 0.3s ease, text-shadow 0.3s ease;
+    &:hover .heading {
+      color: var(--signal);
+      text-shadow: 0 6px 30px rgba(209, 73, 73, 0.35);
+      transition: color 0.3s ease, text-shadow 0.3s ease;
 
-    span {
-      -webkit-text-stroke-color: var(--ice);
+      span {
+        -webkit-text-stroke-color: var(--ice);
+      }
     }
   }
 
@@ -188,15 +190,17 @@ html.js .footer-transmission {
       stroke-width: 1.8;
     }
 
-    &:hover {
-      color: #fff;
-      background: rgb(180, 45, 45);
-      border-color: rgb(180, 45, 45);
-      transform: translateY(2px);
-    }
+    @media (hover: hover) {
+      &:hover {
+        color: #fff;
+        background: rgb(180, 45, 45);
+        border-color: rgb(180, 45, 45);
+        transform: translateY(2px);
+      }
 
-    &:hover .icon {
-      transform: translateY(2px);
+      &:hover .icon {
+        transform: translateY(2px);
+      }
     }
 
     &:active .icon {

@@ -13,9 +13,11 @@
   text-underline-offset: 3px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
-#site #content a:hover {
-  color: rgb(255, 255, 255);
-  text-decoration-color: rgb(209, 73, 73);
+@media (hover: hover) {
+  #site #content a:hover {
+    color: rgb(255, 255, 255);
+    text-decoration-color: rgb(209, 73, 73);
+  }
 }
 #site #content section {
   position: relative;
@@ -62,10 +64,12 @@
   border-bottom: 1px solid rgba(244, 171, 68, 0.4);
   transition: color 0.3s ease, border-color 0.3s ease;
 }
-#site #content section .heading a:hover {
-  color: rgb(255, 255, 255);
-  border-bottom-color: rgb(255, 255, 255);
-  text-decoration: none;
+@media (hover: hover) {
+  #site #content section .heading a:hover {
+    color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    text-decoration: none;
+  }
 }
 #site #content section p {
   color: rgb(220, 231, 241);
@@ -90,10 +94,12 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   transition: transform 0.3s ease, border-color 0.3s ease, filter 0.3s ease;
 }
-#site #content section .row.images img:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.06);
-  border-color: rgba(244, 171, 68, 0.6);
+@media (hover: hover) {
+  #site #content section .row.images img:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.06);
+    border-color: rgba(244, 171, 68, 0.6);
+  }
 }
 #site #content section .row.images video {
   display: block;
@@ -205,11 +211,13 @@
   line-height: 1;
   transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-out);
 }
-#site #content #software .tech-stack li:hover {
-  color: var(--frost);
-  border-color: rgba(143, 208, 232, 0.5);
-  background: rgba(143, 208, 232, 0.1);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  #site #content #software .tech-stack li:hover {
+    color: var(--frost);
+    border-color: rgba(143, 208, 232, 0.5);
+    background: rgba(143, 208, 232, 0.1);
+    transform: translateY(-2px);
+  }
 }
 #site #content #software .tech-stack li:active {
   color: var(--signal);
@@ -283,11 +291,13 @@
   line-height: 1.4;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-#site #content .language-list li:hover {
-  transform: translateY(-2px);
-  border-color: rgba(143, 208, 232, 0.5);
-  background: rgba(143, 208, 232, 0.18);
-  color: rgb(255, 255, 255);
+@media (hover: hover) {
+  #site #content .language-list li:hover {
+    transform: translateY(-2px);
+    border-color: rgba(143, 208, 232, 0.5);
+    background: rgba(143, 208, 232, 0.18);
+    color: rgb(255, 255, 255);
+  }
 }
 #site #content .language-list li:active {
   transform: translateY(0);
@@ -299,6 +309,8 @@
   #site #content .language-list li {
     transition: none;
   }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
   #site #content .language-list li:hover {
     transform: none;
   }
@@ -344,7 +356,25 @@
   padding-top: 26px;
   border-top: 1px dashed rgba(112, 158, 189, 0.25);
 }
-#site #content #visited iframe {
+#site #content #visited .visited-map {
+  max-width: 980px;
+  margin: 5px auto 10px;
+  font-size: 14px;
+}
+#site #content #visited .visited-map__frame {
+  position: relative;
+  height: 0;
+  padding-bottom: 70%;
+  overflow: hidden;
+}
+#site #content #visited .visited-map__frame--countries {
+  padding-bottom: 67%;
+}
+#site #content #visited .visited-map__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border: 1px solid rgba(112, 158, 189, 0.26);
   border-radius: 2px;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
@@ -426,14 +456,29 @@
 }
 @media only screen and (max-width: 768px) {
   #site #content #intro.page-top.about-hero {
-    min-height: 340px;
-    padding: 96px 20px 56px;
+    min-height: 240px;
+    padding: 52px var(--gutter) 38px;
   }
   #site #content #intro.page-top.about-hero .heading {
-    font-size: clamp(2.2rem, 10vw, 3.6rem);
+    margin-bottom: 16px;
+    font-size: clamp(2rem, 10vw, 2.8rem);
+  }
+  #site #content #intro.page-top.about-hero p {
+    margin-bottom: 10px;
+    font-size: 0.96rem;
+    line-height: 1.6;
   }
   #site #content #intro.page-top.about-hero p:first-of-type {
-    font-size: 1.05rem;
+    font-size: 1rem;
+  }
+}
+@media only screen and (max-width: 340px) {
+  #site #content #intro.page-top.about-hero {
+    min-height: 220px;
+    padding: 40px var(--gutter) 32px;
+  }
+  #site #content #intro.page-top.about-hero .heading {
+    font-size: 1.9rem;
   }
 }
 
@@ -478,26 +523,28 @@
   box-shadow: 0 0 0 5px var(--ink);
   z-index: 2;
 }
-#site #content .about-shell section:hover {
-  border-color: var(--line-strong);
-  border-left-color: var(--ice);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
-  background-color: rgba(143, 208, 232, 0.05);
-}
-#site #content .about-shell section:hover .heading {
-  color: var(--ice);
-}
-#site #content .about-shell section:hover .heading a {
-  border-bottom-color: var(--ice);
-}
-#site #content .about-shell section:hover .technology-icon {
-  stroke: var(--ice);
-}
-#site #content .about-shell section:hover .row.images img {
-  border-color: var(--line-strong);
-}
-#site #content .about-shell section:hover .row.images video {
-  border-color: var(--line-strong);
+@media (hover: hover) {
+  #site #content .about-shell section:hover {
+    border-color: var(--line-strong);
+    border-left-color: var(--ice);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+    background-color: rgba(143, 208, 232, 0.05);
+  }
+  #site #content .about-shell section:hover .heading {
+    color: var(--ice);
+  }
+  #site #content .about-shell section:hover .heading a {
+    border-bottom-color: var(--ice);
+  }
+  #site #content .about-shell section:hover .technology-icon {
+    stroke: var(--ice);
+  }
+  #site #content .about-shell section:hover .row.images img {
+    border-color: var(--line-strong);
+  }
+  #site #content .about-shell section:hover .row.images video {
+    border-color: var(--line-strong);
+  }
 }
 #site #content .about-shell section:active {
   border-left-color: var(--signal);
@@ -547,5 +594,102 @@
   #site #content .about-shell hr {
     width: calc(100% - 34px);
     margin-left: 34px;
+  }
+}
+@media only screen and (max-width: 600px) {
+  #site #content .about-shell {
+    padding: 20px 10px 64px;
+  }
+  #site #content .about-shell::before,
+  #site #content .about-shell section::before {
+    display: none;
+  }
+  #site #content .about-shell section {
+    margin: 0 0 20px;
+    padding: 20px 16px;
+  }
+  #site #content .about-shell hr {
+    width: 100%;
+    margin: 14px 0 24px;
+  }
+  #site #content .about-shell section .heading {
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  #site #content .about-shell section p {
+    margin-bottom: 12px;
+    font-size: 15.5px;
+    line-height: 1.68;
+  }
+  #site #content .about-shell #software .tech-stack {
+    gap: 6px;
+  }
+  #site #content .about-shell #software .tech-stack li {
+    padding: 6px 8px;
+    font-size: 10.5px;
+  }
+  #site #content .about-shell #software p + p {
+    padding: 12px;
+    font-size: 14.5px;
+    overflow-wrap: anywhere;
+  }
+  #site #content .about-shell #publications li {
+    margin-bottom: 10px;
+    padding: 12px 12px 12px 44px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  #site #content .about-shell #publications li::before {
+    top: 12px;
+    left: 10px;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  #site #content .about-shell .language-list {
+    column-gap: 16px;
+    margin-top: 14px;
+  }
+  #site #content .about-shell .language-list li {
+    padding: 4px 9px;
+    font-size: 13px;
+  }
+  #site #content .about-shell .row.images {
+    margin-top: 6px;
+  }
+  #site #content .about-shell .row.images img,
+  #site #content .about-shell .row.images video {
+    margin-bottom: 6px;
+  }
+  #site #content .about-shell #visited .visited-map {
+    margin: 4px 0 10px;
+  }
+  #site #content .about-shell #visited .visited-map__frame {
+    padding-bottom: 95%;
+  }
+  #site #content .about-shell #visited .visited-map__frame--countries {
+    padding-bottom: 90%;
+  }
+}
+@media only screen and (max-width: 340px) {
+  #site #content .about-shell {
+    padding: 16px 8px 56px;
+  }
+  #site #content .about-shell section {
+    margin-bottom: 16px;
+    padding: 18px 16px;
+  }
+  #site #content .about-shell section .heading {
+    font-size: 17px;
+  }
+  #site #content .about-shell section p {
+    font-size: 15px;
+  }
+  #site #content .about-shell #publications li {
+    padding-left: 40px;
+    font-size: 14px;
   }
 }

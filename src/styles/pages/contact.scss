@@ -52,7 +52,6 @@
                     background: linear-gradient(90deg, var(--signal), rgb(0, 123, 255) 55%, rgba(0, 123, 255, 0));
                 }
 
-                &:hover,
                 &:focus-visible {
                     color: var(--frost);
                     border-color: rgba(126, 191, 255, 0.55);
@@ -69,6 +68,28 @@
                         img {
                             transform: scale(1.05);
                             filter: brightness(1.05);
+                        }
+                    }
+                }
+
+                @media (hover: hover) {
+                    &:hover {
+                        color: var(--frost);
+                        border-color: rgba(126, 191, 255, 0.55);
+                        box-shadow: var(--elev-2, 0 20px 44px rgba(0, 0, 0, 0.45));
+                        background-color: rgba(126, 191, 255, 0.04);
+
+                        .contact-name {
+                            color: var(--ice);
+                        }
+
+                        .contact-icon {
+                            border-color: rgba(143, 208, 232, 0.72);
+
+                            img {
+                                transform: scale(1.05);
+                                filter: brightness(1.05);
+                            }
                         }
                     }
                 }
@@ -130,17 +151,31 @@
                 }
 
                 @media only screen and (max-width: 575px) {
-                    padding: 14px 16px;
+                    padding: 12px 14px;
 
                     .contact-icon {
-                        width: 72px;
-                        height: 54px;
+                        width: 64px;
+                        height: 48px;
                         padding: 6px 8px;
-                        margin-right: 14px;
+                        margin-right: 12px;
                     }
 
                     .contact-name {
-                        font-size: 18px;
+                        font-size: 17px;
+                    }
+                }
+
+                @media only screen and (max-width: 340px) {
+                    padding: 12px;
+
+                    .contact-icon {
+                        width: 56px;
+                        height: 44px;
+                        margin-right: 10px;
+                    }
+
+                    .contact-name {
+                        font-size: 16px;
                     }
                 }
             }
@@ -148,7 +183,7 @@
             .contact-note {
                 position: relative;
                 margin: 16px 0 30px;
-                padding: 20px 22px;
+                padding: 16px;
                 background: linear-gradient(160deg, rgba(27, 38, 50, 0.92), rgba(23, 31, 41, 0.92));
                 border: 1px solid $border-color;
                 border-left: 3px solid var(--signal);
@@ -158,11 +193,17 @@
                 p {
                     margin: 0;
                     color: var(--frost);
-                    font-size: 16px;
-                    line-height: 1.7;
+                    font-size: 15px;
+                    line-height: 1.65;
                 }
             }
         }
+    }
+}
+
+@media only screen and (max-width: 575px) {
+    #site #content .contact-list {
+        margin-top: 16px;
     }
 }
 

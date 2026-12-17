@@ -25,18 +25,20 @@
   animation: rise-from-14 0.6s ease backwards;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.book-section:hover {
-  border-color: var(--line-strong);
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.34);
-}
-.book-section:hover .heading {
-  color: var(--ice);
-}
-.book-section:hover .book-meta {
-  color: var(--frost);
-}
-.book-section:hover .book-explanation p {
-  color: var(--frost);
+@media (hover: hover) {
+  .book-section:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 22px 52px rgba(0, 0, 0, 0.34);
+  }
+  .book-section:hover .heading {
+    color: var(--ice);
+  }
+  .book-section:hover .book-meta {
+    color: var(--frost);
+  }
+  .book-section:hover .book-explanation p {
+    color: var(--frost);
+  }
 }
 .book-section:active {
   border-color: var(--signal);
@@ -89,9 +91,11 @@
   box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
   transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
-.book-cover-link:hover .cover {
-  border-color: var(--amber);
-  box-shadow: 0 30px 62px rgba(0, 0, 0, 0.56);
+@media (hover: hover) {
+  .book-cover-link:hover .cover {
+    border-color: var(--amber);
+    box-shadow: 0 30px 62px rgba(0, 0, 0, 0.56);
+  }
 }
 .book-cover-link:active .cover {
   border-color: var(--signal);
@@ -114,8 +118,10 @@
   color: var(--ice);
   text-decoration: none;
 }
-.book-meta a:hover {
-  color: #fff;
+@media (hover: hover) {
+  .book-meta a:hover {
+    color: #fff;
+  }
 }
 
 .book-text-column {
@@ -139,8 +145,10 @@
   color: inherit;
   text-decoration: none;
 }
-.book-text-column .book-title:hover .heading {
-  color: #fff;
+@media (hover: hover) {
+  .book-text-column .book-title:hover .heading {
+    color: #fff;
+  }
 }
 .book-text-column .book-explanation {
   max-width: 68ch;
@@ -178,9 +186,11 @@
   color: var(--ice);
   text-decoration-color: rgba(143, 208, 232, 0.45);
 }
-.book-text-column .book-personal p a:hover {
-  color: #fff;
-  text-decoration-color: var(--signal);
+@media (hover: hover) {
+  .book-text-column .book-personal p a:hover {
+    color: #fff;
+    text-decoration-color: var(--signal);
+  }
 }
 .book-text-column .book-links {
   display: flex;
@@ -191,7 +201,9 @@
 .book-text-column .book-links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-height: 44px;
   padding: 10px 18px;
   color: var(--ice);
   background: rgba(112, 158, 189, 0.08);
@@ -210,11 +222,19 @@
   font-size: 0.85rem;
   line-height: 1;
 }
-.book-text-column .book-links a:hover, .book-text-column .book-links a:focus-visible {
+.book-text-column .book-links a:focus-visible {
   transform: translateY(-2px);
   color: #fff;
   background: var(--signal);
   border-color: var(--signal);
+}
+@media (hover: hover) {
+  .book-text-column .book-links a:hover {
+    transform: translateY(-2px);
+    color: #fff;
+    background: var(--signal);
+    border-color: var(--signal);
+  }
 }
 
 .substack-section {
@@ -312,27 +332,45 @@
   text-decoration: none;
   transition: padding-left 0.3s ease, background-color 0.3s ease;
 }
-.writing-section .writing-link:hover, .writing-section .writing-link:focus-visible {
+.writing-section .writing-link:focus-visible {
   padding-left: 10px;
   background: rgba(112, 158, 189, 0.06);
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
 }
-.writing-section .writing-link:hover .writing-title, .writing-section .writing-link:focus-visible .writing-title {
+.writing-section .writing-link:focus-visible .writing-title {
   color: #fff;
 }
-.writing-section .writing-link:hover .writing-rank, .writing-section .writing-link:focus-visible .writing-rank {
+.writing-section .writing-link:focus-visible .writing-rank {
   color: var(--amber);
 }
-.writing-section .writing-link:hover .writing-thumb img, .writing-section .writing-link:focus-visible .writing-thumb img {
+.writing-section .writing-link:focus-visible .writing-thumb img {
   filter: saturate(1.02) brightness(1);
   transform: scale(1.045);
 }
-.writing-section .writing-link:hover .writing-arrow, .writing-section .writing-link:focus-visible .writing-arrow {
+.writing-section .writing-link:focus-visible .writing-arrow {
   color: var(--signal);
   transform: translate(2px, -2px);
 }
-.writing-section .writing-link:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
+@media (hover: hover) {
+  .writing-section .writing-link:hover {
+    padding-left: 10px;
+    background: rgba(112, 158, 189, 0.06);
+  }
+  .writing-section .writing-link:hover .writing-title {
+    color: #fff;
+  }
+  .writing-section .writing-link:hover .writing-rank {
+    color: var(--amber);
+  }
+  .writing-section .writing-link:hover .writing-thumb img {
+    filter: saturate(1.02) brightness(1);
+    transform: scale(1.045);
+  }
+  .writing-section .writing-link:hover .writing-arrow {
+    color: var(--signal);
+    transform: translate(2px, -2px);
+  }
 }
 .writing-section .writing-link:active .writing-title {
   color: var(--signal);
@@ -415,6 +453,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   margin-top: 26px;
   padding-bottom: 2px;
   color: var(--ice);
@@ -426,9 +465,15 @@
   text-decoration: none;
   transition: color 0.25s ease, border-color 0.25s ease;
 }
-.writing-section .writing-more:hover, .writing-section .writing-more:focus-visible {
+.writing-section .writing-more:focus-visible {
   color: #fff;
   border-color: var(--signal);
+}
+@media (hover: hover) {
+  .writing-section .writing-more:hover {
+    color: #fff;
+    border-color: var(--signal);
+  }
 }
 
 hr {
@@ -464,13 +509,18 @@ hr {
   .book-section,
   .substack-section,
   .writing-section {
-    padding: 24px 18px;
+    margin-right: 12px;
+    margin-left: 12px;
+    padding: 22px 16px;
+  }
+  .book-layout {
+    gap: 26px;
   }
   .writing-section .writing-link {
-    grid-template-columns: 88px minmax(0, 1fr) auto;
-    column-gap: 14px;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    column-gap: 10px;
     align-items: start;
-    padding: 18px 8px 18px 0;
+    padding: 16px 4px 16px 0;
   }
   .writing-section .writing-rank {
     display: none;
@@ -483,11 +533,11 @@ hr {
     grid-column: 2;
   }
   .writing-section .writing-title {
-    font-size: 0.96rem;
+    font-size: 0.92rem;
   }
   .writing-section .writing-blurb {
     margin-top: 6px;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     line-height: 1.5;
   }
   .writing-section .writing-meta {
@@ -499,6 +549,94 @@ hr {
     grid-column: 3;
     align-self: start;
     padding-top: 4px;
+  }
+}
+@media only screen and (max-width: 480px) {
+  .book-section,
+  .substack-section,
+  .writing-section {
+    padding: 20px 16px;
+  }
+  .book-text-column .heading {
+    font-size: clamp(1.65rem, 7.4vw, 2rem);
+    margin-bottom: 14px;
+  }
+  .book-text-column .book-explanation p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+  .book-text-column .book-personal {
+    padding: 14px 16px;
+    margin-bottom: 22px;
+  }
+  .book-text-column .book-personal p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .book-text-column .book-links {
+    gap: 8px;
+  }
+  .book-text-column .book-links a {
+    padding: 9px 14px;
+    font-size: 0.64rem;
+  }
+  .substack-section .substack-intro {
+    margin-bottom: 18px;
+  }
+  .substack-section .substack-intro .heading {
+    font-size: 1.5rem;
+  }
+  .substack-section .substack-frame {
+    padding: 12px;
+  }
+  .substack-section .substack {
+    height: 280px;
+  }
+  .writing-section {
+    margin-bottom: 64px;
+  }
+  .writing-section .writing-intro {
+    margin-bottom: 22px;
+  }
+  .writing-section .writing-intro .heading {
+    font-size: 1.5rem;
+  }
+  .writing-section .writing-intro .writing-note {
+    font-size: 0.92rem;
+  }
+  .writing-section .writing-title {
+    font-size: 0.9rem;
+  }
+  .writing-section .writing-blurb {
+    font-size: 0.8rem;
+  }
+  .writing-section .writing-meta {
+    font-size: 0.58rem;
+  }
+}
+@media only screen and (max-width: 340px) {
+  .book-section,
+  .substack-section,
+  .writing-section {
+    margin-right: 10px;
+    margin-left: 10px;
+    padding: 18px 16px;
+  }
+  .book-cover-column {
+    max-width: 220px;
+  }
+  .writing-section .writing-link {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+  .writing-section .writing-title {
+    font-size: 0.86rem;
+  }
+  .writing-section .writing-arrow {
+    font-size: 0.8rem;
+  }
+  .substack-section .substack {
+    height: 260px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

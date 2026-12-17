@@ -61,30 +61,32 @@
   position: relative;
   z-index: 1;
 }
-#site #content section:hover {
-  border-color: rgba(126, 191, 255, 0.55);
-  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.42);
-  transform: translateY(-2px);
-}
-#site #content section:hover::after {
-  -webkit-text-stroke-color: rgba(143, 208, 232, 0.5);
-}
-#site #content section:hover h1,
-#site #content section:hover h2,
-#site #content section:hover h4 {
-  color: var(--ice);
-}
-#site #content section:hover p {
-  color: var(--frost);
-}
-#site #content section:hover a {
-  color: #fff;
-  text-decoration-color: var(--signal);
-}
-#site #content section:hover img,
-#site #content section:hover video {
-  border-color: var(--line-strong);
-  filter: brightness(1.04);
+@media (hover: hover) {
+  #site #content section:hover {
+    border-color: rgba(126, 191, 255, 0.55);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.42);
+    transform: translateY(-2px);
+  }
+  #site #content section:hover::after {
+    -webkit-text-stroke-color: rgba(143, 208, 232, 0.5);
+  }
+  #site #content section:hover h1,
+  #site #content section:hover h2,
+  #site #content section:hover h4 {
+    color: var(--ice);
+  }
+  #site #content section:hover p {
+    color: var(--frost);
+  }
+  #site #content section:hover a {
+    color: #fff;
+    text-decoration-color: var(--signal);
+  }
+  #site #content section:hover img,
+  #site #content section:hover video {
+    border-color: var(--line-strong);
+    filter: brightness(1.04);
+  }
 }
 #site #content section:active {
   border-color: var(--signal);
@@ -179,9 +181,11 @@
   text-underline-offset: 3px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
-#site #content section a:hover {
-  color: rgb(255, 255, 255);
-  text-decoration-color: var(--signal);
+@media (hover: hover) {
+  #site #content section a:hover {
+    color: rgb(255, 255, 255);
+    text-decoration-color: var(--signal);
+  }
 }
 #site #content section img,
 #site #content section video {
@@ -239,6 +243,35 @@
   margin: 0 auto 8px;
   display: block;
 }
+#site #content section .table-scroll {
+  max-width: 100%;
+  margin: 12px 0 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#site #content section .table-scroll:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+#site #content section .table-scroll table {
+  margin: 0;
+}
+#site #content section .media-label {
+  margin: 0 0 8px;
+  color: rgb(168, 186, 203);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#site #content section .project-media-grid > [class*=col-] {
+  margin-bottom: 18px;
+}
+#site #content section .project-media-grid > [class*=col-]:last-child {
+  margin-bottom: 0;
+}
 #site #content section table {
   width: 100%;
   margin: 12px 0 4px;
@@ -275,16 +308,56 @@
 }
 @media only screen and (max-width: 768px) {
   #site #content section {
-    margin: 0 10px 24px;
-    padding: 22px 18px;
+    margin: 0 10px 20px;
+    padding: 20px 16px;
   }
   #site #content section h1,
   #site #content section h2 {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
+  }
+  #site #content section h4 {
+    margin: 20px 0 10px;
+    font-size: 12.5px;
   }
   #site #content section p {
-    font-size: 16px;
-    line-height: 1.7;
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+}
+@media only screen and (max-width: 576px) {
+  #site #content section .project-media-grid > [class*=col-] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  #site #content section .table-scroll table {
+    min-width: 440px;
+  }
+}
+@media only screen and (max-width: 480px) {
+  #site #content section {
+    padding: 18px 16px;
+  }
+  #site #content section::after {
+    display: none;
+  }
+  #site #content section h1,
+  #site #content section h2 {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    font-size: 1.12rem;
+  }
+}
+@media only screen and (max-width: 340px) {
+  #site #content section {
+    margin-bottom: 18px;
+    padding: 16px 16px;
+  }
+  #site #content section h1,
+  #site #content section h2 {
+    font-size: 1.08rem;
+  }
+  #site #content section p {
+    font-size: 15px;
   }
 }
 #site #content section.js-project-hidden {

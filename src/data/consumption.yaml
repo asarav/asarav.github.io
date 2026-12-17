@@ -1,3 +1,25 @@
+- title: "The Man from U.N.C.L.E."
+  type: movie
+  completionDate: Dec 16, 2026
+  sourceDateAndInfo: Aug 14, 2015
+  source: https://www.imdb.com/title/tt1638355/
+  image: https://m.media-amazon.com/images/M/MV5BMDFjN2NlOGItYjZiZi00OThhLTlhYWUtYjgyNWFjMWJlNGU4XkEyXkFqcGc@._V1_QL75_UX190_CR0,0,190,281_.jpg
+  explanation: >
+    A spy movie set in the early 1960s about a CIA agent and a KGB agent who must work together to stop a criminal organization from getting nuclear weapons.
+    It is based on the 1964 TV series of the same name, directed by Guy Ritchie, and stars Henry Cavill, Armie Hammer and Alicia Vikander.
+    I thought it was an interesting idea, and it played like a Cold War buddy cop movie.
+    The execution could have been better, and it could have felt tighter.
+- title: "Tongari Boushi no Atelier"
+  type: anime
+  completionDate: Dec 15, 2026
+  sourceDateAndInfo: Apr 6, 2026
+  source: https://myanimelist.net/anime/51553/Tongari_Boushi_no_Atelier
+  image: https://cdn.myanimelist.net/images/anime/1726/155542.jpg
+  explanation: >
+    A fantasy series about Coco, a young girl who dreams of becoming a witch and learns from the witch Qifrey that anyone can use magic by drawing it, which is a secret the witches keep from other people.
+    It has 13 episodes and was made by BUG FILMS, based on the manga by Kamome Shirahama.
+    It has great music, animation, and world building.
+    I wish it didn't end on a cliffhanger.
 - title: "Ace Combat 6: Fires of Liberation"
   type: game
   completionDate: Dec 13, 2026
@@ -2640,7 +2662,7 @@
   completionDate: Jan 4, 2025
   sourceDateAndInfo: May 19, 2015
   source: https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt
-  image: https://upload.wikimedia.org/wikipedia/en/0/0c/Witcher_3_cover_art.jpg
+  image: https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg
   explanation: >
     A very well executed game with a lot of content and a good story with a larger scale than the previous games in the series.
     The graphics are similar to the second game, but it is now an open world game which requires more resources to play.
@@ -5356,7 +5378,7 @@
   completionDate: Nov 4, 2023
   sourceDateAndInfo: Nov 4, 2023
   source: https://youtu.be/3NI8nKyzC50
-  image: https://i.ytimg.com/vi/3NI8nKyzC50/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCXGCz_m1zx5X08gIETG3dydnFRzg
+  image: /assets/images/media/consumption-video-fallback.svg
   explanation: > 
     Red Bull didn't leave the livestream up since someone showed a flag of Palestine.
     With all that said, this is a different vibe from the BC One.
@@ -13005,7 +13027,7 @@
   completionDate: Dec 8, 2020
   sourceDateAndInfo: Jun 27, 2014
   source: https://www.youtube.com/watch?v=TtIyBIFDD-I&list=PLrUjO89ixXHnuQPNweMi6KV86qcDB_jm5&index=4
-  image: https://i.ytimg.com/vi/TtIyBIFDD-I/hqdefault.jpg?sqp=-oaymwEYCKgBEF5IVfKriqkDCwgBFQAAiEIYAXAB&rs=AOn4CLBfM7o7QOnaZcmhOv50hnsKZ7M5hA
+  image: /assets/images/media/consumption-video-fallback.svg
   explanation: > 
     A series by NHK that I found to be a lot more rigorous than programming that can be found in American television or British television.
     The only series that I can consider to be even remotely comparable is Brian Greene's The Elegant Universe.
@@ -14344,7 +14366,7 @@
   completionDate: Jul 20, 2020
   sourceDateAndInfo: Aug 26, 2017
   source: https://www.youtube.com/watch?v=agK-qvtb6Mc&list=PLXVuKomahjzdNOrden8thb8HWbvJZK71w&index=2&t=0s
-  image: https://i.ytimg.com/vi/agK-qvtb6Mc/hqdefault.jpg?sqp=-oaymwEXCNACELwBSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCphuL-X1DCx-OHaYyqjPPTp6TT8A
+  image: /assets/images/media/consumption-video-fallback.svg
   explanation: >
     An overview of Art History. Covers most of the topics covered in a standard art history class and does so in a concise manner.
     Topics range from the stone age to cubism, and the development of styles in the context of world events are mostly well explained.
@@ -16555,7 +16577,7 @@
   completionDate: Aug 3, 2019
   sourceDateAndInfo: Oct 2, 2006
   source: https://youtu.be/BVZoQwu0pKM
-  image: https://i.ytimg.com/vi/BVZoQwu0pKM/hqdefault.jpg?sqp=-oaymwEjCNACELwBSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&rs=AOn4CLA-mT8qHSeVZZ7xv9Tl9N4skRgN5A
+  image: /assets/images/media/consumption-video-fallback.svg
   explanation: >
       Is having the heroine die from sickness a common opera trope?
       Anyways, the story begins like a bad joke where a poet, a painter, a singer, and a musician all walk into a bar.
@@ -16608,7 +16630,7 @@
   completionDate: Aug 1, 2019
   sourceDateAndInfo: Jan 27, 2003
   source: https://youtu.be/t9ivsaGTAEg
-  image: https://i.ytimg.com/vi/t9ivsaGTAEg/hqdefault.jpg?sqp=-oaymwEjCNACELwBSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&rs=AOn4CLAawMN4lkh6AKWMo4xy_dtlI2x_hA
+  image: /assets/images/media/consumption-video-fallback.svg
   explanation: >
       I'm sick and tired of Mozart.
       I hear his stuff everywhere and I have trouble enjoying it anymore.
@@ -16648,7 +16670,7 @@
   completionDate: Jul 30, 2019
   sourceDateAndInfo: Aug 11, 2015
   source: https://youtu.be/Ut6YzGn1vCQ
-  image: https://i.ytimg.com/vi/Ut6YzGn1vCQ/hqdefault.jpg?sqp=-oaymwEjCNACELwBSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&rs=AOn4CLBOSx4n1G9IrlOkd9Nk6GjzoRvp3w
+  image: /assets/images/media/consumption-video-fallback.svg
   explanation: >
       My second opera. This time, instead of a film, I watched the full production with subtitles.
       I was originally watching the Royal Opera's version, but for some reason, they dropped the subtitles, so I finished with the Taomina Festival version.
@@ -18262,7 +18284,7 @@
   completionDate: Jan 19, 2019
   sourceDateAndInfo: Jan 6, 2019
   source: https://youtu.be/qQB48VKBB3w
-  image: https://i.ytimg.com/vi/qQB48VKBB3w/hqdefault.jpg?sqp=-oaymwEjCNACELwBSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&rs=AOn4CLDzrzbAHoEdmNnirckYsoFmEz_ixg
+  image: /assets/images/media/consumption-video-fallback.svg
   explanation: >
       This is the first time I've viewed any of Osamu Hayashi's work. Japan has a constant focus on work, and the debt one owes society.
       However, in many cases, this can remove meaning from one's existence within society.

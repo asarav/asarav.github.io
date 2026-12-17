@@ -38,10 +38,12 @@
   height: 20px;
   stroke-width: 1.8;
 }
-.not-found-hero #down:hover {
-  background: rgb(180, 45, 45);
-  border-color: rgb(180, 45, 45);
-  transform: translateY(2px);
+@media (hover: hover) {
+  .not-found-hero #down:hover {
+    background: rgb(180, 45, 45);
+    border-color: rgb(180, 45, 45);
+    transform: translateY(2px);
+  }
 }
 
 .not-found-links {
@@ -71,9 +73,15 @@
   border-bottom: 1px solid transparent;
   transition: color 0.25s ease, border-color 0.25s ease;
 }
-.not-found-links a:hover, .not-found-links a:focus-visible {
+.not-found-links a:focus-visible {
   color: #fff;
   border-bottom-color: var(--signal);
+}
+@media (hover: hover) {
+  .not-found-links a:hover {
+    color: #fff;
+    border-bottom-color: var(--signal);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

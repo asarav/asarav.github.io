@@ -65,34 +65,36 @@
                 position: relative;
                 z-index: 1;
             }
-            &:hover {
-                border-color: rgba(126, 191, 255, 0.55);
-                box-shadow: 0 20px 46px rgba(0, 0, 0, 0.42);
-                transform: translateY(-2px);
+            @media (hover: hover) {
+                &:hover {
+                    border-color: rgba(126, 191, 255, 0.55);
+                    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.42);
+                    transform: translateY(-2px);
 
-                &::after {
-                    -webkit-text-stroke-color: rgba(143, 208, 232, 0.5);
-                }
+                    &::after {
+                        -webkit-text-stroke-color: rgba(143, 208, 232, 0.5);
+                    }
 
-                h1,
-                h2,
-                h4 {
-                    color: var(--ice);
-                }
+                    h1,
+                    h2,
+                    h4 {
+                        color: var(--ice);
+                    }
 
-                p {
-                    color: var(--frost);
-                }
+                    p {
+                        color: var(--frost);
+                    }
 
-                a {
-                    color: #fff;
-                    text-decoration-color: var(--signal);
-                }
+                    a {
+                        color: #fff;
+                        text-decoration-color: var(--signal);
+                    }
 
-                img,
-                video {
-                    border-color: var(--line-strong);
-                    filter: brightness(1.04);
+                    img,
+                    video {
+                        border-color: var(--line-strong);
+                        filter: brightness(1.04);
+                    }
                 }
             }
 
@@ -201,9 +203,11 @@
                 text-underline-offset: 3px;
                 transition: color 0.2s ease, text-decoration-color 0.2s ease;
 
-                &:hover {
-                    color: rgb(255, 255, 255);
-                    text-decoration-color: var(--signal);
+                @media (hover: hover) {
+                    &:hover {
+                        color: rgb(255, 255, 255);
+                        text-decoration-color: var(--signal);
+                    }
                 }
             }
 
@@ -275,6 +279,41 @@
                 display: block;
             }
 
+            .table-scroll {
+                max-width: 100%;
+                margin: 12px 0 4px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+
+                &:focus-visible {
+                    outline: 2px solid var(--ice);
+                    outline-offset: 2px;
+                }
+
+                table {
+                    margin: 0;
+                }
+            }
+
+            .media-label {
+                margin: 0 0 8px;
+                color: $muted;
+                font-family: var(--font-mono);
+                font-size: 0.68rem;
+                font-weight: 400;
+                line-height: 1.4;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+
+            .project-media-grid > [class*="col-"] {
+                margin-bottom: 18px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
             table {
                 width: 100%;
                 margin: 12px 0 4px;
@@ -315,16 +354,62 @@
             }
 
             @media only screen and (max-width: 768px) {
-                margin: 0 10px 24px;
-                padding: 22px 18px;
+                margin: 0 10px 20px;
+                padding: 20px 16px;
 
                 h1,
                 h2 {
-                    font-size: 1.3rem;
+                    font-size: 1.2rem;
                 }
+
+                h4 {
+                    margin: 20px 0 10px;
+                    font-size: 12.5px;
+                }
+
                 p {
-                    font-size: 16px;
-                    line-height: 1.7;
+                    font-size: 15.5px;
+                    line-height: 1.65;
+                }
+            }
+
+            @media only screen and (max-width: 576px) {
+                .project-media-grid > [class*="col-"] {
+                    flex: 0 0 100%;
+                    max-width: 100%;
+                }
+
+                .table-scroll table {
+                    min-width: 440px;
+                }
+            }
+
+            @media only screen and (max-width: 480px) {
+                padding: 18px 16px;
+
+                &::after {
+                    display: none;
+                }
+
+                h1,
+                h2 {
+                    margin-bottom: 14px;
+                    padding-bottom: 12px;
+                    font-size: 1.12rem;
+                }
+            }
+
+            @media only screen and (max-width: 340px) {
+                margin-bottom: 18px;
+                padding: 16px 16px;
+
+                h1,
+                h2 {
+                    font-size: 1.08rem;
+                }
+
+                p {
+                    font-size: 15px;
                 }
             }
         }

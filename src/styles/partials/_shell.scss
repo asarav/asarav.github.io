@@ -64,13 +64,15 @@
   --font-mono: 'IBM Plex Mono', monospace;
   --font-floor: 'Orbitron', sans-serif;
   --content-max: 1360px;
-  --gutter: clamp(20px, 4vw, 56px);
+  --gutter: clamp(16px, 4vw, 56px);
   --nav-height: 60px;
   // Opaque colour Safari 26 samples for the status-bar area above the nav.
   --nav-tint: #234058;
   // Safe-area insets exist only when the viewport opts into cover mode.
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
   --nav-total: calc(var(--nav-height) + var(--safe-top));
   color-scheme: dark;
 
@@ -111,6 +113,9 @@ body#site {
   isolation: isolate;
   margin: 0;
   min-height: 100vh;
+  // Keep every in-flow layer clear of the notch when the phone is sideways.
+  padding-right: var(--safe-right);
+  padding-left: var(--safe-left);
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.65;
@@ -238,6 +243,12 @@ body#site::after {
   }
 }
 
+@media only screen and (max-width: 480px) {
+  body#site {
+    font-size: 16px;
+  }
+}
+
 .scroll-progress {
   position: fixed;
   top: var(--safe-top);
@@ -321,8 +332,10 @@ img {
   transition: filter var(--dur-base) ease, transform var(--dur-base) ease, opacity var(--dur-base) ease;
 }
 
-img:hover {
-  filter: saturate(0.96) contrast(1.08) brightness(1);
+@media (hover: hover) {
+  img:hover {
+    filter: saturate(0.96) contrast(1.08) brightness(1);
+  }
 }
 
 .icon-sprite {
@@ -356,8 +369,10 @@ img:hover {
   filter: saturate(0.9) contrast(1.05) brightness(0.96);
 }
 
-.tile:hover {
-  filter: saturate(0.98) contrast(1.08) brightness(1.02);
+@media (hover: hover) {
+  .tile:hover {
+    filter: saturate(0.98) contrast(1.08) brightness(1.02);
+  }
 }
 
 #navbar,

@@ -42,24 +42,26 @@
             background: linear-gradient(90deg, rgba(209, 73, 73, 0.05), transparent 34%);
         }
 
-        &:hover {
-            border-color: var(--line-strong);
-            border-left-color: var(--ice);
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
-            background-color: rgba(143, 208, 232, 0.05);
+        @media (hover: hover) {
+            &:hover {
+                border-color: var(--line-strong);
+                border-left-color: var(--ice);
+                box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+                background-color: rgba(143, 208, 232, 0.05);
 
-            .title {
-                color: var(--ice);
-            }
+                .title {
+                    color: var(--ice);
+                }
 
-            .track-number {
-                color: var(--ice);
-                border-color: rgba(143, 208, 232, 0.55);
-                background: rgba(143, 208, 232, 0.1);
-            }
+                .track-number {
+                    color: var(--ice);
+                    border-color: rgba(143, 208, 232, 0.55);
+                    background: rgba(143, 208, 232, 0.1);
+                }
 
-            .song-explanation {
-                color: var(--frost);
+                .song-explanation {
+                    color: var(--frost);
+                }
             }
         }
 
@@ -140,9 +142,11 @@
                 color: var(--ice);
                 text-decoration-color: rgba(143, 208, 232, 0.45);
 
-                &:hover {
-                    color: #fff;
-                    text-decoration-color: var(--signal);
+                @media (hover: hover) {
+                    &:hover {
+                        color: #fff;
+                        text-decoration-color: var(--signal);
+                    }
                 }
             }
         }
@@ -167,7 +171,7 @@
 
         .player-controls {
             display: none;
-            grid-template-columns: 44px minmax(0, 1fr) 58px 40px;
+            grid-template-columns: 44px minmax(0, 1fr) 58px 44px;
             gap: 14px;
             align-items: center;
             padding: 12px 14px;
@@ -185,8 +189,8 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             padding: 0;
             color: var(--frost);
             background: rgba(237, 244, 247, 0.04);
@@ -194,11 +198,18 @@
             cursor: pointer;
             transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 
-            &:hover,
             &:focus-visible {
                 color: #fff;
                 background: var(--signal);
                 border-color: var(--signal);
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    color: #fff;
+                    background: var(--signal);
+                    border-color: var(--signal);
+                }
             }
         }
 
@@ -264,8 +275,10 @@
             border-radius: 0;
         }
 
-        .player-seek:hover::-webkit-slider-thumb {
-            transform: scale(1.25);
+        @media (hover: hover) {
+            .player-seek:hover::-webkit-slider-thumb {
+                transform: scale(1.25);
+            }
         }
 
         .player-times {
@@ -328,21 +341,86 @@
         }
 
         @media only screen and (max-width: 768px) {
+            padding: 18px 16px;
+            margin-bottom: 16px;
+
+            .title {
+                gap: 8px;
+                font-size: 1.08rem;
+            }
+
+            .song-explanation {
+                font-size: 0.92rem;
+                line-height: 1.65;
+            }
+
             .player-controls {
-                grid-template-columns: 40px minmax(0, 1fr) 36px;
-                gap: 10px;
+                grid-template-columns: 44px minmax(0, 1fr) 44px;
+                gap: 10px 12px;
                 padding: 10px 12px;
+            }
+
+            .player-toggle {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .player-mute {
+                grid-column: 3;
+                grid-row: 1;
+                justify-self: end;
+            }
+
+            .player-progress {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                order: initial;
             }
 
             .player-bars {
                 display: none;
             }
 
-            .player-progress {
-                grid-column: 1 / -1;
-                order: 2;
+            .player-seek {
+                height: 24px;
+                margin: 0;
+                background: transparent;
+            }
+
+            .player-seek::-webkit-slider-runnable-track {
+                height: 4px;
+                background: rgba(237, 244, 247, 0.16);
+            }
+
+            .player-seek::-webkit-slider-thumb {
+                width: 18px;
+                height: 18px;
+                margin-top: -7px;
+            }
+
+            .player-seek::-moz-range-track {
+                height: 4px;
+                background: rgba(237, 244, 247, 0.16);
+            }
+
+            .player-seek::-moz-range-thumb {
+                width: 18px;
+                height: 18px;
             }
         }
+
+        @media only screen and (max-width: 340px) {
+            padding: 16px 14px;
+
+            .title {
+                font-size: 1rem;
+            }
+        }
+    }
+
+    @media only screen and (max-width: 768px) {
+        padding-top: 18px;
+        padding-bottom: 64px;
     }
 
     .song.full-res {

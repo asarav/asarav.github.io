@@ -49,24 +49,26 @@
       transition: inset 0.45s ease, border-color 0.45s ease, opacity 0.4s ease;
     }
 
-    &:hover {
-      border-color: var(--line-strong);
-      box-shadow: var(--elev-2);
-      background-color: rgba(143, 208, 232, 0.04);
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--line-strong);
+        box-shadow: var(--elev-2);
+        background-color: rgba(143, 208, 232, 0.04);
 
-      &::before {
-        transform: scale(1.04);
-      }
+        &::before {
+          transform: scale(1.04);
+        }
 
-      &::after {
-        inset: 8px;
-        border-color: rgba(237, 244, 247, 0.34);
-        opacity: 0.82;
-      }
+        &::after {
+          inset: 8px;
+          border-color: rgba(237, 244, 247, 0.34);
+          opacity: 0.82;
+        }
 
-      .tile-enter {
-        color: var(--signal);
-        transform: translateX(6px);
+        .tile-enter {
+          color: var(--signal);
+          transform: translateX(6px);
+        }
       }
     }
 
@@ -116,8 +118,10 @@
       transition: color 0.3s ease;
     }
 
-    .tile:hover .tile-index {
-      color: var(--signal);
+    @media (hover: hover) {
+      .tile:hover .tile-index {
+        color: var(--signal);
+      }
     }
 
     .tile-content {
@@ -284,15 +288,15 @@
   @media only screen and (max-width: 700px) {
     .tile {
       grid-column: 1 / -1 !important;
-      min-height: 330px;
+      min-height: 280px;
 
       &.tile--projects, &.tile--music, &.tile--games, &.tile--books, &.tile--consumption, &.tile--about, &.tile--contact {
         grid-column: 1 / -1;
-        min-height: 330px;
+        min-height: 280px;
       }
 
       &.tile--contact {
-        min-height: 290px;
+        min-height: 250px;
 
         .tile-content {
           flex-direction: column;
@@ -308,18 +312,60 @@
         }
       }
 
+      .tile-index {
+        top: 20px;
+        left: 20px;
+      }
+
+      .tile-content {
+        padding: 20px;
+        padding-top: 56px;
+      }
+
       .tile-title {
         max-width: 12ch;
-        font-size: clamp(1.8rem, 8vw, 2.6rem);
+        font-size: clamp(1.65rem, 8vw, 2.35rem);
       }
 
       .tile-explanation {
         align-items: flex-end;
+        gap: 12px;
       }
 
       .tile-explanation p {
-        max-width: 34ch;
-        font-size: 0.94rem;
+        max-width: 38ch;
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+    }
+  }
+
+  @media only screen and (max-width: 340px) {
+    .tile {
+      &.tile--projects, &.tile--music, &.tile--games, &.tile--books, &.tile--consumption, &.tile--about, &.tile--contact {
+        min-height: 260px;
+      }
+
+      &.tile--contact {
+        min-height: 240px;
+      }
+
+      .tile-index {
+        top: 18px;
+        left: 18px;
+      }
+
+      .tile-content {
+        padding: 16px;
+        padding-top: 50px;
+      }
+
+      .tile-title {
+        font-size: 1.55rem;
+      }
+
+      .tile-explanation p {
+        font-size: 0.86rem;
       }
     }
   }
@@ -329,7 +375,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: clamp(40px, 6vw, 72px) max(var(--gutter), env(safe-area-inset-right, 0px)) calc(clamp(40px, 6vw, 72px) + var(--safe-bottom)) max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding: clamp(40px, 6vw, 72px) var(--gutter) calc(clamp(40px, 6vw, 72px) + var(--safe-bottom));
   color: var(--frost);
   background: radial-gradient(ellipse at 50% 0%, rgba(71, 111, 142, 0.18), transparent 58%), linear-gradient(180deg, #0a121a 0%, #070b10 100%);
   border-top: 1px solid var(--line);
@@ -409,9 +455,11 @@
     transition: opacity 0.45s ease;
   }
 
-  &:hover {
-    border-top-color: var(--line-strong);
-    filter: brightness(1.04);
+  @media (hover: hover) {
+    &:hover {
+      border-top-color: var(--line-strong);
+      filter: brightness(1.04);
+    }
   }
 
   .footer-inner {
@@ -476,9 +524,11 @@
       border-bottom: 1px solid transparent;
       transition: color 0.3s ease, border-color 0.3s ease;
 
-      &:hover {
-        color: var(--frost);
-        border-bottom-color: var(--line-strong);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--frost);
+          border-bottom-color: var(--line-strong);
+        }
       }
 
       &:active {
@@ -495,19 +545,21 @@
         transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s var(--ease-out);
       }
 
-      &:hover .footer-link-icon {
-        color: var(--ice);
-        opacity: 1;
-        transform: translateX(3px);
+      @media (hover: hover) {
+        &:hover .footer-link-icon {
+          color: var(--ice);
+          opacity: 1;
+          transform: translateX(3px);
+        }
+
+        &[target="_blank"]:hover .footer-link-icon {
+          transform: translate(2px, -2px);
+        }
       }
 
       &:active .footer-link-icon {
         color: var(--signal);
         opacity: 1;
-      }
-
-      &[target="_blank"]:hover .footer-link-icon {
-        transform: translate(2px, -2px);
       }
     }
   }
@@ -557,8 +609,10 @@
       text-decoration: none;
       transition: color 0.3s ease;
 
-      &:hover {
-        color: var(--frost);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--frost);
+        }
       }
 
       &:active {
@@ -574,10 +628,12 @@
         transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s var(--ease-out);
       }
 
-      &:hover .footer-link-icon {
-        color: var(--ice);
-        opacity: 1;
-        transform: translateY(-2px);
+      @media (hover: hover) {
+        &:hover .footer-link-icon {
+          color: var(--ice);
+          opacity: 1;
+          transform: translateY(-2px);
+        }
       }
 
       &:active .footer-link-icon {

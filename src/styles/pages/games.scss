@@ -51,32 +51,34 @@
             z-index: 1;
         }
 
-        &:hover {
-            border-color: var(--line-strong);
-            border-left-color: var(--signal);
-            box-shadow: var(--elev-2, 0 22px 52px rgba(0, 0, 0, 0.34));
-            background-color: rgba(209, 73, 73, 0.05);
-
-            .game-header {
-                color: var(--ice);
-            }
-
-            .play-now {
-                transform: translateY(-2px);
-                box-shadow: 0 10px 24px rgba(209, 73, 73, 0.3);
-            }
-
-            .screenshots img {
+        @media (hover: hover) {
+            &:hover {
                 border-color: var(--line-strong);
-                filter: brightness(1.05);
-            }
+                border-left-color: var(--signal);
+                box-shadow: var(--elev-2, 0 22px 52px rgba(0, 0, 0, 0.34));
+                background-color: rgba(209, 73, 73, 0.05);
 
-            .explanation {
-                border-left-color: var(--ice);
-            }
+                .game-header {
+                    color: var(--ice);
+                }
 
-            .explanation p {
-                color: var(--frost);
+                .play-now {
+                    transform: translateY(-2px);
+                    box-shadow: 0 10px 24px rgba(209, 73, 73, 0.3);
+                }
+
+                .screenshots img {
+                    border-color: var(--line-strong);
+                    filter: brightness(1.05);
+                }
+
+                .explanation {
+                    border-left-color: var(--ice);
+                }
+
+                .explanation p {
+                    color: var(--frost);
+                }
             }
         }
 
@@ -144,13 +146,22 @@
                 line-height: 1;
             }
 
-            &:hover,
             &:focus-visible {
                 transform: translateY(-2px);
                 color: #fff;
                 background: rgb(180, 45, 45);
                 border-color: rgb(180, 45, 45);
                 box-shadow: 0 10px 24px rgba(209, 73, 73, 0.3);
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    transform: translateY(-2px);
+                    color: #fff;
+                    background: rgb(180, 45, 45);
+                    border-color: rgb(180, 45, 45);
+                    box-shadow: 0 10px 24px rgba(209, 73, 73, 0.3);
+                }
             }
         }
 
@@ -167,10 +178,12 @@
                 box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
                 transition: transform 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
 
-                &:hover {
-                    transform: translateY(-3px);
-                    filter: brightness(1.06);
-                    border-color: var(--ice);
+                @media (hover: hover) {
+                    &:hover {
+                        transform: translateY(-3px);
+                        filter: brightness(1.06);
+                        border-color: var(--ice);
+                    }
                 }
             }
         }
@@ -203,32 +216,55 @@
                     color: var(--ice);
                     text-decoration-color: rgba(143, 208, 232, 0.45);
 
-                    &:hover {
-                        color: #fff;
-                        text-decoration-color: var(--signal);
+                    @media (hover: hover) {
+                        &:hover {
+                            color: #fff;
+                            text-decoration-color: var(--signal);
+                        }
                     }
                 }
             }
         }
 
         @media only screen and (max-width: 768px) {
-            padding: 22px 18px 24px;
+            padding: 18px 14px 20px;
+            margin-bottom: 20px;
+
+            .game-header-row {
+                gap: 12px;
+                margin-bottom: 16px;
+                padding-bottom: 14px;
+            }
 
             .game-header {
-                font-size: 1.35rem;
+                font-size: 1.25rem;
             }
 
             .play-now {
+                min-height: 44px;
                 padding: 9px 14px;
                 font-size: 0.62rem;
             }
 
             .explanation {
-                padding: 16px 18px;
+                padding: 14px;
             }
 
             .explanation p {
-                font-size: 0.95rem;
+                font-size: 0.92rem;
+                line-height: 1.65;
+            }
+        }
+
+        @media only screen and (max-width: 340px) {
+            padding: 16px 12px 18px;
+
+            .game-header {
+                font-size: 1.15rem;
+            }
+
+            .explanation {
+                padding: 12px;
             }
         }
     }

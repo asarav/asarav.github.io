@@ -63,9 +63,11 @@ $types: (
                 transition: -webkit-text-stroke-color 0.3s ease, text-shadow 0.3s ease;
             }
 
-            &:not(.home-hero):not(.log-hero):hover .consumption-preamble h1 {
-                color: transparent;
-                -webkit-text-stroke-color: var(--ice);
+            @media (hover: hover) {
+                &:not(.home-hero):not(.log-hero):hover .consumption-preamble h1 {
+                    color: transparent;
+                    -webkit-text-stroke-color: var(--ice);
+                }
             }
 
             &:not(.home-hero):not(.log-hero):active .consumption-preamble h1 {
@@ -93,8 +95,10 @@ $types: (
                         text-decoration: underline;
                         text-underline-offset: 3px;
 
-                        &:hover {
-                            color: $link;
+                        @media (hover: hover) {
+                            &:hover {
+                                color: $link;
+                            }
                         }
                     }
                 }
@@ -205,12 +209,34 @@ $types: (
         }
 
         @media only screen and (max-width: 768px) {
+            // Phones show and hide the rail with display instead of animating
+            // max-height and transform. A solid fill is safer around the native
+            // iOS select than a backdrop blur.
             .consumption-chronology {
                 top: calc(var(--nav-total) + 2px);
+                display: none;
+                max-height: none;
+                padding: 0;
+                transform: none;
+                opacity: 1;
+                visibility: hidden;
+                pointer-events: none;
+                background: rgb(30, 30, 31);
+                box-shadow: 0 12px 18px -18px rgba(0, 0, 0, 0.9);
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+                transition: none;
 
                 &[data-visible="true"] {
-                    max-height: 64px;
-                    padding: 10px 14px 12px;
+                    display: flex;
+                    max-height: none;
+                    padding: 8px 14px 10px;
+                    border-bottom-width: 1px;
+                    transform: none;
+                    opacity: 1;
+                    visibility: visible;
+                    pointer-events: auto;
+                    transition: none;
                 }
             }
 
@@ -218,7 +244,7 @@ $types: (
             .consumption-chronology__main {
                 align-items: center;
                 flex-wrap: nowrap;
-                gap: 8px;
+                gap: 6px;
             }
 
             .consumption-chronology__date {
@@ -239,8 +265,8 @@ $types: (
             .consumption-chronology__year {
                 flex: 0 0 auto;
                 margin-left: 0;
-                padding: 2px 24px 2px 8px;
-                min-height: 34px;
+                min-height: 44px;
+                padding: 0 24px 0 8px;
                 // 16px stops iOS Safari from zooming the page on focus.
                 font-size: 16px;
                 background-position: right 8px center;
@@ -256,6 +282,33 @@ $types: (
             @media only screen and (max-width: 480px) {
                 .consumption-chronology__type {
                     display: none;
+                }
+            }
+
+            @media only screen and (max-width: 340px) {
+                .consumption-chronology {
+                    &[data-visible="true"] {
+                        padding: 8px 10px 10px;
+                    }
+                }
+
+                .consumption-chronology__main {
+                    gap: 5px;
+                }
+
+                .consumption-chronology__date {
+                    font-size: 9px;
+                    letter-spacing: 0.06em;
+                }
+
+                .consumption-chronology__year {
+                    padding: 0 22px 0 6px;
+                    background-position: right 6px center;
+                }
+
+                .consumption-chronology__progress {
+                    right: 10px;
+                    left: 10px;
                 }
             }
         }
@@ -310,10 +363,11 @@ $types: (
                     background: linear-gradient(90deg, var(--type-color, #{$link}), transparent 78%);
                 }
 
-                &:hover {
-                    border-color: rgba(126, 191, 255, 0.55);
-                    box-shadow: var(--elev-2, 0 18px 40px rgba(0, 0, 0, 0.42));
-                    background-color: rgba(126, 191, 255, 0.04);
+                @media (hover: hover) {
+                    &:hover {
+                        border-color: rgba(126, 191, 255, 0.55);
+                        box-shadow: var(--elev-2, 0 18px 40px rgba(0, 0, 0, 0.42));
+                        background-color: rgba(126, 191, 255, 0.04);
 
                     .date {
                         color: #fff;
@@ -335,10 +389,11 @@ $types: (
                         opacity: 1;
                     }
 
-                    .image img {
-                        transform: translateY(-2px) scale(1.01);
-                        filter: brightness(1.06);
-                        border-color: var(--line-strong);
+                        .image img {
+                            transform: translateY(-2px) scale(1.01);
+                            filter: brightness(1.06);
+                            border-color: var(--line-strong);
+                        }
                     }
                 }
 
@@ -395,8 +450,10 @@ $types: (
                             text-decoration: none;
                             transition: color 0.2s ease;
 
-                            &:hover {
-                                color: $link;
+                            @media (hover: hover) {
+                                &:hover {
+                                    color: $link;
+                                }
                             }
                         }
 
@@ -454,9 +511,11 @@ $types: (
                         transition: transform 0.28s ease, filter 0.28s ease, border-color 0.28s ease;
                     }
 
-                    &:hover img {
-                        transform: translateY(-2px);
-                        filter: brightness(1.05);
+                    @media (hover: hover) {
+                        &:hover img {
+                            transform: translateY(-2px);
+                            filter: brightness(1.05);
+                        }
                     }
                 }
 
@@ -490,29 +549,41 @@ $types: (
             // `.content` is display: contents so its children take part in
             // the card's ordering instead of forming a nested column.
             @media only screen and (max-width: 768px) {
-                padding: 20px 10px 4px;
+                padding: 16px 16px 6px;
+
+                .row.item.title {
+                    margin-bottom: 14px;
+                    padding: 0 2px 10px;
+
+                    span {
+                        font-size: 10px;
+                        letter-spacing: 0.14em;
+                    }
+                }
 
                 .item.info {
                     display: flex;
                     flex-direction: column;
-                    padding: 18px 16px;
+                    margin-bottom: 16px;
+                    padding: 16px 16px 18px;
 
                     .date {
                         order: 1;
-                        margin: 0 0 10px;
+                        align-items: flex-start;
+                        margin: 0 0 8px;
                         color: var(--type-color, #{$link});
                         font-family: var(--font-mono);
-                        font-size: 16px;
-                        font-weight: 400;
-                        text-align: center;
+                        font-size: 13px;
+                        font-weight: 500;
+                        letter-spacing: 0.06em;
+                        line-height: 1.3;
+                        text-align: left;
 
-                        // The stacked card used to draw its own rule under
-                        // the date; the single marker keeps that line.
                         &::after {
                             content: "";
                             display: block;
                             height: 1px;
-                            margin: 10px 0 0;
+                            margin: 8px 0 0;
                             background: linear-gradient(90deg, var(--type-color, #{$link}), rgba(112, 158, 189, 0.2) 60%, transparent);
                             opacity: 0.65;
                         }
@@ -523,29 +594,31 @@ $types: (
 
                         .header {
                             order: 2;
-                            text-align: center;
+                            text-align: left;
 
                             a {
                                 color: var(--type-color, #{$link});
                                 font-family: var(--font-display);
-                                font-size: 21px;
+                                font-size: 19px;
                                 font-weight: 700;
-                                line-height: 1.35;
+                                line-height: 1.3;
                                 text-decoration: none;
 
-                                &:hover {
-                                    color: $link;
+                                @media (hover: hover) {
+                                    &:hover {
+                                        color: $link;
+                                    }
                                 }
                             }
                         }
 
                         sub {
                             display: block;
-                            margin-top: 6px;
+                            margin-top: 4px;
                             color: $muted;
                             font-size: 12px;
                             line-height: 1.4;
-                            text-align: center;
+                            text-align: left;
                         }
 
                         hr {
@@ -557,21 +630,24 @@ $types: (
                             order: 5;
                             padding: 0;
                             font-size: 15px;
-                            line-height: 1.7;
+                            line-height: 1.65;
                             text-align: left;
                         }
                     }
 
                     .image {
                         order: 4;
-                        margin: 14px 0;
+                        width: 100%;
+                        height: clamp(200px, 58vw, 250px);
+                        margin: 12px 0 14px;
+                        padding: 0;
 
-                        // Stacked cards have no column to align against, so
-                        // the cover keeps its natural shape.
+                        // A fixed plate reserves the cover's space so lazy
+                        // images cannot shift the card while they load.
                         img {
                             width: auto;
                             max-width: 100%;
-                            max-height: 300px;
+                            max-height: 100%;
                             aspect-ratio: auto;
                             height: auto;
                         }
@@ -583,6 +659,22 @@ $types: (
 
                     &.visible {
                         display: flex;
+                    }
+                }
+            }
+
+            @media only screen and (max-width: 340px) {
+                padding: 14px 16px 4px;
+
+                .item.info {
+                    padding: 14px 14px 16px;
+
+                    .content .header a {
+                        font-size: 18px;
+                    }
+
+                    .image {
+                        height: 190px;
                     }
                 }
             }
@@ -603,8 +695,10 @@ html.fast-scroll #site #content .consumption-list .item.info {
         transition: none;
     }
 
-    #site #content .item.info:hover {
-        transform: none;
+    @media (hover: hover) {
+        #site #content .item.info:hover {
+            transform: none;
+        }
     }
 }
 

@@ -171,17 +171,19 @@
   transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   animation: log-rise 0.45s ease backwards;
 }
-.log-entry .log-card:hover {
-  border-color: var(--line-strong);
-  border-left-color: var(--ice);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
-  background-color: rgba(143, 208, 232, 0.05);
-}
-.log-entry .log-card:hover .log-body {
-  color: var(--frost);
-}
-.log-entry .log-card:hover .log-figure img {
-  transform: scale(1.015);
+@media (hover: hover) {
+  .log-entry .log-card:hover {
+    border-color: var(--line-strong);
+    border-left-color: var(--ice);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+    background-color: rgba(143, 208, 232, 0.05);
+  }
+  .log-entry .log-card:hover .log-body {
+    color: var(--frost);
+  }
+  .log-entry .log-card:hover .log-figure img {
+    transform: scale(1.015);
+  }
 }
 .log-entry .log-card:active {
   border-left-color: var(--signal);
@@ -189,8 +191,10 @@
 .log-entry .log-card:active .log-body {
   color: var(--signal);
 }
-.log-entry:hover .log-date {
-  color: var(--ice);
+@media (hover: hover) {
+  .log-entry:hover .log-date {
+    color: var(--ice);
+  }
 }
 .log-entry:active .log-date {
   color: var(--signal);
@@ -211,9 +215,11 @@
   color: var(--ice);
   text-decoration-color: rgba(143, 208, 232, 0.45);
 }
-.log-entry .log-body a:hover {
-  color: #fff;
-  text-decoration-color: var(--signal);
+@media (hover: hover) {
+  .log-entry .log-body a:hover {
+    color: #fff;
+    text-decoration-color: var(--signal);
+  }
 }
 .log-entry .log-media {
   display: grid;
@@ -238,15 +244,17 @@
   object-fit: contain;
   transition: transform 0.6s var(--ease-out);
 }
-.log-entry .log-figure:hover img {
-  transform: scale(1.015);
+@media (hover: hover) {
+  .log-entry .log-figure:hover img {
+    transform: scale(1.015);
+  }
 }
 @media only screen and (max-width: 800px) {
   .log-entry {
     grid-template-columns: 1fr;
     gap: 10px;
-    padding-bottom: 34px;
-    padding-left: 30px;
+    padding-bottom: 30px;
+    padding-left: 20px;
   }
   .log-entry::before {
     top: 7px;
@@ -257,10 +265,7 @@
     text-align: left;
   }
   .log-entry .log-card {
-    padding: 20px 22px;
-  }
-  .log-entry .log-card:hover {
-    transform: none;
+    padding: 16px;
   }
   .log-entry .log-media--pair {
     grid-template-columns: 1fr;
@@ -268,7 +273,8 @@
 }
 @media only screen and (max-width: 700px) {
   .log-entry .log-body {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
   }
 }
 
@@ -278,10 +284,43 @@
   }
   .log-year {
     top: calc(var(--nav-total) + 8px);
-    margin-top: 38px;
+    margin-top: 24px;
   }
   .log-year span {
-    font-size: 2.5rem;
+    font-size: 2.1rem;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .log-hero {
+    min-height: 280px;
+    padding: 52px var(--gutter) 38px;
+  }
+  .log-hero .log-preamble h1 {
+    font-size: clamp(2.4rem, 12vw, 3.6rem);
+  }
+  .log-hero .log-preamble .log-explanation {
+    margin-top: 14px;
+    font-size: 0.96rem;
+  }
+  .log-shell {
+    padding: 36px var(--gutter) 64px;
+  }
+  .log-intro {
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+  }
+}
+@media only screen and (max-width: 340px) {
+  .log-hero {
+    min-height: 250px;
+    padding: 42px var(--gutter) 32px;
+  }
+  .log-hero .log-preamble h1 {
+    font-size: 2.3rem;
+  }
+  .log-year span {
+    font-size: 1.9rem;
   }
 }
 @keyframes log-rise {

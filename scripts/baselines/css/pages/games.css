@@ -46,28 +46,30 @@
   position: relative;
   z-index: 1;
 }
-.games-list .game:hover {
-  border-color: var(--line-strong);
-  border-left-color: var(--signal);
-  box-shadow: var(--elev-2, 0 22px 52px rgba(0, 0, 0, 0.34));
-  background-color: rgba(209, 73, 73, 0.05);
-}
-.games-list .game:hover .game-header {
-  color: var(--ice);
-}
-.games-list .game:hover .play-now {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(209, 73, 73, 0.3);
-}
-.games-list .game:hover .screenshots img {
-  border-color: var(--line-strong);
-  filter: brightness(1.05);
-}
-.games-list .game:hover .explanation {
-  border-left-color: var(--ice);
-}
-.games-list .game:hover .explanation p {
-  color: var(--frost);
+@media (hover: hover) {
+  .games-list .game:hover {
+    border-color: var(--line-strong);
+    border-left-color: var(--signal);
+    box-shadow: var(--elev-2, 0 22px 52px rgba(0, 0, 0, 0.34));
+    background-color: rgba(209, 73, 73, 0.05);
+  }
+  .games-list .game:hover .game-header {
+    color: var(--ice);
+  }
+  .games-list .game:hover .play-now {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(209, 73, 73, 0.3);
+  }
+  .games-list .game:hover .screenshots img {
+    border-color: var(--line-strong);
+    filter: brightness(1.05);
+  }
+  .games-list .game:hover .explanation {
+    border-left-color: var(--ice);
+  }
+  .games-list .game:hover .explanation p {
+    color: var(--frost);
+  }
 }
 .games-list .game:active {
   border-left-color: var(--ice);
@@ -125,12 +127,21 @@
   font-size: 0.95rem;
   line-height: 1;
 }
-.games-list .game .play-now:hover, .games-list .game .play-now:focus-visible {
+.games-list .game .play-now:focus-visible {
   transform: translateY(-2px);
   color: #fff;
   background: rgb(180, 45, 45);
   border-color: rgb(180, 45, 45);
   box-shadow: 0 10px 24px rgba(209, 73, 73, 0.3);
+}
+@media (hover: hover) {
+  .games-list .game .play-now:hover {
+    transform: translateY(-2px);
+    color: #fff;
+    background: rgb(180, 45, 45);
+    border-color: rgb(180, 45, 45);
+    box-shadow: 0 10px 24px rgba(209, 73, 73, 0.3);
+  }
 }
 .games-list .game .screenshots {
   margin: 0 0 20px;
@@ -145,10 +156,12 @@
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
   transition: transform 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
 }
-.games-list .game .screenshots img:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.06);
-  border-color: var(--ice);
+@media (hover: hover) {
+  .games-list .game .screenshots img:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.06);
+    border-color: var(--ice);
+  }
 }
 .games-list .game .explanation {
   margin: 0;
@@ -176,26 +189,47 @@
   color: var(--ice);
   text-decoration-color: rgba(143, 208, 232, 0.45);
 }
-.games-list .game .explanation p a:hover {
-  color: #fff;
-  text-decoration-color: var(--signal);
+@media (hover: hover) {
+  .games-list .game .explanation p a:hover {
+    color: #fff;
+    text-decoration-color: var(--signal);
+  }
 }
 @media only screen and (max-width: 768px) {
   .games-list .game {
-    padding: 22px 18px 24px;
+    padding: 18px 14px 20px;
+    margin-bottom: 20px;
+  }
+  .games-list .game .game-header-row {
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
   }
   .games-list .game .game-header {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
   }
   .games-list .game .play-now {
+    min-height: 44px;
     padding: 9px 14px;
     font-size: 0.62rem;
   }
   .games-list .game .explanation {
-    padding: 16px 18px;
+    padding: 14px;
   }
   .games-list .game .explanation p {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+}
+@media only screen and (max-width: 340px) {
+  .games-list .game {
+    padding: 16px 12px 18px;
+  }
+  .games-list .game .game-header {
+    font-size: 1.15rem;
+  }
+  .games-list .game .explanation {
+    padding: 12px;
   }
 }
 

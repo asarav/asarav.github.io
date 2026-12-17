@@ -45,9 +45,11 @@
   -webkit-text-stroke: 1.5px rgba(237, 244, 247, 0.72);
   transition: -webkit-text-stroke-color 0.3s ease, text-shadow 0.3s ease;
 }
-#site #content .page-top:not(.home-hero):not(.log-hero):hover .consumption-preamble h1 {
-  color: transparent;
-  -webkit-text-stroke-color: var(--ice);
+@media (hover: hover) {
+  #site #content .page-top:not(.home-hero):not(.log-hero):hover .consumption-preamble h1 {
+    color: transparent;
+    -webkit-text-stroke-color: var(--ice);
+  }
 }
 #site #content .page-top:not(.home-hero):not(.log-hero):active .consumption-preamble h1 {
   color: transparent;
@@ -68,8 +70,10 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-#site #content .page-top .consumption-explanation p a:hover {
-  color: rgb(126, 191, 255);
+@media (hover: hover) {
+  #site #content .page-top .consumption-explanation p a:hover {
+    color: rgb(126, 191, 255);
+  }
 }
 #site #content .consumption-body {
   position: relative;
@@ -158,15 +162,34 @@
 @media only screen and (max-width: 768px) {
   #site #content .consumption-chronology {
     top: calc(var(--nav-total) + 2px);
+    display: none;
+    max-height: none;
+    padding: 0;
+    transform: none;
+    opacity: 1;
+    visibility: hidden;
+    pointer-events: none;
+    background: rgb(30, 30, 31);
+    box-shadow: 0 12px 18px -18px rgba(0, 0, 0, 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: none;
   }
   #site #content .consumption-chronology[data-visible=true] {
-    max-height: 64px;
-    padding: 10px 14px 12px;
+    display: flex;
+    max-height: none;
+    padding: 8px 14px 10px;
+    border-bottom-width: 1px;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: none;
   }
   #site #content .consumption-chronology__main {
     align-items: center;
     flex-wrap: nowrap;
-    gap: 8px;
+    gap: 6px;
   }
   #site #content .consumption-chronology__date {
     flex: 0 0 auto;
@@ -184,8 +207,8 @@
   #site #content .consumption-chronology__year {
     flex: 0 0 auto;
     margin-left: 0;
-    padding: 2px 24px 2px 8px;
-    min-height: 34px;
+    min-height: 44px;
+    padding: 0 24px 0 8px;
     font-size: 16px;
     background-position: right 8px center;
   }
@@ -197,6 +220,26 @@
 @media only screen and (max-width: 768px) and (max-width: 480px) {
   #site #content .consumption-chronology__type {
     display: none;
+  }
+}
+@media only screen and (max-width: 768px) and (max-width: 340px) {
+  #site #content .consumption-chronology[data-visible=true] {
+    padding: 8px 10px 10px;
+  }
+  #site #content .consumption-chronology__main {
+    gap: 5px;
+  }
+  #site #content .consumption-chronology__date {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+  #site #content .consumption-chronology__year {
+    padding: 0 22px 0 6px;
+    background-position: right 6px center;
+  }
+  #site #content .consumption-chronology__progress {
+    right: 10px;
+    left: 10px;
   }
 }
 #site #content .consumption-list {
@@ -243,30 +286,32 @@
   height: 3px;
   background: linear-gradient(90deg, var(--type-color, rgb(126, 191, 255)), transparent 78%);
 }
-#site #content .consumption-list .item.info:hover {
-  border-color: rgba(126, 191, 255, 0.55);
-  box-shadow: var(--elev-2, 0 18px 40px rgba(0, 0, 0, 0.42));
-  background-color: rgba(126, 191, 255, 0.04);
-}
-#site #content .consumption-list .item.info:hover .date {
-  color: #fff;
-}
-#site #content .consumption-list .item.info:hover .header a {
-  color: #fff;
-}
-#site #content .consumption-list .item.info:hover .header sub {
-  color: var(--frost);
-}
-#site #content .consumption-list .item.info:hover .explanation {
-  color: #fff;
-}
-#site #content .consumption-list .item.info:hover hr {
-  opacity: 1;
-}
-#site #content .consumption-list .item.info:hover .image img {
-  transform: translateY(-2px) scale(1.01);
-  filter: brightness(1.06);
-  border-color: var(--line-strong);
+@media (hover: hover) {
+  #site #content .consumption-list .item.info:hover {
+    border-color: rgba(126, 191, 255, 0.55);
+    box-shadow: var(--elev-2, 0 18px 40px rgba(0, 0, 0, 0.42));
+    background-color: rgba(126, 191, 255, 0.04);
+  }
+  #site #content .consumption-list .item.info:hover .date {
+    color: #fff;
+  }
+  #site #content .consumption-list .item.info:hover .header a {
+    color: #fff;
+  }
+  #site #content .consumption-list .item.info:hover .header sub {
+    color: var(--frost);
+  }
+  #site #content .consumption-list .item.info:hover .explanation {
+    color: #fff;
+  }
+  #site #content .consumption-list .item.info:hover hr {
+    opacity: 1;
+  }
+  #site #content .consumption-list .item.info:hover .image img {
+    transform: translateY(-2px) scale(1.01);
+    filter: brightness(1.06);
+    border-color: var(--line-strong);
+  }
 }
 #site #content .consumption-list .item.info:active {
   border-color: var(--signal);
@@ -314,8 +359,10 @@
   text-decoration: none;
   transition: color 0.2s ease;
 }
-#site #content .consumption-list .item.info .content .header a:hover {
-  color: rgb(126, 191, 255);
+@media (hover: hover) {
+  #site #content .consumption-list .item.info .content .header a:hover {
+    color: rgb(126, 191, 255);
+  }
 }
 #site #content .consumption-list .item.info .content .header sub {
   display: block;
@@ -361,9 +408,11 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   transition: transform 0.28s ease, filter 0.28s ease, border-color 0.28s ease;
 }
-#site #content .consumption-list .item.info .image:hover img {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
+@media (hover: hover) {
+  #site #content .consumption-list .item.info .image:hover img {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
 }
 #site #content .consumption-list .item.info.hidden {
   display: none;
@@ -406,27 +455,39 @@
 }
 @media only screen and (max-width: 768px) {
   #site #content .consumption-list {
-    padding: 20px 10px 4px;
+    padding: 16px 16px 6px;
+  }
+  #site #content .consumption-list .row.item.title {
+    margin-bottom: 14px;
+    padding: 0 2px 10px;
+  }
+  #site #content .consumption-list .row.item.title span {
+    font-size: 10px;
+    letter-spacing: 0.14em;
   }
   #site #content .consumption-list .item.info {
     display: flex;
     flex-direction: column;
-    padding: 18px 16px;
+    margin-bottom: 16px;
+    padding: 16px 16px 18px;
   }
   #site #content .consumption-list .item.info .date {
     order: 1;
-    margin: 0 0 10px;
+    align-items: flex-start;
+    margin: 0 0 8px;
     color: var(--type-color, rgb(126, 191, 255));
     font-family: var(--font-mono);
-    font-size: 16px;
-    font-weight: 400;
-    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-align: left;
   }
   #site #content .consumption-list .item.info .date::after {
     content: "";
     display: block;
     height: 1px;
-    margin: 10px 0 0;
+    margin: 8px 0 0;
     background: linear-gradient(90deg, var(--type-color, rgb(126, 191, 255)), rgba(112, 158, 189, 0.2) 60%, transparent);
     opacity: 0.65;
   }
@@ -435,26 +496,30 @@
   }
   #site #content .consumption-list .item.info .content .header {
     order: 2;
-    text-align: center;
+    text-align: left;
   }
   #site #content .consumption-list .item.info .content .header a {
     color: var(--type-color, rgb(126, 191, 255));
     font-family: var(--font-display);
-    font-size: 21px;
+    font-size: 19px;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.3;
     text-decoration: none;
   }
+}
+@media only screen and (max-width: 768px) and (hover: hover) {
   #site #content .consumption-list .item.info .content .header a:hover {
     color: rgb(126, 191, 255);
   }
+}
+@media only screen and (max-width: 768px) {
   #site #content .consumption-list .item.info .content sub {
     display: block;
-    margin-top: 6px;
+    margin-top: 4px;
     color: rgb(168, 186, 203);
     font-size: 12px;
     line-height: 1.4;
-    text-align: center;
+    text-align: left;
   }
   #site #content .consumption-list .item.info .content hr {
     order: 3;
@@ -464,17 +529,20 @@
     order: 5;
     padding: 0;
     font-size: 15px;
-    line-height: 1.7;
+    line-height: 1.65;
     text-align: left;
   }
   #site #content .consumption-list .item.info .image {
     order: 4;
-    margin: 14px 0;
+    width: 100%;
+    height: clamp(200px, 58vw, 250px);
+    margin: 12px 0 14px;
+    padding: 0;
   }
   #site #content .consumption-list .item.info .image img {
     width: auto;
     max-width: 100%;
-    max-height: 300px;
+    max-height: 100%;
     aspect-ratio: auto;
     height: auto;
   }
@@ -483,6 +551,20 @@
   }
   #site #content .consumption-list .item.info.visible {
     display: flex;
+  }
+}
+@media only screen and (max-width: 340px) {
+  #site #content .consumption-list {
+    padding: 14px 16px 4px;
+  }
+  #site #content .consumption-list .item.info {
+    padding: 14px 14px 16px;
+  }
+  #site #content .consumption-list .item.info .content .header a {
+    font-size: 18px;
+  }
+  #site #content .consumption-list .item.info .image {
+    height: 190px;
   }
 }
 
@@ -498,6 +580,8 @@ html.fast-scroll #site #content .consumption-list .item.info {
   #site #content .item.info {
     transition: none;
   }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
   #site #content .item.info:hover {
     transform: none;
   }

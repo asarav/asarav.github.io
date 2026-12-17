@@ -6,6 +6,7 @@
     // One list: the wide row and the stacked phone card are the same markup,
     // laid out by CSS, so nothing is rendered (or observed) twice.
     const list = document.querySelector('.consumption-list');
+    const countEl = list ? list.querySelector(':scope > .row.item.title span') : null;
     const hero = document.querySelector('.page-top');
 
     if (!shell || !chronology || !list) {
@@ -31,12 +32,18 @@
     const BATCH_SIZE = 100;
     const LOAD_AHEAD_PX = 1800;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Phones filter by year instead of jumping through the whole list. The
+    // coarse-pointer clause also covers a phone turned sideways, where the
+    // viewport is wider than 768px.
+    const phoneQuery = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
     const canObserve = typeof IntersectionObserver !== 'undefined';
 
+    let currentItems = items.slice();
     let batchCount = 0;
     let scrollTicking = false;
     let allBatchesRendered = totalItems === 0;
     let batchObserver = null;
+    let filterYear = null;
 
     function formatDate(value) {
         const parsed = new Date(value || '');
@@ -90,6 +97,12 @@
         var cell = item.querySelector('.date');
 
         return cell ? cell.textContent.trim() : '';
+    }
+
+    function itemYear(item) {
+        var match = itemDate(item).match(/(\d{4})/);
+
+        return match ? match[1] : null;
     }
 
     function setChronology(item) {
@@ -268,7 +281,7 @@
     }
 
     function updateActiveFallback() {
-        const best = findClosestToCenter(items);
+        const best = findClosestToCenter(currentItems);
 
         if (best) {
             setChronology(best);
@@ -345,23 +358,25 @@
         }
 
         const start = batchCount * BATCH_SIZE;
-        const end = Math.min(start + BATCH_SIZE, totalItems);
+        const end = Math.min(start + BATCH_SIZE, currentItems.length);
 
         for (let i = start; i < end; i++) {
-            revealItem(items[i]);
+            revealItem(currentItems[i]);
         }
 
         batchCount++;
 
-        if (end >= totalItems) {
+        if (end >= currentItems.length) {
             allBatchesRendered = true;
         }
 
         updateProgress();
 
-        if (batchObserver && loadSentinel && !allBatchesRendered) {
+        if (batchObserver && loadSentinel) {
             batchObserver.unobserve(loadSentinel);
-            batchObserver.observe(loadSentinel);
+            if (!allBatchesRendered) {
+                batchObserver.observe(loadSentinel);
+            }
         }
     }
 
@@ -426,8 +441,8 @@
         items[i].classList.add('hidden');
     }
 
-    if (items[0]) {
-        setChronology(items[0]);
+    if (currentItems[0]) {
+        setChronology(currentItems[0]);
     }
 
     renderNextBatch();
@@ -448,8 +463,8 @@
     updateProgress();
     updateChronologyVisibility();
 
-    // Year jump: populate the rail's select and scroll to the first entry of
-    // the chosen year.
+    // Year control: desktop jumps to the first entry of the chosen year;
+    // phones filter the list so thousands of cards are never shown at once.
     (function setupYearJump() {
         const yearSelect = chronology.querySelector('[data-year-jump]');
 
@@ -457,25 +472,119 @@
             return;
         }
 
-        const years = Array.from(new Set(items.map(function (item) {
-            const date = itemDate(item);
-            const match = date.match(/(\d{4})/);
-            return match ? match[1] : null;
-        }).filter(Boolean))).sort(function (a, b) {
+        const years = Array.from(new Set(items.map(itemYear).filter(Boolean))).sort(function (a, b) {
             return b - a;
         });
 
+        function updateCount(year) {
+            if (!countEl) {
+                return;
+            }
+
+            if (!year) {
+                countEl.textContent = 'Chronology · ' + totalItems + ' entries';
+                return;
+            }
+
+            const count = currentItems.length;
+            countEl.textContent =
+                'Chronology · ' + year + ' · ' + count +
+                (count === 1 ? ' entry' : ' entries');
+        }
+
+        function scrollToListStart() {
+            chronology.setAttribute('data-visible', 'true');
+
+            const railHeight = chronology.offsetHeight || 62;
+            const top = Math.max(
+                0,
+                list.getBoundingClientRect().top +
+                    window.scrollY -
+                    navHeight -
+                    railHeight -
+                    8
+            );
+
+            // Bypass the page's smooth scroll for this reset.
+            const root = document.documentElement;
+            const previous = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, top);
+            root.style.scrollBehavior = previous;
+            requestScrollFrame();
+        }
+
+        function applyFilter(year, shouldScroll) {
+            filterYear = year || null;
+            currentItems = filterYear
+                ? items.filter(function (item) {
+                    return itemYear(item) === filterYear;
+                })
+                : items.slice();
+
+            if (activeObserver) {
+                activeObserver.disconnect();
+            }
+            if (parallaxObserver) {
+                parallaxObserver.disconnect();
+            }
+            if (revealObserver) {
+                revealObserver.disconnect();
+            }
+            if (batchObserver) {
+                batchObserver.disconnect();
+            }
+
+            activeItems.clear();
+            parallaxItems.clear();
+
+            items.forEach(function (item) {
+                item.classList.remove('visible', 'will-reveal', 'is-revealed', 'is-jump-target');
+                item.classList.add('hidden');
+                item.style.removeProperty('--section-opacity');
+            });
+
+            batchCount = 0;
+            allBatchesRendered = currentItems.length === 0;
+
+            renderNextBatch();
+            updateCount(filterYear);
+
+            if (currentItems[0]) {
+                setChronology(currentItems[0]);
+            } else if (dateEl && metaEl) {
+                dateEl.textContent = '—';
+                metaEl.textContent = '';
+                chronology.style.removeProperty('--chronology-accent');
+            }
+
+            updateProgress();
+
+            if (shouldScroll) {
+                scrollToListStart();
+            } else {
+                requestScrollFrame();
+            }
+        }
+
+        function syncModeLabel() {
+            const placeholder = yearSelect.options[0];
+
+            if (placeholder) {
+                placeholder.textContent = phoneQuery.matches ? 'All years' : 'Year';
+            }
+        }
+
         function jumpToYear(year) {
-            // Render every batch so the target is guaranteed to be in the DOM.
+            // Render every batch so the target is guaranteed to be visible.
             while (!allBatchesRendered) {
                 renderNextBatch();
             }
 
             // The list is newest-first, so pick the earliest-dated entry of
             // the chosen year, not just the first match in DOM order.
-            const matches = items.filter(function (item) {
-                const match = itemDate(item).match(/(\d{4})/);
-                return match && match[1] === year;
+            const matches = currentItems.filter(function (item) {
+                return itemYear(item) === year;
             });
 
             let target = null;
@@ -539,12 +648,37 @@
             yearSelect.appendChild(option);
         });
 
+        syncModeLabel();
+
         yearSelect.onchange = function () {
-            if (!yearSelect.value) {
+            const value = yearSelect.value;
+
+            if (phoneQuery.matches) {
+                applyFilter(value || null, true);
                 return;
             }
-            jumpToYear(yearSelect.value);
+
+            if (!value) {
+                return;
+            }
+
+            jumpToYear(value);
         };
+
+        function onModeChange() {
+            syncModeLabel();
+
+            if (filterYear) {
+                yearSelect.value = '';
+                applyFilter(null, false);
+            }
+        }
+
+        if (phoneQuery.addEventListener) {
+            phoneQuery.addEventListener('change', onModeChange);
+        } else if (phoneQuery.addListener) {
+            phoneQuery.addListener(onModeChange);
+        }
     })();
 
     window.__renderAll = function () {

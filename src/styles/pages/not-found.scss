@@ -54,10 +54,12 @@
             stroke-width: 1.8;
         }
 
-        &:hover {
-            background: rgb(180, 45, 45);
-            border-color: rgb(180, 45, 45);
-            transform: translateY(2px);
+        @media (hover: hover) {
+            &:hover {
+                background: rgb(180, 45, 45);
+                border-color: rgb(180, 45, 45);
+                transform: translateY(2px);
+            }
         }
     }
 }
@@ -92,10 +94,16 @@
         border-bottom: 1px solid transparent;
         transition: color 0.25s ease, border-color 0.25s ease;
 
-        &:hover,
         &:focus-visible {
             color: #fff;
             border-bottom-color: var(--signal);
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                color: #fff;
+                border-bottom-color: var(--signal);
+            }
         }
     }
 }

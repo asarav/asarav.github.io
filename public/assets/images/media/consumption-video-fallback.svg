@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Video cover unavailable">
+  <rect width="640" height="360" fill="#0f1b20"/>
+  <rect x="18" y="18" width="604" height="324" fill="none" stroke="#23363d" stroke-width="2"/>
+  <circle cx="320" cy="164" r="46" fill="#c8393f"/>
+  <path d="M308 138 L352 164 L308 190 Z" fill="#f3f6f7"/>
+  <text x="320" y="248" fill="#8aa0a8" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="3" text-anchor="middle">COVER UNAVAILABLE</text>
+</svg>
