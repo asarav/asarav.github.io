@@ -2431,21 +2431,96 @@
         });
     }
 
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-            function (pos) {
-                weatherCoordinates = {
-                    latitude: pos.coords.latitude,
-                    longitude: pos.coords.longitude
-                };
-                updateIllumination();
-                fetchWeather(weatherCoordinates.latitude, weatherCoordinates.longitude);
-            },
-            function () {
-                fetchWttr();
-            },
-            { timeout: 5000, maximumAge: 600000 }
-        );
+    const GEO_CACHE_KEY = 'asarav:geolocation';
+    const GEO_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+    function readCachedCoordinates() {
+        try {
+            const raw = window.localStorage.getItem(GEO_CACHE_KEY);
+
+            if (!raw) {
+                return null;
+            }
+
+            const cached = JSON.parse(raw);
+            const latitude = cached && cached.latitude;
+            const longitude = cached && cached.longitude;
+            const timestamp = cached && cached.timestamp;
+            const ttl = cached && cached.ttl;
+            const valid = cached && typeof cached === 'object' &&
+                typeof latitude === 'number' && isFinite(latitude) &&
+                latitude >= -90 && latitude <= 90 &&
+                typeof longitude === 'number' && isFinite(longitude) &&
+                longitude >= -180 && longitude <= 180 &&
+                typeof timestamp === 'number' && isFinite(timestamp) &&
+                typeof ttl === 'number' && isFinite(ttl) && ttl > 0;
+            const age = valid ? Date.now() - timestamp : NaN;
+
+            if (!valid || age < 0 || age >= ttl) {
+                try {
+                    window.localStorage.removeItem(GEO_CACHE_KEY);
+                } catch (removeError) {
+                    // Ignore storage failures: expired data is still unusable.
+                }
+                return null;
+            }
+
+            return {
+                latitude: latitude,
+                longitude: longitude
+            };
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function writeCachedCoordinates(latitude, longitude) {
+        try {
+            window.localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({
+                latitude: latitude,
+                longitude: longitude,
+                timestamp: Date.now(),
+                ttl: GEO_CACHE_TTL_MS
+            }));
+        } catch (error) {
+            // Private mode or a full store: this page still has the coordinates.
+        }
+    }
+
+    const cachedCoordinates = readCachedCoordinates();
+
+    if (cachedCoordinates) {
+        weatherCoordinates = cachedCoordinates;
+        updateIllumination();
+        fetchWeather(weatherCoordinates.latitude, weatherCoordinates.longitude);
+    } else if (navigator.geolocation) {
+        try {
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+                    const latitude = pos && pos.coords && Number(pos.coords.latitude);
+                    const longitude = pos && pos.coords && Number(pos.coords.longitude);
+
+                    if (!isFinite(latitude) || !isFinite(longitude)) {
+                        fetchWttr();
+                        return;
+                    }
+
+                    weatherCoordinates = {
+                        latitude: latitude,
+                        longitude: longitude
+                    };
+                    writeCachedCoordinates(latitude, longitude);
+                    updateIllumination();
+                    fetchWeather(weatherCoordinates.latitude, weatherCoordinates.longitude);
+                },
+                function () {
+                    fetchWttr();
+                },
+                { timeout: 5000, maximumAge: 600000 }
+            );
+        } catch (error) {
+            fetchWttr();
+        }
     } else {
         fetchWttr();
     }
