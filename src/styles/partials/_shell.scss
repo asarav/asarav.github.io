@@ -68,6 +68,9 @@
   --nav-height: 60px;
   // Opaque colour Safari 26 samples for the status-bar area above the nav.
   --nav-tint: #234058;
+  // Solid scrolled colour for the phone navbar, so Safari samples the same
+  // colour the navbar paints.
+  --nav-scrolled-tint: #122738;
   // Safe-area insets exist only when the viewport opts into cover mode.
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -237,9 +240,27 @@ body#site::after {
 
 // On phones, drop the fixed background attachment so iOS Safari does not
 // sample the page background into the status-bar / Dynamic Island strip.
-@media only screen and (max-width: 768px) {
+// Also make the document and body top colour match the solid phone navbar in
+// both scroll states, so every node Safari can sample gives the same colour.
+@media only screen and (max-width: 768px), (hover: none) and (pointer: coarse) {
+  html,
+  body#site.site {
+    background-color: var(--nav-tint);
+    transition: background-color 0.45s ease;
+  }
+
+  html:has(#navbar.is-scrolled),
+  body#site.site:has(#navbar.is-scrolled) {
+    background-color: var(--nav-scrolled-tint);
+  }
+
   body#site {
     background-attachment: scroll;
+  }
+
+  // Keep the grain below the navbar so iOS Safari samples the navbar itself.
+  body#site::after {
+    z-index: 1028;
   }
 }
 
@@ -301,22 +322,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .skip-link:focus {
   transform: translateY(0);
-}
-
-// Opaque fill for the iOS status-bar / Dynamic Island strip. It stays above
-// the page but below the navbar, and has zero height where there is no inset.
-.status-scrim {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--safe-top);
-  z-index: 1029;
-  background-color: var(--nav-tint);
-  // Match the navbar so the strip does not visibly change colour when the
-  // home page's in-flow navbar scrolls away.
-  background-image: linear-gradient(105deg, rgba(47, 79, 106, 0.98), rgba(31, 61, 85, 0.98));
-  pointer-events: none;
 }
 
 h1, h2, h3, h4, h5, h6 {

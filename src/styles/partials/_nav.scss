@@ -357,5 +357,25 @@ body.home-page #navbar {
   position: relative;
 }
 
+// iOS 26 Safari tints the status-bar strip above the page from the sticky
+// element's background-color, not its gradient. Keep the phone navbar solid,
+// and give it its own background over the top safe-area padding.
+@media only screen and (max-width: 768px), (hover: none) and (pointer: coarse) {
+  #navbar {
+    top: 0;
+    background-image: none;
+    background-color: var(--nav-tint);
+    transition: box-shadow 0.45s ease, border-color 0.55s ease, filter 0.35s ease, background-color 0.45s ease;
+
+    &::before {
+      display: none;
+    }
+
+    &.is-scrolled {
+      background-color: var(--nav-scrolled-tint);
+    }
+  }
+}
+
 
 
