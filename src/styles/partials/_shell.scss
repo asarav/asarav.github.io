@@ -311,7 +311,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   left: 0;
   right: 0;
   height: var(--safe-top);
-  z-index: 10000;
+  z-index: 1029;
   background-color: var(--nav-tint);
   // Match the navbar so the strip does not visibly change colour when the
   // home page's in-flow navbar scrolls away.
