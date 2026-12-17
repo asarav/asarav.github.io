@@ -84,7 +84,7 @@
 }
 #site #content .consumption-chronology {
   position: sticky;
-  top: calc(var(--nav-total) + 2px);
+  top: var(--nav-total);
   z-index: 20;
   display: flex;
   align-items: center;
@@ -161,7 +161,7 @@
 }
 @media only screen and (max-width: 768px) {
   #site #content .consumption-chronology {
-    top: calc(var(--nav-total) + 2px);
+    top: var(--nav-total);
     display: none;
     max-height: none;
     padding: 0;

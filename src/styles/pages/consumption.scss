@@ -117,7 +117,7 @@ $types: (
 
         .consumption-chronology {
             position: sticky;
-            top: calc(var(--nav-total) + 2px);
+            top: var(--nav-total);
             z-index: 20;
             display: flex;
             align-items: center;
@@ -213,7 +213,7 @@ $types: (
             // max-height and transform. A solid fill is safer around the native
             // iOS select than a backdrop blur.
             .consumption-chronology {
-                top: calc(var(--nav-total) + 2px);
+                top: var(--nav-total);
                 display: none;
                 max-height: none;
                 padding: 0;
